@@ -320,6 +320,16 @@ section.sec:first-child{border-top:0; margin-top:0; padding-top:36px}
 .vplay{position:relative; z-index:1; width:68px; height:68px; border-radius:50%; background:#fff; box-shadow:0 6px 24px rgba(0,0,0,.25); transition:transform .2s}
 .vplay::before{content:""; position:absolute; left:27px; top:21px; border-left:20px solid var(--deep); border-top:13px solid transparent; border-bottom:13px solid transparent}
 .vcover:hover .vplay,.vcover:focus-visible .vplay{transform:scale(1.06)}
+/* personal fit, inside the call block */
+.fit{margin:30px 0 0; padding-top:26px; border-top:1px solid rgba(255,255,255,.3)}
+.fith{font-family:var(--display); font-stretch:125%; font-weight:600; font-size:clamp(22px,5.8vw,30px); line-height:1.12; letter-spacing:-.005em; margin:6px 0 10px; text-transform:none}
+.fitrows{margin:16px 0 0; background:#fff; color:var(--ink)}
+.fr2{padding:14px 16px; border-top:1px solid var(--hairline)}
+.fr2:first-child{border-top:0}
+.fr2 .pa{margin:0 0 4px; font-weight:600; font-size:14.5px}
+.fr2 .fx{margin:0; font-size:14px; color:var(--steel)}
+.fitclose{margin:18px 0 16px; font-size:16px; line-height:1.5}
+.close .btn.fitbtn{background:var(--plate); color:var(--ink); border-color:var(--plate)}
 /* offer, proof, faq inside the call block */
 .offer{margin:34px 0 0; padding-top:28px; border-top:1px solid rgba(255,255,255,.3)}
 .offer .eyebrow .rule{background:rgba(255,255,255,.4)}
@@ -571,6 +581,7 @@ async function submit(data){
     const r = await fetch("/.netlify/functions/submit", { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify(payload) });
     if (!r.ok) throw new Error("submit " + r.status);
     state.submitted = true; state.pending = null;
+    try { const j = await r.json(); if (j && j.id) setLeadId(j.id); } catch(_){}
   } catch(e) { state.pending = payload; }   // never block the reading; retried on the results screen
   save();
 }
@@ -578,9 +589,26 @@ async function retryPending(){
   if (!state.pending || state.submitted) return;
   try {
     const r = await fetch("/.netlify/functions/submit", { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify(state.pending) });
-    if (r.ok){ state.submitted = true; state.pending = null; save(); }
+    if (r.ok){ state.submitted = true; state.pending = null; save(); try { const j = await r.json(); if (j && j.id) setLeadId(j.id); } catch(_){} }
   } catch(e){}
 }
+
+/* ---------- lead marks: video watched, furthest section, book click, booked. Saved on the lead by functions/mark.js.
+   Calls made before the server returns the lead id wait in a queue. ---------- */
+const LEADID_KEY = `ica-leadid-${C.coach.slug}`;
+let markQ = [];
+function leadId(){ try { return localStorage.getItem(LEADID_KEY); } catch(e){ return null; } }
+/* One update at a time, so two saves can't overwrite each other on the same lead. When the page is closing, the beacon goes straight out. */
+let markChain = Promise.resolve(), leaving = false;
+addEventListener("pagehide", () => { leaving = true; });
+function sendMark(id, ev, extra){
+  const body = JSON.stringify(Object.assign({ coach: C.coach.slug, id, ev }, extra || {}));
+  const beacon = () => { try { return navigator.sendBeacon && navigator.sendBeacon("/.netlify/functions/mark", new Blob([body], { type: "application/json" })); } catch(e){ return false; } };
+  if (leaving && beacon()) return;
+  markChain = markChain.then(() => fetch("/.netlify/functions/mark", { method: "POST", body, keepalive: true }).catch(() => {})).catch(() => {});
+}
+function markLead(ev, extra){ const id = leadId(); if (id) sendMark(id, ev, extra); else if (markQ.length < 40) markQ.push([ev, extra]); }
+function setLeadId(id){ try { localStorage.setItem(LEADID_KEY, id); } catch(e){} const q = markQ; markQ = []; q.forEach(([ev, extra]) => sendMark(id, ev, extra)); }
 
 /* ---------- results ---------- */
 function embed(url){
@@ -632,6 +660,17 @@ function renderResults(){
   /* Tap-to-load: a cover with the video thumbnail; YouTube only loads when they tap play (faster page, and the tap counts as the play). */
   const player = (id, title) => id ? `<div class="video"><button type="button" class="vcover" data-yt="${esc(id)}" data-vid="${title === (V.closingTitle || "Video") ? "video_closing" : "video_result"}" data-title="${esc(title)}" aria-label="Play: ${esc(title)}" style="background-image:url('https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg')"><span class="vplay" aria-hidden="true"></span></button></div>` : "";
   const O = C.offer || null;
+  const FIT = O && O.fit, FR = FIT && FIT.byResult && FIT.byResult[block.id];
+  const firstName = String(L.name || "").trim().split(/\s+/)[0] || "";
+  const nm = t => firstName ? t.replace(/\{name\}/g, firstName) : t.replace(/^\{name\},\s*/, "").replace(/\{name\}/g, "").replace(/^./, c => c.toUpperCase());
+  const fitBlock = FR ? `<div class="fit" id="fit">
+        <p class="eyebrow">${esc(FIT.code)}</p>
+        <h2 class="fith">${esc(nm(FIT.heading))}</h2>
+        <p class="body">${esc(FIT.lead)}</p>
+        <div class="fitrows">${FR.rows.map(([a, b]) => `<div class="fr2"><p class="pa">${esc(a)}</p><p class="fx">${esc(b)}</p></div>`).join("")}</div>
+        ${FR.close ? `<p class="fitclose">${esc(nm(FR.close))}</p>` : ""}
+        <a class="btn block fitbtn" id="fitbtn" href="#cal">${esc(FIT.button)} \u2192</a>
+      </div>` : "";
   app.innerHTML = `${nav()}
   <div class="wrap">
     <section class="sec">
@@ -661,7 +700,7 @@ function renderResults(){
       <p class="rid">${esc(block.id)} · ${esc(block.name)}</p>
       <h2 class="disp sh">${headline(block.headline)}</h2>
       ${s.alsoOut.length ? `<p class="also">${esc(R.alsoOut.replace("{list}", s.alsoOut.map(k => A.drivers[k].label).join(", ")))}</p>` : ""}
-      <p class="body">${esc(block.lead)}</p>
+      ${String(block.lead || "").split(/\n\n+/).map(t => `<p class="body">${esc(t)}</p>`).join("")}
     </section>
 
     ${(block.causes || []).length ? `<section class="sec">
@@ -698,6 +737,7 @@ function renderResults(){
       <h2 class="disp sh">${headline(R.closeTitle)}</h2>
       <p class="body">${esc(R.closeBody)}</p>
       ${V.closing ? `<div style="margin:22px 0 4px">${player(V.closing, V.closingTitle || "Video")}<p class="vcap">${esc(V.closingTitle || "")}</p></div>` : ""}
+      ${fitBlock}
       ${O ? `<div class="offer" id="offer">
         <p class="eyebrow">${esc(O.code)} · ${esc(O.length)}</p>
         <h2 class="disp sh">${headline(O.title)}</h2>
@@ -737,13 +777,29 @@ function renderResults(){
   T.whenSeen(document.querySelector("#book .eyebrow"), "call_view");   /* the heading, since the block is taller than a phone screen */
   T.whenSeen(document.getElementById("cal"), "cal_view");
   app.querySelectorAll(".vcover").forEach(b => b.addEventListener("click", () => {
-    T.step(b.dataset.vid, null, true);
+    const vid = b.dataset.vid, which = vid === "video_closing" ? "closing" : "result";
+    T.step(vid, null, true); markLead("video_play", { v: which });
     const f = document.createElement("iframe");
-    f.src = `https://www.youtube.com/embed/${encodeURIComponent(b.dataset.yt)}?rel=0&playsinline=1&modestbranding=1&autoplay=1`;
+    f.id = "yt-" + which;
+    f.src = `https://www.youtube.com/embed/${encodeURIComponent(b.dataset.yt)}?rel=0&playsinline=1&modestbranding=1&autoplay=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
     f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"; f.allowFullscreen = true;
     f.referrerPolicy = "strict-origin-when-cross-origin"; f.title = b.dataset.title || "Video";
     b.replaceWith(f);
+    watchDepth(f.id, vid, which);
   }));
+  T.whenSeen(document.getElementById("fit"), "fit_view");
+  const fb = document.getElementById("fitbtn"); if (fb) fb.addEventListener("click", e => { e.preventDefault(); T.step("fit_click"); markLead("fit_click"); (document.getElementById("cal") || document.getElementById("bookbtn")).scrollIntoView({ behavior: "smooth", block: "start" }); });
+  /* Furthest section reached, saved on the lead. Order must match SECTIONS in admin/index.html. */
+  (function(){
+    const marks = [".readout", ".rid", "#tree", ".stations", "#recap", "#book .eyebrow", "#fit", "#offer .ofl", ".plate.guar", "#proof", "#faq", "#cal"]
+      .map((q, k) => [app.querySelector(q), k + 1]).filter(([el]) => el);
+    if (!marks.length || !("IntersectionObserver" in window)) return;
+    let best = 0, sent = 0, t = null;
+    const flush = () => { t = null; if (best > sent) { sent = best; markLead("seen", { i: best }); } };
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const k = +e.target.dataset.reach; if (k > best) { best = k; if (!t) t = setTimeout(flush, 2000); } io.unobserve(e.target); } }), { threshold: 0.3 });
+    marks.forEach(([el, k]) => { el.dataset.reach = k; io.observe(el); });
+    addEventListener("pagehide", flush);
+  })();
   T.whenSeen(document.querySelector("#offer .ofl"), "offer_view");
   T.whenSeen(document.getElementById("proof"), "proof_view");
   app.querySelectorAll(".faq details").forEach(d => d.addEventListener("toggle", () => { if (d.open) T.step("faq_open", { k: d.dataset.k }); }));
@@ -756,9 +812,9 @@ function renderResults(){
     new IntersectionObserver(es => { atBook = es[0].isIntersecting; upd(); }, { rootMargin: "0px 0px -30% 0px" }).observe(document.getElementById("book"));
     sb.addEventListener("click", e => { e.preventDefault(); T.step("sticky_click"); document.getElementById("offer").scrollIntoView({ behavior: "smooth", block: "start" }); });
   }
-  const bb = document.getElementById("bookbtn"); if (bb) bb.addEventListener("click", () => T.step("book_click", null, true));
+  const bb = document.getElementById("bookbtn"); if (bb) bb.addEventListener("click", () => { T.step("book_click", null, true); markLead("book_click"); });
   const pb = document.getElementById("pdfbtn"); if (pb) pb.addEventListener("click", () => T.step("pdf", null, true));
-  document.getElementById("again").onclick = () => { T.step("retake"); state = { step:0, answers:{}, submitted:false }; save(); render(); };
+  document.getElementById("again").onclick = () => { T.step("retake"); try { localStorage.removeItem(LEADID_KEY); } catch(e){} state = { step:0, answers:{}, submitted:false }; save(); render(); };
   document.getElementById("copy").onclick = async () => {
     T.step("copy");
     const text = `My CalibreX energy reading: ${s.energy}/100 (${elab}).\n` +
@@ -770,6 +826,29 @@ function renderResults(){
   };
 }
 
+/* Video watch depth: 25 / 50 / 75 / 100% once each (Funnel tab + the lead), and seconds actually playing (the lead),
+   saved every 15 seconds of watching and on pause, end or leaving. Same method as the Kayla build. */
+function watchDepth(frameId, vid, which){
+  const hit = {};
+  const mark = p => { if (hit[p]) return; hit[p] = 1; T.step(p === 100 ? vid + "_done" : vid + "_" + p, null, true); markLead("watch", { v: which, p }); };
+  const start = () => {
+    let timer = null, secs = 0, far = 0, len = 0, sent = 0;
+    const save = () => { if (secs > sent) { sent = secs; markLead("watchtime", { v: which, s: secs, to: Math.round(far), len: Math.round(len) }); } };
+    addEventListener("pagehide", save);
+    let player; try { player = new YT.Player(frameId, { events: { onStateChange: e => {
+      clearInterval(timer);
+      if (e.data === YT.PlayerState.ENDED) { [25, 50, 75, 100].forEach(mark); try { far = len = player.getDuration(); } catch(err){} save(); return; }
+      if (e.data !== YT.PlayerState.PLAYING) { save(); return; }
+      timer = setInterval(() => { try { const d = player.getDuration(), c = player.getCurrentTime(); if (!d) return;
+        secs++; len = d; if (c > far) far = c; if (secs % 15 === 0) save();
+        const f = c / d; if (f >= .25) mark(25); if (f >= .5) mark(50); if (f >= .75) mark(75); if (f >= .97) mark(100); } catch(err){} }, 1000);
+    } } }); } catch(e){}
+  };
+  if (window.YT && YT.Player) return start();
+  const prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { if (prev) prev(); start(); };
+  if (!document.getElementById("ytapi")) { const sc = document.createElement("script"); sc.id = "ytapi"; sc.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(sc); }
+}
+
 /* Cal.com inline embed, prefilled. If the script can't load, the button under it still books. */
 function loadCal(L, s){
   const box = document.getElementById("cal"); if (!box) return;
@@ -778,7 +857,7 @@ function loadCal(L, s){
     Cal("init", { origin:"https://cal.com" });
     Cal("inline", opts);
     Cal("ui", { theme:"light", styles:{ branding:{ brandColor:"#171D1A" } }, hideEventTypeDetails:false, layout:"month_view" });
-    ["bookingSuccessful", "bookingSuccessfulV2"].forEach(action => Cal("on", { action, callback: () => T.step("booked", null, true) }));
+    ["bookingSuccessful", "bookingSuccessfulV2"].forEach(action => Cal("on", { action, callback: () => { T.step("booked", null, true); markLead("booked"); } }));
   } catch(e){ box.remove(); } };
   if (window.Cal && window.Cal.loaded) return go();
   (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");

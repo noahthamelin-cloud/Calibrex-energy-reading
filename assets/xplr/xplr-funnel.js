@@ -1,5 +1,5 @@
 /* =====================================================================
-   XPLR Funnel Tracking · admin panel · v1.0 (Nov 2026)
+   XPLR Funnel Tracking · admin panel · v1.1 (Nov 29 2026: Today, Yesterday, From a date, CSV export, tap a step to see who)
    Draws the Funnel view from functions/stats.js. Each build passes its own steps and sections;
    the panel does the counting, filters and layout. Styles use the build's CSS variables when they
    exist (--ink, --panel, --hairline, --steel, --verdant, --porcelain, --display, --mono).
@@ -13,7 +13,9 @@
      breakdowns: [ { title:"By source", key:"src", cols:[["Visits","land"],["Leads","gate_submit"],["Booked","booked"]], rate:["Lead rate","gate_submit","land"] },
                    { title:"By result", key:"p.r", label: v => v, cols:[...] } ],
      tops: [ { title:"Most opened causes", event:"cause_open", by:"p.r", label:(k, by) => by + " · " + k } ],
-     note: "Optional line under everything."
+     note: "Optional line under everything.",
+     who: e => [...] or null                      // optional: names for a step; rows with names become tappable
+     onPick: (e, label) => {}                     // optional: called when a tappable row is tapped
    })
    Signing in to an admin that mounts this also stops that browser being counted.
    ===================================================================== */
@@ -23,7 +25,7 @@
   const pct = (a, b) => b ? Math.round(a / b * 100) + "%" : "–";
   const CSS = `
 .xf{--xf-ink:var(--ink,#171D1A);--xf-panel:var(--panel,#fff);--xf-line:var(--hairline,#D3DAD6);--xf-muted:var(--steel,#5D6862);--xf-accent:var(--verdant,#1E6B4E);--xf-bg:var(--porcelain,#F3F4F2);--xf-display:var(--display,inherit);--xf-mono:var(--mono,ui-monospace,Menlo,monospace)}
-.xf .xf-ctl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.xf .xf-ctl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.xf .xf-ctl > *{flex:1 1 140px}.xf .xf-csv{border:1px solid var(--rule,#E7DECF);background:transparent;border-radius:10px;padding:8px 12px;font:inherit;cursor:pointer;color:inherit}
 .xf select{width:100%;background:var(--xf-panel);border:1px solid var(--xf-line);padding:10px 12px;min-height:44px;font:inherit;color:inherit}
 .xf .xf-tiles{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--xf-line);background:var(--xf-panel);margin:0 0 20px}
 .xf .xf-tile{padding:12px 14px;border-left:1px solid var(--xf-line)}
@@ -48,13 +50,19 @@
 .xf th{font-family:var(--xf-mono);font-weight:400;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--xf-muted);border-top:0}
 .xf td:first-child,.xf th:first-child{text-align:left}
 .xf .xf-note{font-size:12.5px;color:var(--xf-muted);margin:-12px 0 22px}
+.xf .pick{cursor:pointer}.xf .xf-r.pick:hover,.xf tr.pick:hover td{background:var(--xf-bg)}
+.xf .xf-r.pick > div:first-child:after{content:"See who ›";display:block;font-family:var(--xf-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--xf-accent);margin-top:3px}
+.xf .xf-who{font-family:var(--xf-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--xf-accent);margin-left:6px}
 .xf .xf-empty{text-align:center;color:var(--xf-muted);padding:40px 12px}`;
 
   function mount(el, cfg) {
+    const pickable = e => !!(e && cfg.who && cfg.onPick && cfg.who(e));
     if (!document.getElementById("xf-css")) { const st = document.createElement("style"); st.id = "xf-css"; st.textContent = CSS; document.head.appendChild(st); }
     try { localStorage.setItem("xplr-notrack", "1"); } catch (e) {}
     el.classList.add("xf");
-    const view = { days: 30, src: "", dev: "" }, cache = {};
+    const view = { days: 30, range: "30", since: "", src: "", dev: "" }, cache = {};
+    const ymd = t => { const x = new Date(t); return x.getFullYear() + "-" + String(x.getMonth()+1).padStart(2,"0") + "-" + String(x.getDate()).padStart(2,"0"); };
+    const span = () => { const today = ymd(Date.now()); if (view.range === "today") return [today, today]; if (view.range === "yesterday") { const y = ymd(Date.now() - 864e5); return [y, y]; } if (view.range === "since" && view.since) return [view.since, today]; return [ymd(Date.now() - (view.days - 1) * 864e5), today]; };
     const pin = () => typeof cfg.pin === "function" ? cfg.pin() : cfg.pin;
     const steps = cfg.steps || [];
     const has = (s, e) => s.st.includes(e) || (s.cnt && s.cnt[e] > 0);
@@ -78,7 +86,8 @@
     }
 
     function draw(F) {
-      const all = F.sessions || [];
+      const [d0, d1] = span();
+      const all = (F.sessions || []).filter(x => !x.d || (x.d >= d0 && x.d <= d1));
       const srcs = [...new Set(all.map(x => x.src || "direct"))].sort();
       const S = all.filter(x => (!view.src || (x.src || "direct") === view.src) && (!view.dev || x.dev === view.dev));
       const R = S.map(reach);
@@ -91,7 +100,7 @@
       const rows = steps.map((st, i) => {
         const prev = i ? counts[i - 1] : counts[i], loss = prev - counts[i];
         return (st.group ? `<div class="xf-r grp">${esc(st.group)}</div>` : "") +
-          `<div class="xf-r ${i === worst ? "worst" : ""}"><div>${esc(st.label)}${st.sub ? `<small>${esc(st.sub)}</small>` : ""}</div><div class="xf-n">${counts[i]}</div>` +
+          `<div class="xf-r ${i === worst ? "worst" : ""}${pickable(st.e) ? " pick" : ""}" ${st.e ? `data-e="${esc(st.e)}" data-l="${esc(st.label)}"` : ""}><div>${esc(st.label)}${st.sub ? `<small>${esc(st.sub)}</small>` : ""}</div><div class="xf-n">${counts[i]}</div>` +
           `<div class="xf-d">${i ? (loss ? "−" + loss + " · " + pct(loss, prev) : "–") : pct(counts[i], base)}</div><div class="xf-bar"><i style="width:${base ? counts[i] / base * 100 : 0}%"></i></div></div>`;
       }).join("");
 
@@ -101,7 +110,7 @@
       if (cfg.engagement) {
         const E = cfg.engagement, pool = E.base ? S.filter(s => reach(s) >= idx(E.base) && idx(E.base) >= 0 || has(s, E.base)) : S;
         eng = `<h3>${esc(E.title || "Engagement")} (${pool.length})</h3><table><tr><th>Did this</th><th>Visits</th><th>Share</th></tr>` +
-          E.items.map(([l, e]) => { const n = pool.filter(s => has(s, e)).length; return `<tr><td>${esc(l)}</td><td>${n}</td><td>${pct(n, pool.length)}</td></tr>`; }).join("") + `</table>`;
+          E.items.map(([l, e]) => { const n = pool.filter(s => has(s, e)).length; return `<tr class="${pickable(e) ? "pick" : ""}" data-e="${esc(e)}" data-l="${esc(l)}"><td>${esc(l)}${pickable(e) ? " <span class=\"xf-who\">See who</span>" : ""}</td><td>${n}</td><td>${pct(n, pool.length)}</td></tr>`; }).join("") + `</table>`;
       }
 
       const bds = (cfg.breakdowns || []).map(b => {
@@ -128,7 +137,9 @@
       const mob = S.filter(x => x.dev === "mobile").length;
       el.innerHTML = `
         <div class="xf-ctl">
-          <select data-f="days">${[[7, "Last 7 days"], [30, "Last 30 days"], [90, "Last 90 days"], [365, "Last 12 months"]].map(([v, l]) => `<option value="${v}" ${view.days == v ? "selected" : ""}>${l}</option>`).join("")}</select>
+          <select data-f="days">${[["today", "Today"], ["yesterday", "Yesterday"], ["7", "Last 7 days"], ["30", "Last 30 days"], ["90", "Last 90 days"], ["365", "Last 12 months"], ["since", "From a date"]].map(([v, l]) => `<option value="${v}" ${view.range == v ? "selected" : ""}>${l}</option>`).join("")}</select>
+          <input type="date" data-f="since" value="${esc(view.since)}" ${view.range === "since" ? "" : "hidden"}>
+          <button type="button" class="xf-csv" data-f="csv">Export CSV</button>
           <select data-f="src"><option value="">All sources</option>${srcs.map(x => `<option ${view.src === x ? "selected" : ""}>${esc(x)}</option>`).join("")}</select>
           <select data-f="dev"><option value="">All devices</option><option value="mobile" ${view.dev === "mobile" ? "selected" : ""}>Mobile</option><option value="desktop" ${view.dev === "desktop" ? "selected" : ""}>Desktop</option></select>
         </div>
@@ -138,14 +149,24 @@
         <h3>Where people drop off</h3>
         <div class="xf-fn">${rows}</div>
         ${worst > 0 ? `<p class="xf-note">Biggest drop: ${esc(steps[worst].label)}${steps[worst].sub ? ` (${esc(steps[worst].sub)})` : ""}, ${worstLoss} ${worstLoss === 1 ? "visit" : "visits"} lost.</p>` : ""}
+        ${(() => { const days = [...new Set(S.map(x => x.d).filter(Boolean))].sort().reverse(); if (days.length < 2) return ""; const last = steps[steps.length - 1];
+          return `<h3>Day by day</h3><table><tr><th>Day</th><th>Visits</th><th>${esc(steps[1] ? steps[1].label : "")}</th><th>${esc(last.label)}</th></tr>` + days.map(d => { const G = S.filter(x => x.d === d), RG = G.map(reach); return `<tr><td>${d}</td><td>${G.length}</td><td>${RG.filter(m => m >= 1).length}</td><td>${RG.filter(m => m >= steps.length - 1).length}</td></tr>`; }).join("") + `</table>`; })()}
         ${eng}${bds}${tops}
         <p class="xf-note" style="margin-top:0">${mob} of ${S.length} visits on mobile. Source comes from the link's utm_source tag, or the site they came from. Tag every link you share, for example ?utm_source=instagram.${cfg.note ? " " + esc(cfg.note) : ""}</p>`;
-      el.querySelector('[data-f="days"]').onchange = e => { view.days = +e.target.value; load(); };
+      el.querySelector('[data-f="days"]').onchange = e => { view.range = e.target.value; view.days = view.range === "today" || view.range === "yesterday" ? 2 : view.range === "since" ? Math.max(2, Math.ceil((Date.now() - Date.parse(view.since || ymd(Date.now() - 6 * 864e5))) / 864e5) + 1) : +view.range; load(); };
+      el.querySelector('[data-f="since"]').onchange = e => { view.since = e.target.value; view.days = Math.max(2, Math.ceil((Date.now() - Date.parse(view.since)) / 864e5) + 1); load(); };
+      el.querySelector('[data-f="csv"]').onclick = () => {
+        const cols = ["day", "source", "campaign", "device", "furthest_step", "questions_answered", ...steps.filter(st => st.e).map(st => st.e), "params"];
+        const cell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        const lines = [cols.map(cell).join(",")].concat(S.map(x => { const m = reach(x); return [x.d, x.src, x.cmp, x.dev, m >= 0 ? steps[m].label : "", x.q, ...steps.filter(st => st.e).map(st => has(x, st.e) ? 1 : 0), Object.entries(x.p || {}).map(([k, v]) => k + "=" + v).join("; ")].map(cell).join(","); }));
+        const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8" })); a.download = `funnel-${(cfg.name || "visits")}-${d0}-to-${d1}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      };
+      el.querySelectorAll(".pick[data-e]").forEach(r => r.onclick = () => cfg.onPick && cfg.onPick(r.dataset.e, r.dataset.l));
       el.querySelector('[data-f="src"]').onchange = e => { view.src = e.target.value; draw(F); };
       el.querySelector('[data-f="dev"]').onchange = e => { view.dev = e.target.value; draw(F); };
     }
     load();
     return { reload: () => { Object.keys(cache).forEach(k => delete cache[k]); load(); } };
   }
-  w.XPLRFunnel = { mount, version: "1.0" };
+  w.XPLRFunnel = { mount, version: "1.1" };
 })(window);

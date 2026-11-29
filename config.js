@@ -17,7 +17,8 @@
      prioritize, robust, showcase, tapestry, testament, underscore, valuable, vibrant, journey, holistic, optimize your.
    - Once a thing has a name, keep it: the reading stays the reading.
    - Sentence case in source text (CSS uppercases the display face). No bold in running text, no emoji, no exclamation marks.
-   - No placeholders shipped. No amounts or doses on the page. Nothing says "medically supervised".
+   - No placeholders shipped. Nothing says "medically supervised". Doses appear only where Etienne wrote them
+     (his final copy dictation, v10, Nov 29 2026). Do not add doses he did not write.
    ===================================================================== */
 window.ICA = {
 
@@ -159,127 +160,125 @@ window.ICA = {
        Copy: Etienne's build brief, Nov 25 2026. */
     driverOrder: ["sleep", "stress", "recovery", "fuel", "focus"],
     drivers: {
-      sleep: {
-        label: "Sleep", code: "D-01", area: "Protocols doc Stack 04 · Sleep",
-        results: {
-          a: {
+      "sleep": {
+        "label": "Sleep",
+        "code": "D-01",
+        "area": "Protocols doc Stack 04 · Sleep",
+        "results": {
+          "a": {
             "id": "01A",
             "name": "Awake at 03:10",
-            "headline": "Something wakes you at 03:10. Find out what.",
-            "lead": "You told me you wake in the night and struggle to get back. I count eleven things that do this, and they don't share a fix. In people who eat light or early it's most often blood sugar running out. Most often isn't always, so check before you change anything.",
+            "headline": "You're waking up at 3AM. Let's find out why.",
+            "lead": "You wake in the night and struggle to get back to sleep. I can think of about ten different potential causes. The situation I've seen the most with my clients is that blood sugar drops and there isn't enough glycogen stored in the liver to support it. This leads to a surge in stress hormones like adrenaline and cortisol. This is a survival mechanism. When this happens in the middle of the night, we get jolted awake because the body is alerting us to go find more resources.",
             "causes": [
               {
                 "k": "A",
                 "name": "Blood sugar runs out overnight",
-                "why": "Nothing is eaten for eight hours, so the liver's stored sugar holds blood sugar up. When the store is short, adrenaline and then cortisol do the job. Adrenaline tends to peak between one and three in the morning.",
-                "tell": "you wake with a pounding heart or a busy head, dinner was light, early or low in carbohydrate, and eating something puts you back to sleep.",
+                "why": "The human body is intelligent. When we eat carbohydrates, the liver stores some in the form of glycogen. This storage system exists to ensure that our blood sugar remains stable. When the store runs low, the adrenal glands mobilize adrenaline and cortisol to break down lean tissue, which then converts to usable glycogen for your liver to stabilize blood sugar. Adrenaline tends to peak between one and three in the morning.",
+                "tell": "you wake up with a pounding heart or a busy head, you're in a calorie deficit, your dinner was light, early or low in carbohydrates and eating something helps get you back to sleep.",
                 "fix": [
-                  "Make dinner the larger meal: potatoes or rice, protein, salt.",
-                  "Have something small, sweet and salty at bedtime (milk with honey and a pinch of salt, or fruit with cheese) and leave a second by the bed.",
-                  "Avoid a large protein meal with no carbohydrate in the evening."
+                  "Make dinner the larger meal: potatoes or rice, protein, salt. Add in most of your dietary fats during this window to help slow absorption for overnight energy storage.",
+                  "Have something small, sweet and salty at bedtime (milk with honey and a pinch of salt, or fruit with cheese).",
+                  "Avoid a large protein meal with no carbohydrates in the evening.",
+                  "Before bed I take 500mg of magnesium glycinate, 5g of glycine and 1g of L-theanine. Magnesium calms down nerve activity, glycine lowers core body temperature, which is one of the signals that starts sleep, and L-theanine relaxes you without sedating you.",
+                  "Try 500mg of phosphatidylserine in the evening. In trials it reduces the rise in cortisol after physical stress, and you want cortisol at its lowest overnight."
                 ]
               },
               {
                 "k": "B",
                 "name": "Alcohol",
-                "why": "Alcohol shortens the time it takes to fall asleep and breaks up the second half of the night. It also makes a narrow airway worse.",
+                "why": "Alcohol shortens the time it takes to fall asleep but tampers with your sleep cycles. This happens mostly in the second half of the night, and that's when you wake up.",
                 "tell": "it happens on the nights you drink, even one or two, and you fell asleep fast.",
                 "fix": [
-                  "Three nights with none and compare.",
-                  "If you drink, finish early in the evening and with food."
+                  "Three nights with zero alcohol and compare.",
+                  "If you drink, finish early in the evening and with plenty of food.",
+                  "Try taking GlyNAC (glycine mixed with NAC) before having some drinks. This can reduce the negative effects of alcohol."
                 ]
               },
               {
                 "k": "C",
-                "name": "Caffeine still active",
-                "why": "Caffeine clears slowly and cuts deep sleep even when falling asleep feels normal.",
-                "tell": "your last coffee, tea or energy drink is after noon, and you wake alert with no hunger.",
+                "name": "Caffeine hasn't cleared yet",
+                "why": "Caffeine can take a while to metabolize in some people which can tamper with your deep sleep if there is too much of it in your system during your sleep window. Adenosine builds up in the brain while you're awake and makes you sleepy, and caffeine works by blocking it. A coffee after noon can still be in your system at midnight.",
+                "tell": "your last coffee, tea or energy drink is after noon, and you wake up alert with no hunger.",
                 "fix": [
-                  "Move the last caffeine to noon for a week.",
-                  "Then find the latest time that leaves the night unchanged and stop an hour before it."
+                  "Move the last caffeine to noon for a week. Limit total caffeine to a maximum of 400mg a day.",
+                  "Have your coffee with food and a bit of sugar. Caffeine on an empty stomach raises stress hormones, and you want those low by the evening. In general seek to increase overall carbohydrate consumption to meet the metabolic demands of the caffeine.",
+                  "Try 400-600mg of L-theanine, this greatly reduces the anxiety driven effects of the caffeine and allows the brain to enter a slower wave state for sleep."
                 ]
               },
               {
                 "k": "D",
                 "name": "The airway keeps closing",
-                "why": "A blocked nose or an airway that narrows in sleep wakes the brain to restart breathing. Lean people have this too, through jaw shape, tonsils or the nose.",
+                "why": "in some cases your airways can get blocked. If this happens during sleep, oxygen drops and the brain wakes you up to restart breathing. It can happen dozens of times an hour. Most common in people with higher BMI but lean people can have this too, through jaw shape, tonsils or the nose. This is a condition known as sleep apnea.",
                 "tell": "you snore, wake gasping, wake with a dry mouth or a headache, or get up to urinate.",
                 "fix": [
-                  "Record one night of audio on your phone, or ask whoever shares the bed.",
-                  "For a blocked nose: remove the allergen, rinse with saline made with boiled and cooled water, or try a nasal strip.",
-                  "Snoring with pauses means a sleep study. Do not tape your mouth over a blocked nose."
+                  "Record one night of audio on your phone to see if you snore.",
+                  "If your nose is blocked, try using a nasal strip or a saline rinse (made with boiled and cooled water) to open the airway.",
+                  "If you're snoring with pauses, that warrants a sleep study. Be mindful of using mouth tape. It's great to stop any potential mouth breathing but if your nasal airway is blocked, this can be dangerous. Make sure you're breathing fine through your nose while you sleep first."
                 ]
               },
               {
                 "k": "E",
                 "name": "The bladder",
-                "why": "A full bladder wakes you, and once awake the clock and the mind take over. Night urination more than once is also a sign of a closing airway.",
+                "why": "A full bladder will wake you up.",
                 "tell": "the first thing you notice on waking is needing to urinate.",
                 "fix": [
-                  "Do most of your drinking before late afternoon, with salt in it, and have the last large drink two hours before bed.",
+                  "Most conventional advice tells you to drink multiple liters of water per day. You don't need to drink nearly as much liquid as you think. It's much more important to make sure you are hydrated with adequate electrolytes. Do most of your drinking before late afternoon, with electrolytes. Don't drink too much before bed.",
                   "If it is more than once a night most nights, tell your doctor."
                 ]
               },
               {
                 "k": "F",
                 "name": "Reflux",
-                "why": "Stomach acid reaching the throat wakes you, often without obvious heartburn.",
+                "why": "Stomach acid reaching the throat can wake you up, often without obvious heartburn.",
                 "tell": "you wake with a cough, a sour taste or a burning chest, and it is worse after a late, large or fatty dinner or after alcohol.",
                 "fix": [
-                  "Finish dinner three hours before bed and keep it lower in fat.",
-                  "Raise the head of the bed a few centimetres.",
+                  "Finish dinner at least three hours before bed and keep it lower in fat.",
+                  "Raise the head of the bed a few centimetres. As a bonus this also encourages healthy glymphatic drainage, a process your body performs during sleep to clear out metabolic waste.",
                   "If this is you, skip the bedtime snack from cause A."
                 ]
               },
               {
                 "k": "G",
                 "name": "The room",
-                "why": "Heat, light, noise, a partner's schedule, a pet or a child can wake you at the same time every night.",
-                "tell": "you wake hot or sweating, you sleep through in other beds, or the waking lines up with heating, traffic or someone else's alarm.",
+                "why": "If your room is too hot, there's too much light, maybe some noise, all of this can cause wakes.",
+                "tell": "you wake hot or sweating, you sleep fine in other beds, or the waking lines up with elevated room temperature, too much light or ambient noise.",
                 "fix": [
-                  "A cooler, darker room; earplugs for a week as a test.",
-                  "Keep your feet warm even when the room is cool."
+                  "Keep the room cold, you should feel a bit chilly if you aren't using a blanket.",
+                  "Make sure the room is pitch black. Use blackout curtains for windows that leak in light. Cover any LED indicators with black tape.",
+                  "Use earplugs if there is too much noise."
                 ]
               },
               {
                 "k": "H",
-                "name": "A mind still at work",
-                "why": "Stress hormones held high by the day do not need low blood sugar to wake you.",
-                "tell": "you wake at the same time thinking about work, you are not hungry, and food does not help.",
+                "name": "Restless legs or pain",
+                "why": "An urge to move the legs, or a joint that hurts when you lie on it can definitely cause wakes.",
+                "tell": "the legs feel restless in the evening and better when you move, or one position always wakes you.",
                 "fix": [
-                  "Write tomorrow's list on paper before bed and close email by 21:00.",
-                  "Five minutes of slow breathing, exhale longer than inhale.",
-                  "If you are awake more than twenty minutes, get up and sit somewhere dim until sleepy. Waking three nights a week for three months is insomnia, and the treatment with the best record is CBT for insomnia."
+                  "Ask for ferritin and transferrin saturation; low iron is a known cause of restless legs. Don't take iron without seeing the result first.",
+                  "Review evening caffeine, alcohol and antihistamines, which make it worse.",
+                  "Try 600mg of magnesium glycinate and 800mg of L-theanine before bed, this can help calm down the muscles."
                 ]
               },
               {
                 "k": "I",
-                "name": "Restless legs or pain",
-                "why": "An urge to move the legs, or a joint that hurts when you lie on it, breaks sleep at the same point each night.",
-                "tell": "the legs feel restless in the evening and better when you move, or one position always wakes you.",
-                "fix": [
-                  "Ask for ferritin and transferrin saturation; low iron is a known cause of restless legs.",
-                  "Review evening caffeine, alcohol and antihistamines, which make it worse."
-                ]
-              },
-              {
-                "k": "J",
                 "name": "Nicotine or medication",
                 "why": "Nicotine is a stimulant with a short life, and some medicines disturb sleep.",
-                "tell": "you smoke or vape in the evening, or the waking started after a new prescription.",
+                "tell": "you smoke or vape in the evening, or the wake ups started after a new prescription.",
                 "fix": [
-                  "No nicotine in the two hours before bed.",
+                  "No nicotine at least two hours before bed.",
                   "Ask a pharmacist about timing. Do not stop anything prescribed."
                 ]
               },
               {
-                "k": "K",
-                "name": "Hormones",
-                "why": "Night sweats in perimenopause wake many women in the small hours, and sleep often worsens in the week before a period. In both sexes a slow thyroid leaves the liver with little stored sugar, which leads back to cause A.",
-                "tell": "you wake hot and damp, the waking follows your cycle, or you run cold all day with cold hands and feet.",
+                "k": "J",
+                "name": "Thyroid",
+                "why": "A sluggish thyroid (hypothyroidism) leaves the liver with little stored sugar, which leads back to cause A. Many people have subclinical or undiagnosed hypothyroidism in 2026. It's also not something that a blood test would really catch because it doesn't determine actual tissue + intra cellular concentration of thyroid hormone.",
+                "tell": "you wake hot and damp or you run cold all day with cold hands and feet.",
                 "fix": [
-                  "Note the dates for one cycle.",
-                  "Take the pattern to your doctor with the thyroid markers from the panel tier."
+                  "Conduct a basal temperature test. Hold a basal thermometer snugly in your armpit for 10 minutes right after you wake up. Repeat for 3-5 mornings and average out the readings. Normal range is 97.8–98.2°F (36.6–36.8°C), anything below that could be a hypothyroidism indicator. Also, try testing temperature after breakfast. If it drops since the waking temp, that's another potential signal of low thyroid activity. In optimal conditions temp should rise after a meal.",
+                  "On a blood test, look for TSH, ideally it would be below 1. A higher value could be an indication of a lagging thyroid.",
+                  "Selenium is part of the enzymes that convert T4 into active T3. I take 200mcg every now and then, a daily dose isn't needed because the body stores it. Stay under 400mcg a day from all sources. A dozen oysters a week covers it too."
                 ]
               }
             ],
@@ -291,7 +290,7 @@ window.ICA = {
                 "out": [
                   {
                     "a": "Yes",
-                    "m": "The airway comes first. Record a night and arrange a sleep study if there are pauses.",
+                    "m": "Your airway comes first. Record a night of audio and get a sleep study if there are pauses.",
                     "go": [
                       "D"
                     ]
@@ -334,7 +333,7 @@ window.ICA = {
                     "a": "Legs or pain",
                     "m": "",
                     "go": [
-                      "I"
+                      "H"
                     ]
                   },
                   {
@@ -351,7 +350,7 @@ window.ICA = {
                 "out": [
                   {
                     "a": "Alcohol",
-                    "m": "Three dry nights is the test.",
+                    "m": "Three nights with zero alcohol is the test.",
                     "go": [
                       "B"
                     ]
@@ -365,7 +364,7 @@ window.ICA = {
                   },
                   {
                     "a": "Neither",
-                    "m": "Go to the home test.",
+                    "m": "Go to the home test. (Next section)",
                     "go": []
                   }
                 ]
@@ -373,58 +372,28 @@ window.ICA = {
               {
                 "tier": "home",
                 "q": "Five mornings: take your pulse and temperature on waking, then again forty minutes after breakfast.",
-                "how": "Before getting out of bed. Count the pulse for a full minute.",
+                "how": "Before getting out of bed. Hold a basal thermometer snugly in your armpit for 10 minutes and count your pulse for a full minute.",
                 "out": [
                   {
                     "a": "Fast pulse on waking that settles after you eat",
-                    "m": "Stress hormones worked the night shift. Fuel is the first suspect, stress the second.",
+                    "m": "Stress hormones were holding your blood sugar up overnight. Look at dinner and the bedtime snack first.",
                     "go": [
-                      "A",
-                      "H"
+                      "A"
                     ]
                   },
                   {
                     "a": "Temperature under about 36.6 °C (98 °F) and a slow pulse, both rising after breakfast",
-                    "m": "A slow metabolic rate. Ask for the thyroid markers.",
+                    "m": "A slow metabolic rate but not necessarily hypothyroidism, which would be more likely if temperature dropped after breakfast.",
                     "go": [
-                      "K"
+                      "J"
                     ]
                   },
                   {
                     "a": "Both ordinary, little change",
-                    "m": "The cause is outside your chemistry: look again at alcohol, caffeine and the room.",
+                    "m": "Your thyroid is probably fine.",
                     "go": [
                       "B",
                       "C",
-                      "G"
-                    ]
-                  }
-                ]
-              },
-              {
-                "tier": "home",
-                "q": "Five nights with the bedtime snack from cause A.",
-                "how": "Change nothing else.",
-                "out": [
-                  {
-                    "a": "The waking stops or moves later",
-                    "m": "Overnight fuel was the cause. Keep the larger dinner.",
-                    "go": [
-                      "A"
-                    ]
-                  },
-                  {
-                    "a": "You wake and eating puts you back to sleep",
-                    "m": "The same cause, and the store is very short. Look at what you eat across the whole day.",
-                    "go": [
-                      "A"
-                    ]
-                  },
-                  {
-                    "a": "No change",
-                    "m": "Fuel is ruled out. That leaves a mind at work, or the room.",
-                    "go": [
-                      "H",
                       "G"
                     ]
                   }
@@ -437,7 +406,7 @@ window.ICA = {
                 "out": [
                   {
                     "a": "Insulin high while glucose is normal, or HbA1c creeping up",
-                    "m": "Your body is working hard to hold blood sugar level, which fits night dips. Take it to your doctor.",
+                    "m": "Your body is working hard to keep blood sugar stable, which fits with the night dips. Take it to your doctor.",
                     "go": [
                       "A"
                     ]
@@ -451,28 +420,21 @@ window.ICA = {
                 "out": [
                   {
                     "a": "Any of those three",
-                    "m": "TSH in the upper part of the range, free T3 in the lower part, or cholesterol that has risen: thyroid function is worth a proper look with your doctor.",
+                    "m": "TSH above 1, free T3 in the lower part of its range, or cholesterol that has crept up. Any of these can point to a sluggish thyroid. Compare it with your waking temperature and take it to your doctor.",
                     "go": [
-                      "K"
+                      "J"
                     ]
                   }
                 ]
               },
               {
                 "tier": "panel",
-                "q": "Ferritin with transferrin saturation; morning cortisol",
+                "q": "Ferritin with transferrin saturation",
                 "how": "",
                 "out": [
                   {
                     "a": "Low ferritin with low saturation",
                     "m": "Iron, if your legs are restless.",
-                    "go": [
-                      "I"
-                    ]
-                  },
-                  {
-                    "a": "Morning cortisol high or low",
-                    "m": "Context for the stress cause. One reading settles nothing; repeat it.",
                     "go": [
                       "H"
                     ]
@@ -483,13 +445,13 @@ window.ICA = {
             "actions": [
               [
                 "19:30",
-                "Dinner with carbohydrate, protein and salt, finished three hours before bed.",
-                "Enough to carry the night, early enough that reflux is not a factor."
+                "Dinner with carbohydrates, protein, salt and most of your fats for the day, finished three hours before bed.",
+                "Enough to carry you through the night, early enough that reflux isn't a factor."
               ],
               [
                 "Evening",
                 "No alcohol, and no caffeine after noon.",
-                "Removes two of the eleven causes in one night."
+                "Rules out two of the ten causes in one night."
               ],
               [
                 "On waking",
@@ -497,126 +459,136 @@ window.ICA = {
                 "Day one of the home test."
               ]
             ],
-            "outcome": [
-              "03:10",
-              "Asleep",
-              "The night runs to morning in one piece, and you are up before the alarm because you are done sleeping."
-            ],
+            "outcome": "03:10 · Asleep\nYou sleep through the night in one piece, and you are up before the alarm because you are done sleeping.",
             "pdf": "page 5, the 19:30 dinner and the 21:00 wind-down, and Stack 07 · Sleep.",
             "call": "Ask which causes they marked. Then dinner (what and when), weeknight drinks, snoring, and whether eating at 03:10 has ever put them back to sleep.",
             "opener": "The night waking stood out. When you wake, what is the first thing you notice?"
           },
-          b: {
+          "b": {
             "id": "01B",
             "name": "Eight hours, never enough",
-            "headline": "The hours are there. Find what is making them shallow.",
-            "lead": "You get a full night in bed and wake up unrested. When I see that, it's one of four things: the sleep is being broken in ways you don't remember, it's timed wrong, there's less of it than your tracker says, or the tiredness isn't coming from sleep at all.",
+            "headline": "You're getting your eight hours but still waking up tired. Let's find out why.",
+            "lead": "You spend a full night in bed and wake up feeling like you barely slept. I can think of about eleven causes, and they fall into four groups. Something keeps breaking up your sleep without you remembering it, your sleep is happening at the wrong time for your body clock, your sleep cycles are getting fragmented or the tiredness is coming from somewhere other than sleep. In my experience, the usual cause has nothing to do with sleep itself, but a bottleneck in micronutrients & minerals. The first cause I'd look at is your breathing, because it's the highest return for the amount of effort it takes.",
             "causes": [
               {
                 "k": "A",
                 "name": "The airway keeps closing",
-                "why": "Enough time in bed does not make up for an airway that keeps closing. Each closure pulls you out of deep sleep without fully waking you.",
-                "tell": "you snore, someone has seen you stop breathing, you wake with a dry mouth or a headache, you urinate at night, or you are sleepy in the day.",
+                "why": "This is sleep apnea. Your airway narrows or closes while you sleep, oxygen drops, and the brain pulls you out of deep sleep just enough to restart breathing. It can happen dozens of times an hour and you won't remember any of it. You were in bed for eight hours but very little of it was deep sleep. It's most common in people with higher BMI but lean people can have this too, through jaw shape, tonsils or the nose.",
+                "tell": "you snore, someone has seen you stop breathing, you wake up with a dry mouth or a headache, you get up to urinate at night, or you're sleepy during the day.",
                 "fix": [
-                  "Record one night of audio, or ask whoever shares the bed.",
-                  "Snoring with pauses means a sleep study. Nothing on this page replaces it.",
-                  "For a blocked nose: remove the allergen, saline rinse with boiled and cooled water, or a nasal strip. No mouth tape over a blocked nose."
+                  "Record one night of audio on your phone to see if you snore.",
+                  "If you're snoring with pauses, that warrants a sleep study.",
+                  "If your nose is blocked, try a nasal strip or a saline rinse (made with boiled and cooled water). Be mindful of using mouth tape. It's great to stop any potential mouth breathing but if your nasal airway is blocked, this can be dangerous. Make sure you're breathing fine through your nose while you sleep first."
                 ]
               },
               {
                 "k": "B",
-                "name": "Caffeine cutting deep sleep",
-                "why": "Caffeine after noon is still in the blood at midnight. It reduces deep sleep even when you fall asleep easily.",
-                "tell": "you have caffeine after noon and fall asleep without trouble.",
+                "name": "Caffeine is cutting into your deep sleep",
+                "why": "Adenosine builds up in the brain while you're awake and makes you sleepy. Caffeine works by blocking it. It can take a while to metabolize in some people, so a coffee after noon can still be in your system at midnight. You might fall asleep without any trouble, but you get less deep sleep while it's there. The other thing to consider is that caffeine is a powerful metabolic stimulant. You need enough fuel to match the increased metabolic demands, otherwise you risk the body going into survival mode and producing more stress hormones that can keep you on high alert.",
+                "tell": "you have caffeine after noon and you fall asleep without trouble.",
                 "fix": [
-                  "Last caffeine at noon for two weeks, then judge the mornings."
+                  "No caffeine after noon for a couple of weeks. Limit total caffeine to a maximum of 400mg a day.",
+                  "Have your coffee with food and a bit of sugar. Caffeine on an empty stomach raises stress hormones, and you want those low by the evening. In general seek to increase overall carbohydrate consumption to meet the metabolic demands of the caffeine.",
+                  "Try 400-600mg of L-theanine, this greatly reduces the anxiety driven effects of the caffeine and allows the brain to enter a slower wave state for sleep."
                 ]
               },
               {
                 "k": "C",
-                "name": "Alcohol",
-                "why": "It trades faster sleep for a worse second half of the night.",
-                "tell": "the worst mornings follow evenings with a drink.",
+                "name": "Alcohol & Benzos",
+                "why": "Alcohol helps you fall asleep faster but tampers with your sleep cycles, mostly in the second half of the night. You stay asleep, but the sleep feels lighter and more fragmented. This mechanism is also well documented among most sedative medications, especially benzodiazepines.",
+                "tell": "your worst mornings come after an evening with a drink.",
                 "fix": [
-                  "Two weeks without on work nights."
+                  "Two weeks with zero alcohol on work nights and compare.",
+                  "If you drink, finish early in the evening and with plenty of food.",
+                  "If you are taking any sedative medications, try tapering the dosage very slowly over the course of a couple weeks. If you're taking benzos, be careful not to stop them abruptly.",
+                  "Try taking GlyNAC (glycine mixed with NAC) before having some drinks. This can reduce the negative effects of alcohol."
                 ]
               },
               {
                 "k": "D",
-                "name": "A clock running late or irregular",
-                "why": "A body clock that gets no morning daylight, or a wake time that moves, releases melatonin late. You sleep at the wrong point of your own night.",
-                "tell": "your weekend wake time is more than an hour later than weekdays, you are not sleepy until late, and Monday is the worst morning.",
+                "name": "Your body clock is running late",
+                "why": "Our biology runs on light. Morning sunlight tells our body the day has started, which dictates our cortisol rhythm, testosterone output, dopamine signaling and the nighttime melatonin rise. If you get very little morning light, or your wake time keeps moving, this signaling is disrupted. You end up having all this energy when you want to sleep but super tired when you want to be awake and alert.",
+                "tell": "you wake up more than an hour later on weekends, you don't get sleepy until late, and Monday is the morning you dread the most.",
                 "fix": [
-                  "One wake time, seven days a week.",
-                  "Fifteen minutes outside within an hour of waking; outdoor light is thousands of lux and a bright room is a few hundred.",
-                  "Dim the evening, screens closed by 21:00, bedroom fully dark."
+                  "Force the same wake time, seven days a week. Even if it sucks for the first few days.",
+                  "Get outside within an hour of waking, for at least 15 minutes. The millions of photosensitive neurons behind your eyes will thank you.",
+                  "Dim the lights in the evening and close the screens by 21:00. Make sure the bedroom is pitch black.",
+                  "Try 5g of glycine before bed. It lowers core body temperature, which is one of the signals that starts sleep."
                 ]
               },
               {
                 "k": "E",
                 "name": "Less sleep than you think",
-                "why": "Time in bed is not time asleep. A tracker counts lying still.",
-                "tell": "you need the alarm every day, and on holiday you sleep an hour or two longer and feel fine.",
+                "why": "Time in bed and time asleep are two different numbers. Your eight hours could really be six and a half.",
+                "tell": "you need the alarm every day, and on vacation you sleep an hour or two longer and feel fine.",
                 "fix": [
-                  "Count the sleep window back from your wake time and add thirty minutes for two weeks."
+                  "Count back from your wake time and go to bed thirty minutes earlier for two weeks."
                 ]
               },
               {
                 "k": "F",
                 "name": "Sleeping cold",
-                "why": "Deep sleep rises with body temperature. A body with a slow metabolic rate goes to bed cold and sleeps light, with a lot of dreaming.",
-                "tell": "your hands and feet are cold at bedtime and your waking temperature is low.",
+                "why": "The room should be cold but your body should be warm. The amount of deep sleep your body gets is proportional to body temperature, mediated by your metabolic rate. When your metabolic rate is low, which usually comes back to a sluggish thyroid, you go to bed with cold hands and feet, you sleep light, you dream a lot but miss out on that deep slow wave sleep you need to recover fully. Many people have subclinical or undiagnosed hypothyroidism in 2026. It's also not something that a blood test can reliably catch because it doesn't determine actual tissue and intracellular concentration of thyroid hormone, so I'd start with temperature.",
+                "tell": "your hands and feet are cold at bedtime and your waking temperature is low. Also if your room is too hot.",
                 "fix": [
-                  "A hot shower or bath before bed, or warm your feet.",
-                  "Something sweet and salty at bedtime raises temperature.",
-                  "Ask for the thyroid markers in the panel tier."
+                  "Take a hot shower or bath before bed, or wear socks.",
+                  "Have something sweet and salty at bedtime (milk with honey and a pinch of salt). This raises body temperature.",
+                  "Conduct a basal temperature test. Hold a basal thermometer snugly in your armpit for 10 minutes right after you wake up. Repeat for 3-5 mornings and average out the readings. Normal range is 97.8–98.2°F (36.6–36.8°C), anything below that could be a hypothyroidism indicator. Also, try testing temperature after breakfast. If it drops since the waking temp, that's another potential signal of low thyroid activity. In optimal conditions temp should rise after a meal.",
+                  "On a blood test, look for TSH, ideally it would be below 1. A higher value could be an indication of a lagging thyroid.",
+                  "Selenium is part of the enzymes that convert T4 into active T3. I take 200mcg every now and then, a daily dose isn't needed because the body stores it. Stay under 400mcg a day from all sources. A dozen oysters a week covers it too."
                 ]
               },
               {
                 "k": "G",
                 "name": "Stress hormones through the night",
-                "why": "When dinner was short on carbohydrate, adrenaline and cortisol hold blood sugar up overnight. You sleep, lightly, and wake with a fast pulse and no appetite.",
-                "tell": "you wake often for a moment, your pulse is fast on waking, and breakfast does not appeal.",
+                "why": "When dinner is light or low in carbohydrates, the liver runs out of glycogen partway through the night. Adrenaline and cortisol get released to keep blood sugar stable, and adrenaline tends to peak between one and three in the morning. Sometimes that jolts you awake. Other times you stay asleep but it stays shallow, and you wake up with a fast pulse and no appetite.",
+                "tell": "you wake up briefly several times a night, your pulse is fast in the morning, and breakfast doesn't appeal to you.",
                 "fix": [
-                  "Carbohydrate, protein and salt at dinner.",
-                  "See result 01A, cause A, for the bedtime test."
+                  "Make dinner the larger meal: potatoes or rice, protein, salt. Add in most of your dietary fats during this window to help slow absorption for overnight energy storage.",
+                  "Have something small, sweet and salty at bedtime (milk with honey and a pinch of salt, or fruit with cheese).",
+                  "Avoid a large protein meal with no carbohydrates in the evening.",
+                  "Before bed I take 500mg of magnesium glycinate, 5g of glycine and 1g of L-theanine. Magnesium calms down nerve activity, glycine lowers core body temperature, which is one of the signals that starts sleep, and L-theanine relaxes you without sedating you.",
+                  "Try 500mg of phosphatidylserine in the evening. In trials it reduces the rise in cortisol after physical stress, and you want cortisol at its lowest overnight."
                 ]
               },
               {
                 "k": "H",
                 "name": "Restless legs or low iron",
-                "why": "Legs that move through the night fragment sleep without waking you fully.",
-                "tell": "you feel an urge to move your legs at rest in the evening, or a partner says you kick.",
+                "why": "Your legs can keep moving through the night without fully waking you up, and that breaks up your sleep. Low iron is a known cause.",
+                "tell": "you feel an urge to move your legs in the evening when you're resting, or your partner says you kick.",
                 "fix": [
-                  "Ask for ferritin and transferrin saturation. Iron is taken on the result, never blind.",
-                  "Review caffeine, alcohol and antihistamines."
+                  "Ask for ferritin and transferrin saturation; low iron is a known cause of restless legs. Don't take iron without seeing the result first.",
+                  "Review evening caffeine, alcohol and antihistamines, which make it worse.",
+                  "Try 600mg of magnesium glycinate and 800mg of L-theanine before bed, this can help calm down the muscles."
                 ]
               },
               {
                 "k": "I",
-                "name": "Breaks you do not remember",
-                "why": "Pain, reflux, heat, noise, a partner, a pet or children produce dozens of brief arousals.",
-                "tell": "the tracker shows many awakenings, or you sleep better alone or away from home.",
+                "name": "Wake ups you don't remember",
+                "why": "Pain, reflux, heat, noise, a partner, a pet, kids. Each one can pull you out of deep sleep for a few seconds, dozens of times a night, and you won't remember any of it in the morning.",
+                "tell": "your tracker shows a lot of awakenings, or you sleep better alone or away from home.",
                 "fix": [
-                  "Find the main disruptor and remove it for a week before trying anything else."
+                  "Find the main disruptor and remove it for a week before you try anything else.",
+                  "Keep the room cold and pitch black. Use blackout curtains for windows that leak in light, cover any LED indicators with black tape, and use earplugs if there is too much noise."
                 ]
               },
               {
                 "k": "J",
                 "name": "Medication and sleep aids",
-                "why": "Sedating antihistamines, some antidepressants, cannabis and melatonin taken late can all leave a heavy morning.",
-                "tell": "the unrested mornings began with something you take, or you use something to get to sleep.",
+                "why": "Sedating antihistamines, some antidepressants, cannabis and melatonin taken late can all leave you groggy the next morning. Being sedated for eight hours is different from sleeping for eight hours.",
+                "tell": "the tired mornings started with something you take, or you use something to get to sleep.",
                 "fix": [
-                  "List what you take and when, and ask a pharmacist. Do not stop anything prescribed."
+                  "Don't stop taking anything prescribed. Aside from that, take out one sleep aid at a time to see what's causing the disruption. Anti histamines in particular like Benadryl are notorious for causing next day grogginess due to the anti-cholinergic mechanism."
                 ]
               },
               {
                 "k": "K",
-                "name": "A cause outside sleep",
-                "why": "Anaemia, low iron, thyroid disease, low vitamin D, poor blood sugar control, a lingering infection and depression all feel like unrefreshing sleep.",
-                "tell": "you are tired all day whatever the night was like, and it has lasted more than three months.",
+                "name": "A cause outside of sleep",
+                "why": "Sometimes the sleep is fine and the energy is missing for another reason. Anemia, low iron, a sluggish thyroid, low vitamin D, poor blood sugar control, a lingering infection and depression all feel exactly like bad sleep.",
+                "tell": "you're tired all day no matter how the night went, and it has been more than three months.",
                 "fix": [
-                  "The panel tier below, then your doctor with the results."
+                  "Get the blood markers in the checks below, then take the results to your doctor.",
+                  "Make sure you get in your micronutrients and minerals. In my experience this is the usual bottleneck. Weekly beef liver and oysters is enough to cover most of it, and magnesium is the one I take every day: 500mg of magnesium malate in the morning and 500mg of magnesium glycinate before bed."
                 ]
               }
             ],
@@ -628,7 +600,7 @@ window.ICA = {
                 "out": [
                   {
                     "a": "Yes to any",
-                    "m": "Airway first.",
+                    "m": "Your airway comes first.",
                     "go": [
                       "A"
                     ]
@@ -666,7 +638,7 @@ window.ICA = {
                 "out": [
                   {
                     "a": "Yes",
-                    "m": "The clock.",
+                    "m": "Your body clock.",
                     "go": [
                       "D"
                     ]
@@ -681,18 +653,18 @@ window.ICA = {
               {
                 "tier": "now",
                 "q": "With no alarm for a week, what happens?",
-                "how": "Think of your last holiday.",
+                "how": "Think of your last vacation.",
                 "out": [
                   {
                     "a": "You sleep longer and feel fine",
-                    "m": "You are short on sleep.",
+                    "m": "You're short on sleep.",
                     "go": [
                       "E"
                     ]
                   },
                   {
                     "a": "You sleep longer and still feel flat",
-                    "m": "Something is breaking the sleep, or the cause is outside it.",
+                    "m": "Something is breaking up your sleep, or the cause is outside of it.",
                     "go": [
                       "A",
                       "I",
@@ -753,7 +725,7 @@ window.ICA = {
                 "out": [
                   {
                     "a": "Mornings improve",
-                    "m": "Timing or stimulants were the cause. Add them back one at a time to see which.",
+                    "m": "It was timing or stimulants. Add them back one at a time to see which.",
                     "go": [
                       "B",
                       "C",
@@ -775,8 +747,8 @@ window.ICA = {
                 "how": "",
                 "out": [
                   {
-                    "a": "Low ferritin, low saturation or low haemoglobin",
-                    "m": "Iron or anaemia.",
+                    "a": "Low ferritin, low saturation or low hemoglobin",
+                    "m": "Iron or anemia.",
                     "go": [
                       "H",
                       "K"
@@ -791,7 +763,7 @@ window.ICA = {
                 "out": [
                   {
                     "a": "Any of those three",
-                    "m": "TSH in the upper part of the range, free T3 in the lower part, or cholesterol that has risen: thyroid function is worth a proper look with your doctor.",
+                    "m": "TSH above 1, free T3 in the lower part of its range, or cholesterol that has crept up. Any of these can point to a sluggish thyroid. Compare it with your waking temperature and take it to your doctor.",
                     "go": [
                       "F"
                     ]
@@ -805,7 +777,7 @@ window.ICA = {
                 "out": [
                   {
                     "a": "Insulin high, or HbA1c creeping up",
-                    "m": "Fits night-time stress hormones.",
+                    "m": "Fits with stress hormones running at night.",
                     "go": [
                       "G"
                     ]
@@ -823,8 +795,8 @@ window.ICA = {
             "actions": [
               [
                 "06:30",
-                "Get up at the same time you will keep all week, then fifteen minutes outside.",
-                "Sets the clock, and it is the base every other test is read against."
+                "Get up at the time you'll keep all week, then get outside for fifteen minutes.",
+                "This sets your body clock, and every other test gets read against it."
               ],
               [
                 "Noon",
@@ -834,166 +806,142 @@ window.ICA = {
               [
                 "Tonight",
                 "Record the night's audio.",
-                "The airway is the one cause no routine fixes, so it is checked first."
+                "Your airway is the one cause no routine can fix, so we check it first."
               ]
             ],
-            "outcome": [
-              "06:10",
-              "Up before the alarm",
-              "Awake because you are done sleeping, with something to spend on the first hour."
-            ],
+            "outcome": "06:10 · Up before the alarm\nYou wake up because you're done sleeping, with energy to spend on the first hour.",
             "pdf": "page 2, the 06:30 wake-up; page 5, the 21:00 wind-down; Stack 07 · Sleep.",
             "call": "Ask about snoring first, then the last coffee, weekend wake time and what the hour before bed looks like. A yes on snoring goes to a sleep study before any protocol.",
             "opener": "Full nights that don't restore you stood out. Has anyone ever told you that you snore?"
           }
         }
       },
-      stress: {
-        label: "Stress Load", code: "D-02", area: "Protocols doc Stack 11 · Cortisol / nervous system",
-        results: {
-          a: {
+      "stress": {
+        "label": "Stress Load",
+        "code": "D-02",
+        "area": "Protocols doc Stack 11 · Cortisol / nervous system",
+        "results": {
+          "a": {
             "id": "02A",
             "name": "Still wired at 17:30",
-            "headline": "You finish work wired. Find what is holding the switch on.",
-            "lead": "You close the laptop and you're still on edge. That's adrenaline, and I can't tell from a questionnaire what's holding it up. Food, caffeine, salt, how your day ends, training, sleep and thyroid can each do it.",
+            "headline": "You finish work and you're still wired. Let's find out what's keeping you switched on.",
+            "lead": "You get home, work is finished and you want to unwind but you're still on edge. That feeling is your nervous system locked into a hyper arousal state. This situation is very common and not necessarily a bad thing, it just depends on what you are optimizing for. Assuming you would rather tune down your stress load, the first thing I would look at is food intake. When you go the whole afternoon on coffee and nothing else, blood sugar drops and the body releases adrenaline and cortisol to bring it back up. Those hormones take a significant amount of time to clear and will keep you in a hyper aroused state.",
             "causes": [
               {
                 "k": "A",
                 "name": "Nothing eaten since lunch",
-                "why": "When blood sugar drops, adrenaline and cortisol hold it up. An afternoon of coffee and no food runs on those two hormones, and they do not switch off at 17:30.",
+                "why": "When blood sugar drops, the adrenal glands release adrenaline and cortisol to raise it back up. If your afternoon is coffee and no food, you're running on those two hormones for hours. They keep you alert and productive, which is why it's easy to miss, but they're still in your system when you get home.",
                 "tell": "you eat nothing between lunch and dinner, your hands are cold late in the day, and you calm down within half an hour of eating.",
                 "fix": [
-                  "At 15:30 have fruit or juice with something salty, and no coffee with it.",
-                  "Carbohydrate and protein at lunch."
+                  "At 15:30 have fruit or juice with something salty. No coffee with it.",
+                  "Make sure lunch has carbohydrates and protein."
                 ]
               },
               {
                 "k": "B",
                 "name": "Caffeine, too much or too late",
-                "why": "Caffeine raises the rate at which you burn fuel. Without food behind it, the lift is adrenaline.",
-                "tell": "you have three or more cups, or any after 14:00, and feel tired and wired together.",
+                "why": "Caffeine is a metabolic stimulant. It raises the rate at which your cells use energy. That's great when there is fuel to meet the demand. When there isn't, the body releases stress hormones to make up the difference, and the lift you feel is really adrenaline. It also takes a while to metabolize, so a cup after noon can still be in your system when you get home.",
+                "tell": "you have three or more cups, or any after 14:00, and you feel tired and wired at the same time.",
                 "fix": [
-                  "Two cups, both with food, the last at noon."
+                  "Two cups, both with food, the last one at noon.",
+                  "Put sugar or milk in the cup. I have my espresso with sugar, with breakfast.",
+                  "Try 400-600mg of L-theanine with your coffee, this greatly reduces the anxiety driven effects of the caffeine."
                 ]
               },
               {
                 "k": "C",
                 "name": "Low salt",
-                "why": "Salt restriction raises adrenaline. Sodium also helps hold blood sugar.",
-                "tell": "you avoid salt or sweat a lot, feel light-headed on standing, or crave salty food.",
+                "why": "I really want to emphasize the importance of salt, because we can use so much more than we think and what we have been taught is the reasonable limit. Most conventional advice tells you to cut back. When sodium runs low, the body raises adrenaline to compensate. Sodium also helps keep blood sugar stable. Water follows sodium. Without enough salt, most of what you drink passes straight through. Sodium also helps to keep Aldosterone in check, which can also be responsible for arousal.",
+                "tell": "you avoid salt or sweat a lot, you get light-headed when you stand up, or you crave salty food.",
                 "fix": [
-                  "Salt food to taste.",
-                  "A salted drink after heavy sweating."
+                  "Salt your food to taste. Your taste for salt is a good guide to how much you need at first but you can actually start to gradually push past this. Don't worry about blood pressure, this is a misunderstanding of how sodium works in the body.",
+                  "If you exercise heavily, you'll lose more salt via sweat, so you should consume more of it.",
+                  "Add electrolytes to your first glass of water. Mine has a small pinch of salt, 1g of potassium chloride and 500mg of magnesium malate. Sodium holds water in the blood and potassium holds it inside your cells."
                 ]
               },
               {
                 "k": "D",
-                "name": "The day has no end",
-                "why": "A workday that stops only when time runs out leaves every open task still running in your head.",
-                "tell": "work ends by interruption, the phone carries it into the evening, and you are wired even on days you ate well.",
+                "name": "Fast, shallow breathing",
+                "why": "Sitting for hours in front of a screen might have you holding your breath and breathing from the upper chest without noticing, which keeps your heart rate up. Slow breathing with long exhales does the opposite: it increases vagal activity and lowers heart rate. Sitting for too long also worsens breathing due to posture degradation over time.",
+                "tell": "you sigh or yawn a lot, your chest or jaw is tight, or your fingers tingle.",
                 "fix": [
-                  "A shutdown routine: write tomorrow's first task, close the laptop, say out loud that you are done.",
-                  "No work messages after a fixed time.",
-                  "Learn something new during the week. In one workplace study it buffered stress where relaxation techniques did not."
+                  "Five minutes at about six breaths a minute, with the exhale longer than the inhale.",
+                  "Breathe through your nose at the desk. Get up frequently to move around."
                 ]
               },
               {
                 "k": "E",
-                "name": "No break between work and home",
-                "why": "Going from desk to car to kitchen gives the body no signal that the state has changed.",
-                "tell": "you are indoors from morning to evening and go straight from the last call to the house.",
+                "name": "Hard training late",
+                "why": "A hard session in the evening raises adrenaline for hours afterwards.",
+                "tell": "you're only wired on the evenings you train.",
                 "fix": [
-                  "Ten minutes outside on foot before going home, phone left behind, while it is still light."
+                  "Move hard sessions before 17:00, or keep the evening ones easy.",
+                  "Try 500mg of phosphatidylserine after an evening session. In trials it reduces the rise in cortisol after physical stress."
                 ]
               },
               {
                 "k": "F",
-                "name": "Fast, shallow breathing",
-                "why": "Hours at a screen bring breath-holding and upper-chest breathing, which keep heart rate up.",
-                "tell": "you sigh or yawn a lot, your chest or jaw is tight, or your fingers tingle.",
-                "fix": [
-                  "Five minutes at about six breaths a minute with the exhale longer than the inhale.",
-                  "Breathe through the nose at the desk."
-                ]
-              },
-              {
-                "k": "G",
-                "name": "Hard training late",
-                "why": "A hard session in the evening raises adrenaline for hours.",
-                "tell": "you are wired on training evenings only.",
-                "fix": [
-                  "Move hard sessions before 17:00, or keep evening ones easy."
-                ]
-              },
-              {
-                "k": "H",
                 "name": "A short night before",
-                "why": "Sleep loss raises next-day cortisol and makes ordinary pressure feel sharper.",
-                "tell": "the wired evenings follow nights under seven hours.",
+                "why": "Sleep deprivation causes the entire system to lag behind. Insulin signaling stalls, hormones are depleted but paradoxically this can actually result in elevated stress, heart rate and energy consumption, leading to a \"tired but wired\" kind of feeling.",
+                "tell": "the wired evenings come after nights with clear sleep deprivation.",
                 "fix": [
                   "Work through the Sleep result first."
                 ]
               },
               {
-                "k": "I",
-                "name": "Scrolling in every gap",
-                "why": "News and social feeds fill each pause with something to react to.",
-                "tell": "the phone is in your hand in every lift, queue and break.",
+                "k": "G",
+                "name": "Scrolling your phone constantly",
+                "why": "News and social feeds fill every pause with something to react to, so your nervous system never gets a break during the day. As a high functioning person, it's a really good idea to relentlessly audit your intake of external stimuli. This directly feeds into your ongoing mental/emotional state and stress levels.",
+                "tell": "the phone is in your hand in every elevator, line and break.",
                 "fix": [
-                  "One week off social media. In a 154-person study a week's break lowered anxiety."
+                  "Add time limits to your apps in the phone's settings. If you keep skipping them just delete the apps completely. You're honestly not missing as much as you think. Human civilization was never historically able to know the thoughts and opinions of people halfway across the world."
+                ]
+              },
+              {
+                "k": "H",
+                "name": "A sluggish thyroid covered by adrenaline",
+                "why": "When the thyroid is underactive, the body often compensates with adrenaline to keep energy up. Stress hormones then slow the conversion of T4 into T3, the active thyroid hormone, so the state feeds itself. In a study of working hours, hypothyroidism was 2.6 times as common in people working 53 to 83 hours a week as in those working 36 to 42. Many people have subclinical or undiagnosed hypothyroidism in 2026. It's also not something that a blood test would really catch because it doesn't determine actual tissue and intracellular concentration of thyroid hormone, so I'd start with temperature.",
+                "tell": "you run cold, your waking temperature is low while your pulse is fast, and this has built up over months.",
+                "fix": [
+                  "Conduct a basal temperature test. Hold a basal thermometer snugly in your armpit for 10 minutes right after you wake up. Repeat for 3-5 mornings and average out the readings. Normal range is 97.8–98.2°F (36.6–36.8°C), anything below that could be a hypothyroidism indicator. Also, try testing temperature after breakfast. If it drops since the waking temp, that's another potential signal of low thyroid activity. In optimal conditions temp should rise after a meal.",
+                  "On a blood test, look for TSH, ideally it would be below 1. A higher value could be an indication of a lagging thyroid.",
+                  "Selenium is part of the enzymes that convert T4 into active T3. I take 200mcg every now and then, a daily dose isn't needed because the body stores it. Stay under 400mcg a day from all sources. A dozen oysters a week covers it too."
+                ]
+              },
+              {
+                "k": "I",
+                "name": "Stimulants and medication",
+                "why": "Nicotine, pre-workout powders, decongestants, ADHD medication and a thyroid dose that's too high can all do this.",
+                "tell": "the wired feeling tracks with something you take.",
+                "fix": [
+                  "This is kinda tricky because if you're taking stimulants in the first place it means that you probably need them but at the same time they can backfire and leave you with less net energy than before. I would just audit everything you're taking. If anything is prescribed keep taking it but maybe look towards tapering off."
                 ]
               },
               {
                 "k": "J",
-                "name": "A slow thyroid covered by adrenaline",
-                "why": "When thyroid function is low the body often compensates with adrenaline. Stress hormones then slow the conversion of thyroid hormone to its active form, and the state feeds itself. In a study of working hours, hypothyroidism was 2.6 times as common in people working 53 to 83 hours a week as in those working 36 to 42.",
-                "tell": "you run cold, your waking temperature is low while your pulse is fast, and this has built over months.",
-                "fix": [
-                  "Ask for the thyroid markers in the panel tier."
-                ]
-              },
-              {
-                "k": "K",
-                "name": "Stimulants and medication",
-                "why": "Nicotine, pre-workout powders, decongestants, attention medication and too high a dose of thyroid medication all do this.",
-                "tell": "the wired feeling tracks with something you take.",
-                "fix": [
-                  "Ask your pharmacist or prescriber about dose and timing."
-                ]
-              },
-              {
-                "k": "L",
                 "name": "Alcohol as the off switch",
-                "why": "A drink brings you down for an hour, then raises heart rate and breaks the night, so tomorrow starts higher.",
+                "why": "A drink brings you down for about an hour. After that it raises your heart rate and tampers with your sleep cycles, mostly in the second half of the night, so you start tomorrow from a higher baseline.",
                 "tell": "you need a drink to come down.",
                 "fix": [
-                  "Swap it for the 15:30 food and the walk for one week and compare."
-                ]
-              },
-              {
-                "k": "M",
-                "name": "Anxiety that is not about the day",
-                "why": "Some people are on edge whatever the day held.",
-                "tell": "you are wired on weekends and on holiday too.",
-                "fix": [
-                  "Raise it with your doctor. It is common and treatable."
+                  "Swap it for the 15:30 snack and the slow breathing for one week and compare.",
+                  "If you drink, finish early in the evening and with plenty of food.",
+                  "Try taking GlyNAC (glycine mixed with NAC) before having some drinks. This can reduce the negative effects of alcohol."
                 ]
               }
             ],
             "tree": [
               {
                 "tier": "now",
-                "q": "Are you also wired on weekends and on holiday?",
+                "q": "Are you also wired on weekends and on vacation?",
                 "how": "",
                 "out": [
                   {
                     "a": "Yes",
-                    "m": "The workday is not the cause.",
+                    "m": "The workday isn't the cause.",
                     "go": [
                       "B",
-                      "J",
-                      "K",
-                      "M"
+                      "H",
+                      "I"
                     ]
                   },
                   {
@@ -1025,21 +973,21 @@ window.ICA = {
               },
               {
                 "tier": "now",
-                "q": "On the wired days, did you train after 18:00 or sleep under seven hours the night before?",
+                "q": "On the wired days, did you train after 18:00 or go short on sleep the night before?",
                 "how": "",
                 "out": [
                   {
                     "a": "Trained late",
                     "m": "",
                     "go": [
-                      "G"
+                      "E"
                     ]
                   },
                   {
                     "a": "Slept short",
                     "m": "",
                     "go": [
-                      "H"
+                      "F"
                     ]
                   },
                   {
@@ -1065,18 +1013,17 @@ window.ICA = {
                   },
                   {
                     "a": "Pulse flat, head still racing",
-                    "m": "The cause is how the day ends.",
+                    "m": "Look at your breathing and your phone.",
                     "go": [
                       "D",
-                      "E",
-                      "I"
+                      "G"
                     ]
                   },
                   {
                     "a": "Low waking temperature with a fast waking pulse",
                     "m": "Thyroid markers.",
                     "go": [
-                      "J"
+                      "H"
                     ]
                   }
                 ]
@@ -1103,23 +1050,23 @@ window.ICA = {
               },
               {
                 "tier": "home",
-                "q": "Three days with the shutdown routine and the ten minutes outside.",
+                "q": "Three days with time limits on your apps and five minutes of slow breathing at the end of work.",
                 "how": "",
                 "out": [
                   {
                     "a": "Calmer",
-                    "m": "The ending of the day was the cause.",
+                    "m": "It was your breathing or your phone. Drop one to see which.",
                     "go": [
                       "D",
-                      "E"
+                      "G"
                     ]
                   },
                   {
                     "a": "No change",
                     "m": "Take the panel and look again at sleep.",
                     "go": [
-                      "H",
-                      "J"
+                      "F",
+                      "H"
                     ]
                   }
                 ]
@@ -1131,7 +1078,7 @@ window.ICA = {
                 "out": [
                   {
                     "a": "Insulin high with normal glucose",
-                    "m": "Blood sugar is being held up the hard way.",
+                    "m": "Stress hormones are holding your blood sugar up.",
                     "go": [
                       "A"
                     ]
@@ -1152,9 +1099,9 @@ window.ICA = {
                 "out": [
                   {
                     "a": "Any of those three",
-                    "m": "TSH in the upper part of the range, free T3 in the lower part, or cholesterol that has risen: thyroid function is worth a proper look with your doctor.",
+                    "m": "TSH above 1, free T3 in the lower part of its range, or cholesterol that has crept up. Any of these can point to a sluggish thyroid. Compare it with your waking temperature and take it to your doctor.",
                     "go": [
-                      "J"
+                      "H"
                     ]
                   }
                 ]
@@ -1176,12 +1123,12 @@ window.ICA = {
               [
                 "15:30",
                 "Eat: fruit or juice with something salty. No coffee with it.",
-                "Takes away the most common reason for the surge."
+                "Takes away the most common reason for the adrenaline."
               ],
               [
                 "End of work",
-                "Write tomorrow's first task, close the laptop, ten minutes outside.",
-                "Gives the day an end."
+                "Five minutes at about six breaths a minute, with the exhale longer than the inhale.",
+                "Lowers your heart rate before you get home."
               ],
               [
                 "17:30",
@@ -1189,138 +1136,94 @@ window.ICA = {
                 "Day one of the home test."
               ]
             ],
-            "outcome": [
-              "17:30",
-              "Done, and it feels done",
-              "The work stays at the desk, and your pulse on the way home is the one you woke up with."
-            ],
+            "outcome": "17:30 · Done, and it feels done\nThe work stays at your desk, you feel calm and regulated.",
             "pdf": "page 5, the 16:30 block and the 21:00 wind-down; Stack 07 · Sleep.",
             "call": "Ask which causes they marked. Then what they eat between lunch and dinner, coffees and the time of the last, cold hands, and whether weekends are different.",
             "opener": "Finishing work still wired stood out. Is it the same on weekends, or only workdays?"
           },
-          b: {
+          "b": {
             "id": "02B",
             "name": "Nothing left at 20:30",
-            "headline": "By 20:30 there is nothing left. Find where it went.",
-            "lead": "By the evening you've got nothing left for the people at home. Part of that is physical and part is load. I'd test the physical causes first, because they take three days.",
+            "headline": "By 8:30PM you've got nothing left. Let's find out where it went.",
+            "lead": "By the evening you have no energy left for the people at home. Part of that is physical and part of it is the mental load you're carrying. I firmly believe that many problems of chronic anger, frustration and shortness of temper are caused by underlying biological mechanisms. The most common one I see is chronically low blood sugar. It sounds really simple but sometimes we get so caught up in our lives that we forget about the simple stuff that can really help us.",
             "causes": [
               {
                 "k": "A",
                 "name": "Low blood sugar at the door",
-                "why": "Lunch was six or seven hours ago and cortisol is holding blood sugar up. Hunger makes people irritable at any age.",
-                "tell": "the gap between your last food and getting home is five hours or more, and your mood lifts within half an hour of dinner.",
+                "why": "Lunch was six or seven hours ago, so the energy from it is long gone. When blood sugar drops, the adrenal glands release adrenaline and cortisol to raise it back up, and that makes us irritable. People call it being hangry and it's a real thing.",
+                "tell": "there are five hours or more between your last food and getting home, and your mood lifts within half an hour of dinner.",
                 "fix": [
-                  "Eat at 17:30, before you get home: fruit and cheese, milk, or juice with a pinch of salt.",
-                  "Move dinner earlier."
+                  "Have a light meal or a snack towards the end of your shift, in the 3-5 pm window. This helps to stabilize blood sugar and avoid hormonal fluctuations.",
+                  "Move dinner earlier.",
+                  "Make sure lunch and the evening snack has carbohydrates and protein. Dietary fat isn't really necessary here and can potentially slow you down."
                 ]
               },
               {
                 "k": "B",
-                "name": "Nothing between work and home",
-                "why": "You arrive still carrying the day's decisions and the first request at home is one more.",
-                "tell": "you are short even when fed, and what you want most on arrival is silence.",
-                "fix": [
-                  "Ten minutes alone before you walk in: a walk round the block, or sit without the phone.",
-                  "Agree at home that the first fifteen minutes are quiet.",
-                  "Stop demanding work at 16:30 and leave calls and admin for the last hour."
-                ]
-              },
-              {
-                "k": "C",
                 "name": "Short or broken sleep",
-                "why": "Sleep loss lowers the threshold for every irritation.",
-                "tell": "the bad evenings follow bad nights.",
+                "why": "Sleep deprivation causes the entire system to lag behind. Insulin signaling stalls, hormones are depleted and patience can be thin. Minor things that would otherwise be manageable become irritating and bothersome.",
+                "tell": "the bad evenings come after bad nights.",
                 "fix": [
                   "Work through the Sleep result first."
                 ]
               },
               {
-                "k": "D",
-                "name": "Caffeine wearing off",
-                "why": "Several cups leave a late-afternoon drop with a headache and a short temper.",
-                "tell": "you have more than three cups, and a headache arrives around 17:00.",
+                "k": "C",
+                "name": "Eating too little overall",
+                "why": "When you don't eat enough for what your day demands, the body treats it as a stressor. Irritability, broken sleep and waking up hungry are all signs of it, whether you're on a diet or not. Restricting food also lowers active thyroid hormone within days.",
+                "tell": "you're dieting or losing weight, you feel cold, and you think about food a lot.",
                 "fix": [
-                  "Two cups with food, the last at noon."
+                  "Eat more for two weeks, mostly earlier in the day, and compare the evenings."
+                ]
+              },
+              {
+                "k": "D",
+                "name": "Gut irritation",
+                "why": "This is one of those causes that often goes unnoticed, because it isn't super obvious. The gut naturally produces most of the body's serotonin. The gut releases more of it during states of irritation. Excess serotonin can lead to irritability, fatigue, anger and a whole host of other unwanted symptoms. Sometimes this is due to a leaky gut, eating certain processed foods, overeating seed oils, excess fat consumption… Diagnosing gut issues can be quite tricky because we have to audit what's causing the issue in the first place, but there are a few things we can try right away.",
+                "tell": "you're bloated or gassy by the evening, and your mood follows your gut.",
+                "fix": [
+                  "Remove all grains from your diet, this includes wheat based products like pasta and bread (sourdough is ok in small amounts), pizza, beer",
+                  "Remove all nuts and seeds, they are known gut irritants",
+                  "Remove all alcohol",
+                  "Drastically cut back on or completely remove any seed oils used in cooking, think cottonseed, flaxseed, sunflower, vegetable oils etc and use stable oils like coconut oil, ghee, butter, tallow instead",
+                  "If the gas and bloating keep coming back after meals, try 300mg of bovine lactoferrin in an enteric-coated capsule. It binds the endotoxin that gut bacteria release and can reduce the harmful effects of pathogenic gut bacteria.",
+                  "Consider using S. Boulardii, a probiotic yeast. This helps modulate the gut microbiome and prevents unwanted overgrowths of pathogenic bacteria, fungi and yeasts."
                 ]
               },
               {
                 "k": "E",
-                "name": "Alcohol",
-                "why": "An evening drink eases the first hour and shortens the fuse after it, then breaks the night.",
-                "tell": "the sharp words come after the second drink, or the morning after.",
+                "name": "Dehydration or low salt, under mineralized",
+                "why": "Your body is always losing electrolytes through urination, sweat and routine biological processes. This is especially true if you consume a decent amount of caffeine throughout the day and are engaged in lots of physical activity. Missing out on proper hydration often results in headaches and a short temper. You don't need multiple liters of water. You need enough of it, with electrolytes. Water follows sodium. Without enough salt, most of what you drink passes straight through.",
+                "tell": "your urine is dark by late afternoon, or you have a headache most evenings.",
                 "fix": [
-                  "A week of work nights without."
+                  "A glass of water with a pinch of salt mid-afternoon.",
+                  "Add electrolytes to your first glass of water. Mine has a small pinch of salt, 1g of potassium chloride and 500mg of magnesium malate. Sodium holds water in the blood and potassium holds it inside your cells."
                 ]
               },
               {
                 "k": "F",
-                "name": "Eating too little overall",
-                "why": "Irritability, broken sleep and waking hungry are signs of low energy availability, with or without a diet.",
-                "tell": "you are dieting or losing weight, feel cold, and think about food a lot.",
-                "fix": [
-                  "Raise food for two weeks, mostly earlier in the day, and compare the evenings."
-                ]
-              },
-              {
-                "k": "G",
-                "name": "Gut irritation",
-                "why": "An irritated gut releases serotonin, and in animal work fermentable fibre made subjects anxious and aggressive.",
-                "tell": "you are bloated or gassy by evening, and mood follows the gut.",
-                "fix": [
-                  "Cut back grains, beans and fibre supplements for a week and compare."
-                ]
-              },
-              {
-                "k": "H",
-                "name": "Dehydration or low salt",
-                "why": "A day of coffee and little water ends in a headache and a short temper.",
-                "tell": "your urine is dark by late afternoon, or you have a headache most evenings.",
-                "fix": [
-                  "A glass of salted water mid-afternoon."
-                ]
-              },
-              {
-                "k": "I",
                 "name": "Hormones",
-                "why": "Low thyroid function and low testosterone both shorten patience. In women, the week before a period does the same.",
-                "tell": "it tracks with your cycle, or it comes with low drive, feeling cold and poor recovery.",
+                "why": "A sluggish thyroid and low testosterone both shorten your patience. An excess of prolactin can also weaken dopamine signaling and result in sluggishness and low motivation/patience.",
+                "tell": "The feeling comes with low drive, feeling cold and poor recovery.",
                 "fix": [
-                  "Note the dates for a month.",
-                  "The panel tier below."
-                ]
-              },
-              {
-                "k": "J",
-                "name": "Medication wearing off",
-                "why": "Attention medication and some others leave a rebound in the late afternoon.",
-                "tell": "it began with a prescription or a dose change.",
-                "fix": [
-                  "Raise the timing with your prescriber."
-                ]
-              },
-              {
-                "k": "K",
-                "name": "Low mood or burnout",
-                "why": "Irritability is one of the commonest faces of depression, especially in men.",
-                "tell": "it is there in the morning and at weekends too, and things you liked have stopped appealing.",
-                "fix": [
-                  "Talk to your doctor. This one does not respond to snacks."
+                  "Get the blood markers in the checks below.",
+                  "Conduct a basal temperature test. Hold a basal thermometer snugly in your armpit for 10 minutes right after you wake up. Repeat for 3-5 mornings and average out the readings. Normal range is 97.8–98.2°F (36.6–36.8°C), anything below that could be a hypothyroidism indicator. Also, try testing temperature after breakfast. If it drops since the waking temp, that's another potential signal of low thyroid activity. In optimal conditions temp should rise after a meal.",
+                  "Make sure you get in your micronutrients and cofactors to produce enough hormones and testosterone. Weekly beef liver and oysters is enough to cover everything."
                 ]
               }
             ],
             "tree": [
               {
                 "tier": "now",
-                "q": "Is the short fuse there in the morning and at weekends too?",
+                "q": "Is the short fuse there in the morning and on weekends too?",
                 "how": "",
                 "out": [
                   {
                     "a": "Yes",
-                    "m": "It is not the hour of the day.",
+                    "m": "It isn't the time of day.",
                     "go": [
-                      "C",
-                      "I",
-                      "K"
+                      "B",
+                      "F"
                     ]
                   },
                   {
@@ -1359,15 +1262,15 @@ window.ICA = {
                     "m": "Fuel, or too little food overall.",
                     "go": [
                       "A",
-                      "F"
+                      "C"
                     ]
                   },
                   {
                     "a": "No",
-                    "m": "Load, sleep or alcohol.",
+                    "m": "Sleep, your gut or hydration.",
                     "go": [
                       "B",
-                      "C",
+                      "D",
                       "E"
                     ]
                   }
@@ -1375,7 +1278,7 @@ window.ICA = {
               },
               {
                 "tier": "home",
-                "q": "One week: each evening write the time you last ate, cups of coffee, hours slept the night before, and patience at 20:30 from 1 to 5.",
+                "q": "One week: each evening write the time you last ate, how much you drank, hours slept the night before, whether you were bloated, and patience at 20:30 from 1 to 5.",
                 "how": "",
                 "out": [
                   {
@@ -1389,21 +1292,35 @@ window.ICA = {
                     "a": "Bad evenings line up with short nights",
                     "m": "",
                     "go": [
-                      "C"
+                      "B"
                     ]
                   },
                   {
-                    "a": "Neither pattern",
+                    "a": "Bad evenings line up with bloating or gas",
                     "m": "",
                     "go": [
-                      "B"
+                      "D"
+                    ]
+                  },
+                  {
+                    "a": "Bad evenings line up with little to drink, or a headache",
+                    "m": "",
+                    "go": [
+                      "E"
+                    ]
+                  },
+                  {
+                    "a": "No pattern",
+                    "m": "Take the panel.",
+                    "go": [
+                      "F"
                     ]
                   }
                 ]
               },
               {
                 "tier": "home",
-                "q": "Three days eating at 17:30.",
+                "q": "Three days with a light meal or a snack in the 3-5 pm window.",
                 "how": "",
                 "out": [
                   {
@@ -1422,22 +1339,40 @@ window.ICA = {
               },
               {
                 "tier": "home",
-                "q": "Three days with ten minutes alone before walking in.",
+                "q": "Three days with a glass of salted water mid-afternoon and electrolytes in your first glass of the day.",
                 "how": "",
                 "out": [
                   {
                     "a": "Better",
                     "m": "",
                     "go": [
-                      "B"
+                      "E"
+                    ]
+                  },
+                  {
+                    "a": "No change",
+                    "m": "Run the next test.",
+                    "go": []
+                  }
+                ]
+              },
+              {
+                "tier": "home",
+                "q": "One week with no grains, nuts, seeds, alcohol or seed oils.",
+                "how": "",
+                "out": [
+                  {
+                    "a": "Less bloating and better evenings",
+                    "m": "Add them back one at a time to find the one.",
+                    "go": [
+                      "D"
                     ]
                   },
                   {
                     "a": "No change",
                     "m": "Take the panel.",
                     "go": [
-                      "I",
-                      "K"
+                      "F"
                     ]
                   }
                 ]
@@ -1458,14 +1393,21 @@ window.ICA = {
               },
               {
                 "tier": "panel",
-                "q": "TSH with free T4 and free T3; morning total and free testosterone with SHBG; ferritin",
+                "q": "TSH with free T4 and free T3; morning total and free testosterone with SHBG; prolactin; ferritin",
                 "how": "",
                 "out": [
                   {
                     "a": "Anything at the edge of its range",
-                    "m": "One more reason for a short evening. Take it to your doctor.",
+                    "m": "One more reason for a short fuse in the evening. Take it to your doctor.",
                     "go": [
-                      "I"
+                      "F"
+                    ]
+                  },
+                  {
+                    "a": "Prolactin above the middle of its range",
+                    "m": "High prolactin goes with weak dopamine signaling: low motivation and low patience. Take it to your doctor.",
+                    "go": [
+                      "F"
                     ]
                   }
                 ]
@@ -1473,165 +1415,134 @@ window.ICA = {
             ],
             "actions": [
               [
-                "16:30",
-                "Stop the demanding work here. Calls and admin after.",
-                "Leaves something in reserve for the evening."
+                "On waking",
+                "Electrolytes in your first glass of water.",
+                "Rules hydration in or out in three days."
               ],
               [
-                "17:30",
-                "Eat before you get home.",
+                "3-5 pm",
+                "A light meal or a snack with carbohydrates and protein.",
                 "Rules fuel in or out in three days."
               ],
               [
-                "At the door",
-                "Ten minutes alone before you walk in.",
-                "Puts a break between the two halves of the day."
+                "20:30",
+                "Write down when you last ate, how much you drank, hours slept and your patience from 1 to 5.",
+                "Day one of the home test."
               ]
             ],
-            "outcome": [
-              "20:30",
-              "Something left at dinner",
-              "Patience for the people who matter at the end of a full day, with enough in reserve to be there."
-            ],
+            "outcome": "20:30 · Something left at dinner\nYou still have patience for the people at home at the end of a full day, with some to spare.",
             "pdf": "page 5, the 16:30 block and the 19:30 dinner.",
             "call": "Ask which causes they marked. Then what happens between leaving work and dinner, whether weekends differ, and who notices the change first.",
             "opener": "The evenings stood out. Is it the same at weekends, or only after work?"
           }
         }
       },
-      recovery: {
-        label: "Recovery", code: "D-03", area: "Protocols doc Stack 07 / 09 · Recovery, stamina",
-        results: {
-          a: {
+      "recovery": {
+        "label": "Recovery",
+        "code": "D-03",
+        "area": "Protocols doc Stack 07 / 09 · Recovery, stamina",
+        "results": {
+          "a": {
             "id": "03A",
             "name": "Saturday on the couch",
-            "headline": "The weekend goes to recovery. Find what the week is costing.",
-            "lead": "Your weekends go to recovering. Either Monday to Friday takes more out of you than it puts back, or something keeps you flat however the week goes. I ask one question to split the two: how do you feel on day five of a holiday?",
+            "headline": "Your weekends go to recovering. Let's find out what the week is costing you.",
+            "lead": "You spend your weekends recovering from your week instead of pursuing your hobbies, interests and passions. Either Monday to Friday takes out more than you can give, or something keeps you flat no matter how the week goes. How do you feel on day five of a vacation? If your energy comes back, the first thing I'd look at is how you eat and sleep on workdays.",
             "causes": [
               {
                 "k": "A",
-                "name": "Weekday meals are short",
-                "why": "A week of skipped lunches and late dinners is paid for with stress hormones, and the bill arrives on Saturday.",
-                "tell": "you skip a meal most workdays, eat most of your food at night, and are ravenous by Friday.",
+                "name": "You're under-eating on workdays",
+                "why": "When you skip meals, the body compensates by raising stress hormones, adrenaline and cortisol, as a survival mechanism. You can run on stress hormones for quite a while but eventually you'll start to notice diminishing returns. Typically the pressure comes off after the work week and that's when the energetic debt is the most noticeable.",
+                "tell": "you skip a meal most workdays, you eat most of your food at night, and you're ravenous by Friday.",
                 "fix": [
-                  "Three meals at fixed times, each with carbohydrate and protein, salted to taste. Put lunch in the calendar."
+                  "Your meals don't have to be huge but make sure you get enough carbohydrates and eat at least something small every 3-4 hours to stabilize your glycogen and blood sugar. This keeps your body running on actual fuel instead of stress."
                 ]
               },
               {
                 "k": "B",
                 "name": "Sleep debt",
-                "why": "Losing an hour a night is five hours by Friday.",
-                "tell": "you sleep at least an hour longer on weekend nights and need the alarm every workday.",
+                "why": "This one is simple but still worth mentioning. Any type of sleep deprivation will add up over the week and cause fatigue to accumulate.",
+                "tell": "you feel the need to sleep in on the weekends and you need an alarm for the weekdays.",
                 "fix": [
-                  "Bed thirty minutes earlier on work nights for two weeks."
+                  "In and out of bed at the same time every day. Ensure there aren't any bottlenecks in sleep quality itself, that points to an entirely different outcome with a much longer list of possible solutions."
                 ]
               },
               {
                 "k": "C",
-                "name": "The lie-in moves your clock",
-                "why": "Sleeping late on Saturday and Sunday shifts the body clock later, so Monday begins jet-lagged and the week starts behind.",
-                "tell": "you cannot fall asleep on Sunday night and Monday is your worst day.",
+                "name": "Sleeping in moves your body clock",
+                "why": "Sleeping late on Saturday and Sunday shifts your body clock later, causing you to naturally wake up later. Monday morning causes you to feel lagged because you're forcing yourself awake with an alarm before your body is ready to start the day.",
+                "tell": "you can't fall asleep on Sunday night and Monday is your worst day.",
                 "fix": [
-                  "Get up at the weekday time on Saturday, go outside, and nap for twenty minutes after lunch if you need it."
+                  "Same solution as above. In and out of bed at the same time every day. Going out on the weekends is fine but try to get in bed before midnight. Ensure there aren't any bottlenecks in sleep quality itself, that points to an entirely different outcome with a much longer list of possible solutions."
                 ]
               },
               {
                 "k": "D",
-                "name": "Training is more than you can recover from",
-                "why": "The useful amount of training is what you can recover from repeatedly.",
-                "tell": "you train hard four or more days, lifts are flat or falling, and joints ache.",
+                "name": "You're training more than you can recover from",
+                "why": "The right amount of training and physical exertion offers just the right amount of load that you can recover from naturally. Training too much without adequate recovery forces your nervous system into sympathetic overdrive, paradoxically making it harder to relax and recover.",
+                "tell": "you train hard four or more days per week, your lifts are flat or dropping, and your joints ache.",
                 "fix": [
-                  "A deload week: half the hard sets, no sets to failure.",
-                  "See result 03B."
+                  "Take a deload week. No hard exertion, only light cardio. Let your body recalibrate by itself without adding any additional load."
                 ]
               },
               {
                 "k": "E",
-                "name": "The let-down",
-                "why": "Stress hormones held high all week fall when the pressure stops, and what they were covering shows.",
-                "tell": "you get headaches or come down with something on the first days off.",
+                "name": "Friday and Saturday alcohol",
+                "why": "Alcohol helps you fall asleep faster but tampers with your sleep cycles, mostly in the second half of the night. The sleep feels lighter and more fragmented, and you spend the next day paying for it.",
+                "tell": "the couch days come after evenings out.",
                 "fix": [
-                  "Wind down a little every day so there is less to fall from: the 15:30 food, the walk before home.",
-                  "See the Stress Load result."
+                  "One weekend with zero alcohol and compare.",
+                  "If you drink, finish early in the evening and with plenty of food.",
+                  "Try taking GlyNAC (glycine mixed with NAC) before having some drinks. This can reduce the negative effects of alcohol."
                 ]
               },
               {
                 "k": "F",
-                "name": "Friday and Saturday alcohol",
-                "why": "Alcohol breaks the second half of the night and the next day is spent on it.",
-                "tell": "the couch days follow evenings out.",
+                "name": "A slow metabolic rate",
+                "why": "Thyroid hormone sets the rate at which every cell produces energy, and repair runs on that energy. When thyroid function is low, every tissue recovers slower. If it's low enough, even a full night of sleep doesn't restore you. Many people have subclinical or undiagnosed hypothyroidism in 2026. It's also not something that a blood test would really catch because it doesn't determine actual tissue and intracellular concentration of thyroid hormone, so I'd start with temperature.",
+                "tell": "you run cold, your waking temperature is low, and your energy, sleep, appetite and drive have all dropped together.",
                 "fix": [
-                  "One weekend without and compare."
+                  "Conduct a basal temperature test. Hold a basal thermometer snugly in your armpit for 10 minutes right after you wake up. Repeat for 3-5 mornings and average out the readings. Normal range is 97.8–98.2°F (36.6–36.8°C), anything below that could be a hypothyroidism indicator. Also, try testing temperature after breakfast. If it drops since the waking temp, that's another potential signal of low thyroid activity. In optimal conditions temp should rise after a meal.",
+                  "On a blood test, look for TSH, ideally it would be below 1. A higher value could be an indication of a lagging thyroid.",
+                  "Selenium is part of the enzymes that convert T4 into active T3. I take 200mcg every now and then, a daily dose isn't needed because the body stores it. Stay under 400mcg a day from all sources. A dozen oysters a week covers it too."
                 ]
               },
               {
                 "k": "G",
-                "name": "Caffeine withdrawal",
-                "why": "Four cups on workdays and a late first cup on Saturday is a withdrawal headache and a flat morning.",
-                "tell": "you get a weekend headache that lifts after coffee.",
+                "name": "Iron, vitamin D or testosterone",
+                "why": "Low iron, anemia, low vitamin D and low testosterone will each give you a week you can't recover from.",
+                "tell": "stairs leave you out of breath, your legs feel heavy, or your libido and morning erections are gone.",
                 "fix": [
-                  "Keep weekend caffeine at the weekday time, or lower the weekday total."
+                  "Get the blood markers in the checks below.",
+                  "Make sure you get in your micronutrients and cofactors to produce enough hormones and testosterone. Weekly beef liver and oysters is enough to cover everything."
                 ]
               },
               {
                 "k": "H",
-                "name": "Nothing booked",
-                "why": "A weekend with no fixed point drifts into rest by default.",
-                "tell": "you feel fine on the Saturdays when something is planned.",
+                "name": "A lingering illness",
+                "why": "Fatigue after an infection can last for months. This happens especially when we get sick but push through it instead of taking adequate actions and time to recover properly. This tends to prolong the illness and prevent our immune system from doing its job.",
+                "tell": "it started after you were sick and hasn't lifted.",
                 "fix": [
-                  "Book one thing for Saturday morning, with another person."
+                  "See your doctor. A blood count and inflammation markers are where to start.",
+                  "Keep your activity levels low. Get plenty of sunlight.",
+                  "Try supplementing TMG (trimethylglycine) 500mg, astragalus extract 500mg, high dose vitamin C from acerola cherry powder, NACET and glutathione to help clear any oxidative stress and assist your immune system."
                 ]
               },
               {
                 "k": "I",
-                "name": "A slow metabolic rate",
-                "why": "Low thyroid function slows recovery of every tissue. In Peat's account, when it is low enough even sleep does not restore the cell.",
-                "tell": "you run cold, your waking temperature is low, and energy, sleep, appetite and drive have all dropped together.",
+                "name": "Low mood",
+                "why": "Psychological anhedonia. Nothing seems exciting. Likely due to an upstream bottleneck in energy metabolism. Could be purely psychological too based on your life circumstance, but worth auditing.",
+                "tell": "you're rested and still want to do nothing, including things you used to enjoy.",
                 "fix": [
-                  "The home test and the thyroid markers below."
+                  "Certain breath work techniques can be interesting for this: fast inhalations followed by breath holds to get the energy flowing.",
+                  "Low energy days are also ok. Consider booking a massage, but also just embrace boredom. Often we get the best inspiration and insight when we aren't stimulated by anything external for a long enough period of time.",
+                  "Talk to a specialist or doctor if you feel it is warranted."
                 ]
               },
               {
                 "k": "J",
-                "name": "Iron, vitamin D or testosterone",
-                "why": "Low iron, anaemia, low vitamin D and low testosterone each produce a week you cannot recover from.",
-                "tell": "stairs leave you breathless, your legs feel heavy, or libido and morning erections have gone.",
-                "fix": [
-                  "The panel tier below."
-                ]
-              },
-              {
-                "k": "K",
-                "name": "Sleep that does not restore",
-                "why": "A closing airway or another sleep disorder means the weekend's long sleeps do not pay the debt back.",
-                "tell": "you sleep ten hours on Saturday and still wake flat.",
-                "fix": [
-                  "Work through result 01B."
-                ]
-              },
-              {
-                "k": "L",
-                "name": "A lingering illness",
-                "why": "Fatigue that follows an infection can last months.",
-                "tell": "it started after being ill and has not lifted.",
-                "fix": [
-                  "See your doctor, and keep exertion under the level that sets you back the next day."
-                ]
-              },
-              {
-                "k": "M",
-                "name": "Low mood",
-                "why": "When nothing appeals on a free day, rest is not what is missing.",
-                "tell": "you are rested and still want to do nothing, including things you used to enjoy.",
-                "fix": [
-                  "Talk to your doctor."
-                ]
-              },
-              {
-                "k": "N",
                 "name": "Medication",
-                "why": "Antihistamines, beta blockers and several others cause fatigue.",
-                "tell": "it began with a prescription.",
+                "why": "Antihistamines, beta blockers, some antidepressants and some blood pressure and pain medications cause fatigue.",
+                "tell": "it started with a prescription.",
                 "fix": [
                   "Ask your pharmacist. Do not stop anything prescribed."
                 ]
@@ -1647,7 +1558,7 @@ window.ICA = {
                     "a": "Yes",
                     "m": "",
                     "go": [
-                      "L"
+                      "H"
                     ]
                   },
                   {
@@ -1659,27 +1570,25 @@ window.ICA = {
               },
               {
                 "tier": "now",
-                "q": "On the fifth day of a holiday, how do you feel?",
+                "q": "On the fifth day of a vacation, how do you feel?",
                 "how": "",
                 "out": [
                   {
                     "a": "Good. Energy comes back.",
-                    "m": "The week is the cost.",
+                    "m": "Your week is what's costing you.",
                     "go": [
                       "A",
                       "B",
-                      "D",
-                      "E"
+                      "D"
                     ]
                   },
                   {
                     "a": "Still flat",
                     "m": "The cause travels with you.",
                     "go": [
-                      "I",
-                      "J",
-                      "K",
-                      "M"
+                      "F",
+                      "G",
+                      "I"
                     ]
                   }
                 ]
@@ -1737,7 +1646,7 @@ window.ICA = {
                 "out": [
                   {
                     "a": "Sunday clearly better than Wednesday",
-                    "m": "The week is spending more than it takes in.",
+                    "m": "Your week is spending more than it takes in.",
                     "go": [
                       "A",
                       "B",
@@ -1748,23 +1657,21 @@ window.ICA = {
                     "a": "Both low, both days",
                     "m": "A slow metabolic rate. Thyroid markers.",
                     "go": [
-                      "I"
+                      "F"
                     ]
                   },
                   {
                     "a": "Both ordinary",
-                    "m": "Look at alcohol, caffeine and how the weekend is planned.",
+                    "m": "Look at Friday and Saturday alcohol.",
                     "go": [
-                      "F",
-                      "G",
-                      "H"
+                      "E"
                     ]
                   }
                 ]
               },
               {
                 "tier": "home",
-                "q": "Two weeks: three fixed meals on workdays and the weekday wake time on Saturday.",
+                "q": "Two weeks: something to eat every 3 to 4 hours on workdays, and the same bed and wake times all seven days.",
                 "how": "",
                 "out": [
                   {
@@ -1772,6 +1679,7 @@ window.ICA = {
                     "m": "",
                     "go": [
                       "A",
+                      "B",
                       "C"
                     ]
                   },
@@ -1791,9 +1699,9 @@ window.ICA = {
                 "out": [
                   {
                     "a": "Any of those three",
-                    "m": "TSH in the upper part of the range, free T3 in the lower part, or cholesterol that has risen: thyroid function is worth a proper look with your doctor.",
+                    "m": "TSH above 1, free T3 in the lower part of its range, or cholesterol that has crept up. Any of these can point to a sluggish thyroid. Compare it with your waking temperature and take it to your doctor.",
                     "go": [
-                      "I"
+                      "F"
                     ]
                   }
                 ]
@@ -1804,10 +1712,10 @@ window.ICA = {
                 "how": "",
                 "out": [
                   {
-                    "a": "Low ferritin, low saturation, low haemoglobin or low vitamin D",
+                    "a": "Low ferritin, low saturation, low hemoglobin or low vitamin D",
                     "m": "",
                     "go": [
-                      "J"
+                      "G"
                     ]
                   }
                 ]
@@ -1819,9 +1727,9 @@ window.ICA = {
                 "out": [
                   {
                     "a": "Low, or total normal with free low",
-                    "m": "Repeat it before drawing a conclusion, then take both results to your doctor.",
+                    "m": "Repeat it before you conclude anything, then take both results to your doctor.",
                     "go": [
-                      "J"
+                      "G"
                     ]
                   }
                 ]
@@ -1830,13 +1738,13 @@ window.ICA = {
             "actions": [
               [
                 "Weekdays",
-                "Three meals at fixed times. Lunch goes in the calendar.",
+                "Eat something with carbohydrates every 3 to 4 hours.",
                 "The most common cause, and the cheapest to rule out."
               ],
               [
                 "Saturday",
-                "Up at the weekday time, outside, thirty minutes of walking at a pace you can talk at.",
-                "Keeps the clock where it was and tests the lie-in."
+                "In and out of bed at the weekday times, then outside for thirty minutes of walking at a pace you can talk at.",
+                "Keeps your body clock where it was and tests the sleeping in."
               ],
               [
                 "Wednesday and Sunday",
@@ -1844,151 +1752,141 @@ window.ICA = {
                 "The home test."
               ]
             ],
-            "outcome": [
-              "SAT",
-              "A Saturday you spend",
-              "Up at the usual time with plans you keep, because Friday did not empty you."
-            ],
+            "outcome": "SAT · A Saturday you get to spend\nYou're up at the usual time with plans you keep, because the week didn't crush you.",
             "pdf": "page 4, the 15:30 recovery block; pages 2 to 5, the three meals and when they fall.",
-            "call": "Ask which causes they marked. Then the holiday question, a normal Tuesday's food by the hour, Saturday's wake time and the training week.",
+            "call": "Ask which causes they marked. Then the vacation question, a normal Tuesday's food by the hour, Saturday's wake time and the training week.",
             "opener": "The weekends stood out. When you take a week off, does your energy come back by the end of it?"
           },
-          b: {
+          "b": {
             "id": "03B",
-            "name": "Days to bounce back",
-            "headline": "It takes days to bounce back. Find what is slowing it.",
-            "lead": "It takes you days to come back from a hard session or a heavy week. Recovery is built from food and sleep afterwards. It slows when the session asks too much, when the supply is short, or when something in your body isn't doing its part.",
+            "name": "Days to bounce back from physical training",
+            "headline": "It takes you days to bounce back. Let's find out what's slowing you down.",
+            "lead": "It takes you days to come back from a hard session or a heavy week. Recovery is built from the right food and adequate sleep, which regulates the nervous system so that repair can occur. The body is typically in one of two states at any given time, activated/stimulated or resting/recovering. Usually, under-recovery means the body and nervous system are stuck in chronic stimulation, making it challenging to fully relax.",
             "causes": [
               {
                 "k": "A",
-                "name": "Food has not kept up with training",
-                "why": "When volume rises and intake stays fixed, the body pays for sessions with stress hormones and tissue.",
-                "tell": "training went up in the last two months and food did not, your weight is drifting down, and you are hungry or cold.",
+                "name": "Food hasn't kept up with training",
+                "why": "Training is a demand for energy. When your volume goes up and your food stays the same, the body covers the difference with stress hormones, and stress hormones break down your own tissue for fuel. Large calorie deficits are usually to blame, you end up breaking down the muscle you're trying to build.",
+                "tell": "your training went up in the last two months and your food didn't, your weight is drifting down, and you're hungry or cold.",
                 "fix": [
-                  "Raise food as volume rises, starting with carbohydrate around the session.",
-                  "Weigh yourself weekly for a month."
+                  "Eat more as your volume goes up, starting with carbohydrates around the session. If you are trying to lose weight, a very small deficit will work (200-400 calories). Keep carbs high, protein medium and fat low. Carbs signal abundance to the body and enable the nervous system to relax."
                 ]
               },
               {
                 "k": "B",
                 "name": "Training on empty",
-                "why": "Hard work with nothing eaten for hours stacks one stress on another.",
+                "why": "Hard training with nothing in the tank stacks one stress on top of another. The muscles store quite a bit of fuel in the form of glycogen, but once that is depleted then stress hormones start to rise to compensate.",
                 "tell": "you train fasted, or more than three hours after your last food.",
                 "fix": [
-                  "A light meal ninety minutes before: rice or rice noodles with lean protein, little fat.",
-                  "Sip juice with salt during the session."
+                  "Have a light meal ninety minutes before: rice or rice noodles with a lean protein and very little fat, so it leaves the stomach quickly. Wait until your insulin comes back down to avoid any reactive hypoglycemia during a heavy training session.",
+                  "Sip juice with salt through the session. Working muscle takes up glucose without needing insulin, so the sugar goes into the muscle right away. Check out my workout electrolyte recipe in my daily routine pdf below."
                 ]
               },
               {
                 "k": "C",
-                "name": "Too much volume, or every set to failure",
-                "why": "More weekly work gives smaller returns each time, and sets taken to failure cost more recovery than they give back. Hard intervals count as hard training.",
-                "tell": "the same lifts are flat or falling, and soreness lasts into the next session.",
+                "name": "Too much volume",
+                "why": "Too many sets, too much time spent in the gym. Lots of accumulated stress load.",
+                "tell": "the same lifts are flat or dropping, and you're still sore going into the next session.",
                 "fix": [
-                  "Stop each set with two reps in hand.",
-                  "Deload for a week: half the hard sets.",
-                  "Count interval days as hard days."
+                  "Keep sessions short and concise. Get everything done in an hour.",
+                  "A couple of sets until failure for each exercise is enough. Beyond that for the most part is diminishing returns."
                 ]
               },
               {
                 "k": "D",
-                "name": "Lowering-heavy or unfamiliar work",
-                "why": "Eccentric work, where the muscle lengthens under load, does the most damage: downhill running, slow negatives, any new exercise.",
-                "tell": "the long soreness follows downhill runs, new movements or tempo work.",
+                "name": "Short sleep",
+                "why": "The adaptation from training happens while you sleep.",
+                "tell": "your sleep is disrupted, short or shallow, or evening sessions keep you awake.",
                 "fix": [
-                  "Favour work where the muscle shortens under load: uphill walking, cycling, swimming, rowing, stairs.",
-                  "Add new movements a few sets at a time."
+                  "Train earlier, before 5pm.",
+                  "Try 500mg of phosphatidylserine after an evening session. In trials it reduces the rise in cortisol after physical stress."
                 ]
               },
               {
                 "k": "E",
-                "name": "Short sleep",
-                "why": "Adaptation happens asleep.",
-                "tell": "you sleep under seven hours on training nights, or evening sessions keep you up.",
+                "name": "Not enough protein, or the wrong balance",
+                "why": "Repair needs complete protein spread across the day. Muscle meat on its own is low in glycine, the amino acid collagen is built from, which is why I pair it with gelatin or broth.",
+                "tell": "you get one protein meal a day.",
                 "fix": [
-                  "Train earlier, or make evening sessions easy.",
-                  "Work through the Sleep result."
+                  "A complete protein at each meal: eggs, milk, meat or fish. Add gelatin or broth alongside muscle meat. Gelatin offers added metabolic and gut benefits. 2g of total protein per kg of bodyweight is enough to grow. The thing to remember is that we don't need as much protein as we think because beyond a certain point our body just wastes it and this process unnecessarily taxes the kidneys. Carbohydrates are muscle sparing, so eat more carbs."
                 ]
               },
               {
                 "k": "F",
-                "name": "Protein is short or lopsided",
-                "why": "Repair needs complete protein across the day.",
-                "tell": "you get one protein meal a day.",
+                "name": "Cold plunge right after lifting",
+                "why": "Cold right after strength work damps the inflammation and the signaling that tell muscle to adapt. The inflammation after training is part of how you get stronger.",
+                "tell": "you plunge after heavy sessions.",
                 "fix": [
-                  "A complete protein at each meal: eggs, milk, meat or fish, with gelatin or broth beside muscle meat."
+                  "Use heat after training. I do 10 to 15 minutes in the sauna and skip the cold plunge on heavy days. In a human study, heat applied to muscle restored mitochondrial function. You can also cold plunge before a heavy session or on off days."
                 ]
               },
               {
                 "k": "G",
-                "name": "Cold straight after strength work",
-                "why": "A cold plunge right after lifting damps the inflammation that tells muscle to adapt.",
-                "tell": "you plunge after heavy sessions.",
+                "name": "Sweat and salt",
+                "why": "When you sweat a lot and don't replace the sodium and potassium, you get cramps, headaches and a flat day afterwards. When sodium runs low, the body also raises adrenaline and aldosterone to compensate.",
+                "tell": "you sweat heavily, cramp, or get a headache after sessions.",
                 "fix": [
-                  "Heat after training. In a human study, heat applied to muscle restored mitochondrial function."
+                  "Salt in your drink, during and after. Check out my workout electrolyte recipe in my daily routine PDF down below."
                 ]
               },
               {
                 "k": "H",
-                "name": "Sweat and salt",
-                "why": "Heavy sweat loss without salt leaves cramps, headaches and a flat day after.",
-                "tell": "you sweat heavily, cramp, or get a headache after sessions.",
+                "name": "Alcohol after sessions",
+                "why": "Alcohol helps you fall asleep faster but tampers with your sleep cycles, mostly in the second half of the night. That's the sleep your recovery happens in.",
+                "tell": "your slow weeks include post-training or weekend drinks.",
                 "fix": [
-                  "Salt in the drink, during and after."
+                  "Two weeks with zero alcohol and compare.",
+                  "If you drink, finish early in the evening and with plenty of food.",
+                  "Try taking GlyNAC (glycine mixed with NAC) before having some drinks. This can reduce the negative effects of alcohol."
                 ]
               },
               {
                 "k": "I",
-                "name": "Alcohol after sessions",
-                "why": "It breaks the sleep in which recovery happens.",
-                "tell": "the slow weeks include post-training or weekend drinks.",
+                "name": "Work stress on top",
+                "why": "The body treats stress as an accumulation from every source. Training hard combined with long hours and work stress can increase the load to a point where it becomes crushing instead of productive. The key is finding the balance.",
+                "tell": "your recovery slowed down when work got heavier, with training unchanged.",
                 "fix": [
-                  "Two dry weeks and compare."
+                  "Stress management is a balancing act. Adding in stimulus, taking it out, playing around with inputs. This is something you have to figure out through trial and error because only you understand how much your body can take."
                 ]
               },
               {
                 "k": "J",
-                "name": "Work stress on top",
-                "why": "The body adds up load from all sources. A hard month at work makes the same program too much.",
-                "tell": "recovery slowed when work got heavier, with training unchanged.",
+                "name": "An illness you're training through",
+                "why": "A low-grade infection raises your resting pulse and makes sessions feel harder than they should.",
+                "tell": "your waking pulse is up and a normal session feels like a hard one, or you are obviously sick.",
                 "fix": [
-                  "Cut training volume by a third in heavy weeks."
+                  "It's generally not worth it to train while sick, the body is already under significant stress to clear an infection and the immune system is on overdrive. Training hard usually just suppresses immunity further and unnecessarily increases the load.",
+                  "When I'm sick I megadose vitamin C to help recovery: 5 to 10g of acerola cherry powder a day. Immune cells use vitamin C up quickly during an infection.",
+                  "I also add 500mg of TMG (trimethylglycine), 500mg of astragalus extract, NACET and glutathione to help clear any oxidative stress and assist the immune system."
                 ]
               },
               {
                 "k": "K",
-                "name": "An illness you are training through",
-                "why": "A low-grade infection raises resting pulse and makes sessions feel harder.",
-                "tell": "your waking pulse is up and a normal session feels like a hard one.",
+                "name": "Iron, thyroid or testosterone",
+                "why": "Low iron, a sluggish thyroid and low testosterone each slow down repair. I check these after food and training load, because under-eating on its own will lower thyroid and testosterone. Testosterone boosters are usually not that effective.",
+                "tell": "heavy legs and breathlessness, feeling cold, or libido and morning erections gone.",
                 "fix": [
-                  "Rest until the waking pulse is back to normal."
+                  "Get the blood markers in the checks below, drawn after two rest days.",
+                  "Conduct a basal temperature test. Hold a basal thermometer snugly in your armpit for 10 minutes right after you wake up. Repeat for 3-5 mornings and average out the readings. Normal range is 97.8–98.2°F (36.6–36.8°C), anything below that could be a hypothyroidism indicator. Also, try testing temperature after breakfast. If it drops since the waking temp, that's another potential signal of low thyroid activity. In optimal conditions temp should rise after a meal.",
+                  "Make sure you get in your micronutrients and cofactors to produce enough hormones and testosterone. Weekly beef liver and oysters is enough to cover everything."
                 ]
               },
               {
                 "k": "L",
-                "name": "Iron, thyroid or testosterone",
-                "why": "Low iron, low thyroid function and low testosterone each slow repair. In the guide's words, adding a booster while the deficit continues misses the cause, so these are checked after food and load.",
-                "tell": "heavy legs and breathlessness, feeling cold, or libido and morning erections gone.",
+                "name": "Medication",
+                "why": "Statins cause muscle soreness in some people, and other medications lower your tolerance for exercise.",
+                "tell": "it started with a prescription.",
                 "fix": [
-                  "The panel tier below, drawn after two rest days."
+                  "Bring it up with your doctor. Do not stop anything prescribed."
                 ]
               },
               {
                 "k": "M",
-                "name": "Medication",
-                "why": "Statins cause muscle soreness in some people, and other medicines lower exercise tolerance.",
-                "tell": "it began with a prescription.",
-                "fix": [
-                  "Raise it with your doctor."
-                ]
-              },
-              {
-                "k": "N",
                 "name": "An injury",
-                "why": "Pain that is sharp, in a joint or on one side is not soreness.",
+                "why": "Pain that's sharp, in a joint, or only on one side is an injury. Soreness is dull and shows up on both sides.",
                 "tell": "one spot hurts, the same way, every time.",
                 "fix": [
-                  "Have it examined before you train through it."
+                  "Get it examined before you train through it."
                 ]
               }
             ],
@@ -2002,7 +1900,7 @@ window.ICA = {
                     "a": "One place, sharp, or in a joint",
                     "m": "Get it examined.",
                     "go": [
-                      "N"
+                      "M"
                     ]
                   },
                   {
@@ -2033,7 +1931,7 @@ window.ICA = {
               },
               {
                 "tier": "now",
-                "q": "Do you train fasted, take most sets to failure, or sleep under seven hours?",
+                "q": "Do you train fasted, do your sessions run well past an hour, or is your sleep short or broken?",
                 "how": "",
                 "out": [
                   {
@@ -2044,17 +1942,17 @@ window.ICA = {
                     ]
                   },
                   {
-                    "a": "To failure, or four or more hard days",
+                    "a": "Long sessions, or four or more hard days",
                     "m": "",
                     "go": [
                       "C"
                     ]
                   },
                   {
-                    "a": "Short sleep",
+                    "a": "Short or broken sleep",
                     "m": "",
                     "go": [
-                      "E"
+                      "D"
                     ]
                   },
                   {
@@ -2071,11 +1969,11 @@ window.ICA = {
                 "out": [
                   {
                     "a": "Pulse stays raised two mornings or more",
-                    "m": "Sessions are larger than your recovery.",
+                    "m": "Your sessions are bigger than your recovery.",
                     "go": [
                       "A",
                       "C",
-                      "E"
+                      "D"
                     ]
                   },
                   {
@@ -2089,29 +1987,29 @@ window.ICA = {
                     "a": "Pulse raised on rest days too",
                     "m": "Illness, or work stress.",
                     "go": [
-                      "K",
-                      "J"
+                      "J",
+                      "I"
                     ]
                   }
                 ]
               },
               {
                 "tier": "home",
-                "q": "One deload week: half the hard sets, nothing to failure.",
+                "q": "Two weeks: every session done in an hour, with a couple of sets to failure per exercise.",
                 "how": "",
                 "out": [
                   {
                     "a": "The bounce comes back",
-                    "m": "Volume was the cause. Rebuild to about three quarters.",
+                    "m": "It was volume. Keep the sessions short.",
                     "go": [
                       "C"
                     ]
                   },
                   {
                     "a": "Still flat after the load has dropped",
-                    "m": "Training has exposed another problem. Take the panel.",
+                    "m": "Training exposed another problem. Take the panel.",
                     "go": [
-                      "L"
+                      "K"
                     ]
                   }
                 ]
@@ -2133,7 +2031,7 @@ window.ICA = {
                     "a": "No change",
                     "m": "Take the panel.",
                     "go": [
-                      "L"
+                      "K"
                     ]
                   }
                 ]
@@ -2147,7 +2045,7 @@ window.ICA = {
                     "a": "Low",
                     "m": "Iron, more often in endurance training.",
                     "go": [
-                      "L"
+                      "K"
                     ]
                   }
                 ]
@@ -2162,7 +2060,7 @@ window.ICA = {
                     "m": "Often a sign of under-eating. Check cause A again before anything else.",
                     "go": [
                       "A",
-                      "L"
+                      "K"
                     ]
                   }
                 ]
@@ -2174,17 +2072,17 @@ window.ICA = {
                 "out": [
                   {
                     "a": "Low with LH low or normal",
-                    "m": "Fits a recovery deficit. Restore food and sleep, then repeat.",
+                    "m": "Fits with under-recovering. Bring food and sleep back up, get your weekly beef liver and oysters in, then repeat.",
                     "go": [
                       "A",
-                      "L"
+                      "K"
                     ]
                   },
                   {
                     "a": "Low with LH high",
                     "m": "A different pattern. See your doctor.",
                     "go": [
-                      "L"
+                      "K"
                     ]
                   }
                 ]
@@ -2194,12 +2092,12 @@ window.ICA = {
               [
                 "90 min before",
                 "Eat a light, fast meal before training.",
-                "Removes training on empty as a cause."
+                "Rules out training on empty."
               ],
               [
                 "During",
-                "Stop each set with two reps in hand, and sip juice with salt.",
-                "Lowers the cost of the session without removing it."
+                "Keep the session to an hour, and sip juice with salt through it.",
+                "Lowers the cost of the session without skipping it."
               ],
               [
                 "Next morning",
@@ -2207,155 +2105,134 @@ window.ICA = {
                 "The home test."
               ]
             ],
-            "outcome": [
-              "18:00",
-              "The workout is still in you",
-              "Training goes back to being the thing you want to do, because recovery keeps up with what you ask of it."
-            ],
+            "outcome": "18:00 · The workout is still in you\nTraining goes back to being the thing you want to do, because your recovery keeps up with what you ask of it.",
             "pdf": "page 4, noon lunch to the 15:30 recovery block; Stack 06 · Workout electrolytes.",
-            "call": "Ask which causes they marked. Then the training week (days, volume, how close to failure), food before and after, weight trend, and what changed in the last two months.",
+            "call": "Ask which causes they marked. Then the training week (days, session length, sets per exercise), food before and after, weight trend, and what changed in the last two months.",
             "opener": "Recovery after training stood out. What has changed in your training or your work in the last couple of months?"
           }
         }
       },
-      fuel: {
-        label: "Fuel", code: "D-04", area: "Protocols doc Stack 01 / 05 · Metabolic, electrolytes",
-        results: {
-          a: {
+      "fuel": {
+        "label": "Fuel",
+        "code": "D-04",
+        "area": "Protocols doc Stack 01 / 05 · Metabolic, electrolytes",
+        "results": {
+          "a": {
             "id": "04A",
             "name": "The fourth coffee",
-            "headline": "The day runs on coffee. Find what the coffee is covering.",
-            "lead": "Your day depends on caffeine. Caffeine doesn't make energy; it raises the rate at which you spend it. If you can't function without it, something underneath is short, and this list is everything I'd check.",
+            "headline": "Your day runs on coffee. Let's find out what the coffee is covering up.",
+            "lead": "You depend on caffeine to get through the day. I like caffeine, I usually have an espresso every morning with breakfast, sometimes I use caffeine powder by itself. The thing to understand is that caffeine is a powerful metabolic stimulant. It raises the rate at which your cells use energy, but it doesn't supply any of that energy. If you can't function without it, there is a bottleneck somewhere underneath and the coffee is covering it up. The situation I've seen the most with my clients is coffee consistently standing in for food and sleep.",
             "causes": [
               {
                 "k": "A",
                 "name": "Not enough sleep, or poor sleep",
-                "why": "Caffeine blocks the signal of sleep pressure. If the pressure is high every morning, sleep is the cause and coffee is the cover.",
-                "tell": "you need it to open your eyes, and you sleep longer when you can.",
+                "why": "Adenosine builds up in the brain while you're awake and makes you sleepy, and sleep is what clears it. Caffeine works by blocking it. If you wake up every morning needing a cup just to open your eyes, sleep is the problem and the coffee is hiding it. No amount of caffeine pays that debt back.",
+                "tell": "you need it to open your eyes, and you sleep longer whenever you can.",
                 "fix": [
-                  "Work through the Sleep result first.",
-                  "Last caffeine at noon so tonight is not made worse."
+                  "In and out of bed at the same time every day.",
+                  "Limit caffeine intake to before 11AM, that way it has enough time to clear out of your system when you want to sleep."
                 ]
               },
               {
                 "k": "B",
                 "name": "Coffee before food",
-                "why": "With food on board caffeine raises metabolism. On an empty stomach blood sugar falls and adrenaline covers the gap. That lift fades fast and the next cup repeats it from lower down.",
-                "tell": "coffee comes before breakfast, you get shaky or jittery, and there is a dip an hour or two later.",
+                "why": "Caffeine is a metabolic stimulant, so you need enough fuel to match the increased metabolic demands. With food it works great. On an empty stomach, blood sugar drops and the body goes into survival mode, releasing adrenaline and cortisol to cover the gap.",
+                "tell": "coffee comes before breakfast, you get shaky or jittery, and there's a dip an hour or two later.",
                 "fix": [
-                  "Food first, then coffee with it, with milk or sugar in the cup."
+                  "Food first, then coffee with it. Put sugar or milk in the cup. I have my espresso with sugar, with breakfast.",
+                  "In general seek to increase overall carbohydrate consumption to meet the metabolic demands of the caffeine.",
+                  "Try 400-600mg of L-theanine with your coffee, this greatly reduces the anxiety driven effects of the caffeine."
                 ]
               },
               {
                 "k": "C",
                 "name": "Coffee in place of meals",
-                "why": "Caffeine blunts appetite, so the cup becomes the meal and the day is short on fuel.",
-                "tell": "coffee is breakfast, or lunch slides when you have had a cup.",
+                "why": "Caffeine blunts your appetite for a few hours, so the cup becomes the meal. You can run on stress hormones for quite a while and feel productive doing it, but your day ends up short on actual fuel and eventually you notice the energetic debt.",
+                "tell": "coffee is breakfast, or lunch slides when you've had a cup.",
                 "fix": [
-                  "Eat by the clock for two weeks.",
-                  "See result 04B."
+                  "Your meals don't have to be huge but make sure you get enough carbohydrates and eat at least something small every 3-4 hours to stabilize your glycogen and blood sugar. This keeps your body running on actual fuel instead of stress."
                 ]
               },
               {
                 "k": "D",
                 "name": "Tolerance and withdrawal",
-                "why": "Daily caffeine raises the number of receptors it blocks. After a while most of each cup goes to getting back to normal.",
-                "tell": "without it you have a headache and fog by late morning, and each cup works for less time than it used to.",
+                "why": "The human body is very intelligent at adapting to whatever situation presents itself. Caffeine partly functions by blocking adenosine receptors in your brain, which is what keeps you awake. When you have increasing amounts of caffeine every day, the body creates more of these receptors to compensate and restore homeostasis.",
+                "tell": "without it you have a headache and brain fog by late morning, and each cup works for less time than it used to.",
                 "fix": [
-                  "Come down one cup every four or five days. Stopping at once gives three bad days and usually a relapse."
+                  "Don't stop caffeine, work with it. Stick to the same amount daily, about 200-400mg."
                 ]
               },
               {
                 "k": "E",
-                "name": "Caffeine late, sleep poor, more caffeine",
-                "why": "Afternoon cups cut deep sleep, and the tired morning asks for more.",
+                "name": "Late caffeine, poor sleep, more caffeine",
+                "why": "Caffeine can take a while to metabolize in some people, so a coffee after noon can still be in your system at midnight. You might fall asleep without any trouble, but you get less deep sleep while it's there. Then the tired morning asks for more coffee, and the loop feeds itself.",
                 "tell": "you have caffeine after noon.",
                 "fix": [
-                  "Noon cutoff for two weeks."
+                  "No caffeine after noon for a couple of weeks.",
+                  "Try 400-600mg of L-theanine, this greatly reduces the anxiety driven effects of the caffeine and allows the brain to enter a slower wave state for sleep."
                 ]
               },
               {
                 "k": "F",
                 "name": "Slow clearance",
-                "why": "The liver clears caffeine. Some people clear it slowly, and liver strain, the contraceptive pill and some medicines slow it further.",
-                "tell": "one cup lasts all day, a small amount makes you jittery, or coffee has started to bother you when it did not before.",
+                "why": "The liver is what clears caffeine. Some people clear it slower than others. When the liver is under heavy load, it takes longer to clear. During my earlier days of fixing my metabolism, even 50mg of caffeine was enough to overstimulate me.",
+                "tell": "one cup lasts you all day, a small amount makes you jittery, or coffee has started to bother you when it didn't before.",
                 "fix": [
-                  "Less, and earlier.",
-                  "Ask for liver enzymes on the panel."
+                  "Have less, and have it earlier.",
+                  "Ask for liver enzymes on your next blood test to rule out liver function.",
+                  "When my liver has extra work to do I add 50-100mg of niacinamide (a form of vitamin B3). The liver builds NAD from it, which it needs to process alcohol, fat and lactate."
                 ]
               },
               {
                 "k": "G",
                 "name": "The lunch dip",
-                "why": "A large lunch followed by a chair gives a wall sixty to ninety minutes later.",
-                "tell": "the cup you need most is the one after lunch.",
+                "why": "A big lunch followed by sitting down gives you a wall sixty to ninety minutes later. It's worse after a fatty lunch, because glucose and fat compete to be burned, and fat slows down how fast the meal leaves your stomach.",
+                "tell": "the cup you need the most is the one after lunch.",
                 "fix": [
-                  "Protein with the carbohydrate at lunch, then a twenty-minute walk. Walking muscle takes up sugar without insulin."
+                  "Keep lunch light and low in fat: rice or rice noodles with a lean protein. Save most of your fat for dinner.",
+                  "Walk for twenty minutes after the meal. Walking muscle takes up glucose without needing insulin, so blood sugar peaks lower and comes back down sooner."
                 ]
               },
               {
                 "k": "H",
                 "name": "Blood sugar handling",
-                "why": "When insulin runs high, meals are followed by sleepiness and the reach for caffeine.",
-                "tell": "you are sleepy after eating, and your waist has grown.",
+                "why": "When insulin runs high, you get sleepy after heavy meals and reach for caffeine. The body keeps glucose in range by producing more and more insulin. If insulin overshoots, it can cause reactive hypoglycemia, where too much glucose gets cleared from the blood too fast, causing a dramatic drop in blood sugar and thus the fatigue that comes with it.",
+                "tell": "you're sleepy after eating, and your waist has grown.",
                 "fix": [
-                  "Fasting insulin and HbA1c on the panel.",
-                  "The walk after meals."
+                  "Fasting insulin and HbA1c next to fasting glucose on your next blood test.",
+                  "Walk for twenty minutes after the meal. Walking muscle takes up glucose without needing insulin, so blood sugar peaks lower and comes back down sooner.",
+                  "Try 250mg of benfotiamine (a form of vitamin B1) and a B complex with breakfast. I take these every day, along with 5g of taurine. B1 is an essential cofactor in glucose metabolism, it turns on the entire complex that powers mitochondrial function. Taurine has a ton of benefits but mainly it helps us hold onto more glycogen and improve insulin sensitivity."
                 ]
               },
               {
                 "k": "I",
                 "name": "A slow metabolic rate",
-                "why": "Caffeine and thyroid hormone both raise metabolic rate. Leaning on one can mean the other is low.",
-                "tell": "you run cold, your waking temperature is low, and you are tired even with coffee.",
+                "why": "Caffeine and thyroid hormone both raise your metabolic rate. If you're leaning hard on one, the other may be low. Many people have subclinical or undiagnosed hypothyroidism in 2026. It's also not something that a blood test would really catch because it doesn't determine actual tissue and intracellular concentration of thyroid hormone, so I'd start with temperature.",
+                "tell": "you run cold, your waking temperature is low, and you're tired even with coffee.",
                 "fix": [
-                  "The home test and thyroid markers below."
+                  "Conduct a basal temperature test. Hold a basal thermometer snugly in your armpit for 10 minutes right after you wake up. Repeat for 3-5 mornings and average out the readings. Normal range is 97.8–98.2°F (36.6–36.8°C), anything below that could be a hypothyroidism indicator. Also, try testing temperature after breakfast. If it drops since the waking temp, that's another potential signal of low thyroid activity. In optimal conditions temp should rise after a meal.",
+                  "On a blood test, look for TSH, ideally it would be below 1. A higher value could be an indication of a lagging thyroid.",
+                  "Selenium is part of the enzymes that convert T4 into active T3. I take 200mcg every now and then, a daily dose isn't needed because the body stores it. Stay under 400mcg a day from all sources. A dozen oysters a week covers it too."
                 ]
               },
               {
                 "k": "J",
-                "name": "Low iron or anaemia",
-                "why": "Less oxygen carried is fatigue that no stimulant fixes.",
-                "tell": "stairs leave you breathless, you look pale, or your periods are heavy.",
+                "name": "Low iron or anemia",
+                "why": "Iron carries oxygen in the blood. When less oxygen reaches your tissues, you get a kind of fatigue that stimulants cannot fix. Hemoglobin on its own won't show it early, so I ask for ferritin on a blood test.",
+                "tell": "stairs leave you out of breath or you look pale.",
                 "fix": [
-                  "Ferritin with transferrin saturation and a blood count.",
-                  "If ferritin comes back low, ask about keeping coffee and tea away from iron-rich meals."
+                  "Ferritin with transferrin saturation and a full blood count. Avoid taking iron supplements.",
+                  "If ferritin comes back low, try 300mg of bovine lactoferrin, an iron-binding protein from milk. Pick an enteric-coated capsule so stomach acid doesn't break it down. This will help liberate some of the body's stored iron reserves."
                 ]
               },
               {
                 "k": "K",
                 "name": "Dehydration or low salt",
-                "why": "Coffee is often the only fluid until lunch.",
+                "why": "For a lot of people, coffee is the only fluid consumed until lunch. We lose water all night through breath and skin, so the body wakes up short to begin with. Not only that, caffeine itself is a diuretic and causes us to lose even more water. Salt follows water, so naturally our electrolytes get depleted as well. You don't need multiple liters of water. You need enough of it, with electrolytes.",
                 "tell": "you have a headache by mid-morning and dark urine.",
                 "fix": [
-                  "A glass of water with a pinch of salt on waking, before the first cup."
-                ]
-              },
-              {
-                "k": "L",
-                "name": "The cup is the break",
-                "why": "Sometimes the coffee is the only permitted pause in the day.",
-                "tell": "you would be fine without the caffeine and would miss the walk to the machine.",
-                "fix": [
-                  "Keep the break and change what is in the cup after noon."
-                ]
-              },
-              {
-                "k": "M",
-                "name": "Attention that has always needed help",
-                "why": "Some people have used caffeine since their teens to hold attention.",
-                "tell": "focus has been hard since school, and coffee calms you more than it lifts you.",
-                "fix": [
-                  "Talk to your doctor about an assessment."
-                ]
-              },
-              {
-                "k": "N",
-                "name": "A sleep disorder",
-                "why": "Daytime sleepiness after full nights is the main sign of a closing airway.",
-                "tell": "you sleep seven or eight hours, snore, and still doze in meetings.",
-                "fix": [
-                  "Result 01B, starting with the audio recording."
+                  "Have your first glass of water before the first cup.",
+                  "Add electrolytes to your first glass of water. Mine has a small pinch of salt, 1g of potassium chloride and 500mg of magnesium malate. Sodium holds water in the blood and potassium holds it inside your cells."
                 ]
               }
             ],
@@ -2369,8 +2246,7 @@ window.ICA = {
                     "a": "Under seven, or unrefreshing",
                     "m": "Sleep comes first.",
                     "go": [
-                      "A",
-                      "N"
+                      "A"
                     ]
                   },
                   {
@@ -2465,14 +2341,14 @@ window.ICA = {
                 "out": [
                   {
                     "a": "Headache and fog by noon",
-                    "m": "Dependence. Come down one cup at a time.",
+                    "m": "Tolerance. Stick to the same amount every day, about 200-400mg.",
                     "go": [
                       "D"
                     ]
                   },
                   {
                     "a": "Fine",
-                    "m": "Caffeine is not what is holding you up. Look at sleep and food.",
+                    "m": "Caffeine isn't what's holding you up. Look at sleep and food.",
                     "go": [
                       "A",
                       "C"
@@ -2527,7 +2403,7 @@ window.ICA = {
                 "how": "",
                 "out": [
                   {
-                    "a": "Low ferritin or haemoglobin",
+                    "a": "Low ferritin or hemoglobin",
                     "m": "",
                     "go": [
                       "J"
@@ -2549,7 +2425,7 @@ window.ICA = {
                 "out": [
                   {
                     "a": "Any of those three",
-                    "m": "TSH in the upper part of the range, free T3 in the lower part, or cholesterol that has risen: thyroid function is worth a proper look with your doctor.",
+                    "m": "TSH above 1, free T3 in the lower part of its range, or cholesterol that has crept up. Any of these can point to a sluggish thyroid. Compare it with your waking temperature and take it to your doctor.",
                     "go": [
                       "I"
                     ]
@@ -2560,13 +2436,13 @@ window.ICA = {
             "actions": [
               [
                 "06:30",
-                "A glass of water with a pinch of salt, then breakfast, then coffee with it.",
+                "A glass of water with electrolytes, then breakfast, then coffee with it.",
                 "Tests coffee-before-food and dehydration on day one."
               ],
               [
                 "Noon",
                 "Last caffeine, with lunch.",
-                "Protects tonight's sleep, which is the most common thing coffee covers."
+                "Protects tonight's sleep, which is the most common thing coffee covers up."
               ],
               [
                 "After lunch",
@@ -2574,142 +2450,132 @@ window.ICA = {
                 "Tests the lunch dip."
               ]
             ],
-            "outcome": [
-              "14:00",
-              "No wall",
-              "Two o'clock is just another hour, and the four o'clock meeting gets the same person the nine o'clock did."
-            ],
+            "outcome": "14:00 · No wall\nTwo o'clock is just another hour, and the four o'clock meeting gets the same person the nine o'clock one did.",
             "pdf": "page 2, breakfast and the espresso; Stack 02 · Metabolic mastery, where the caffeine entry explains the pairing with food.",
             "call": "Ask which causes they marked. Then first coffee against first food, cups by 15:00, hours slept, and what a day without any is like.",
             "opener": "The caffeine stood out. Which cup of the day could you least do without?"
           },
-          b: {
+          "b": {
             "id": "04B",
-            "name": "Skipped and grabbed",
-            "headline": "Meals and water are hit and miss. Find why, and what it costs you.",
-            "lead": "Your meals and water are hit and miss. When you miss a meal, adrenaline and cortisol hold your blood sugar up and your liver makes less active thyroid hormone. That part is the same for everyone. What I'd want to know is why the meals get missed, because the fix depends on the reason.",
+            "name": "Meals skipped and grabbed",
+            "headline": "Your meals and water are hit and miss. Let's find out why, and what it's costing you.",
+            "lead": "Let me start off by saying the human body is really good at keeping itself alive under less than ideal circumstances. Yes, our ancestors probably missed tons of meals and did not live a consistent, routine driven life and they survived. That's the key word though, survived.\n\nFrom a biochemical standpoint, a consistent supply of steady glucose is the body's preferred fuel source. It can run on fatty acids as well but at a lower capacity, that method creates less units of ATP and does not produce CO2, which are both present in glucose metabolism. The body also produces glucose itself when it is not supplied externally by breaking down lean tissue and converting it in the liver. That's how much the body likes glucose.\n\nWhen we skip meals, blood sugar drops and the body mobilizes stress hormones like adrenaline and cortisol to mobilize glucose from tissue, which is inherently net negative for energy availability, longevity, cognition, etc pretty much every aspect of our existence takes a small hit.\n\nThe liver converts less T4 into T3, the active thyroid hormone. This is a survival mechanism and it's the same for everyone. The body thinks that resources are scarce and responds by down regulating metabolic output and thus energy production. You can run on stress hormones for quite a while and feel productive doing it, which is why it's easy to miss.",
             "causes": [
               {
                 "k": "A",
                 "name": "No appetite in the morning",
-                "why": "Stress hormones that ran high overnight shut appetite down on waking. A large late dinner does the same.",
-                "tell": "breakfast makes you slightly sick and the first real hunger is after noon.",
+                "why": "If stress hormones ran high overnight, they shut your appetite down when you wake up. This usually comes back to a dinner that was too light or too low in carbohydrates, so the liver ran out of glycogen partway through the night. A very large, late dinner can do the same thing.",
+                "tell": "breakfast makes you feel slightly sick and your first real hunger is after noon.",
                 "fix": [
-                  "Start small and liquid: milk, juice, fruit, something salty.",
-                  "Move food earlier over two weeks; morning hunger returns as the night settles."
+                  "Start small and liquid for breakfast: milk, juice, fruit, something salty.",
+                  "Make dinner the larger meal: potatoes or rice, protein, salt. Add in most of your dietary fats during this window to help slow absorption for overnight energy storage.",
+                  "Gradually work toward increasing caloric intake during the earlier hours of the day then dinner doesn't need to be as large, it can be relatively consistent with earlier meals."
                 ]
               },
               {
                 "k": "B",
                 "name": "No slot for it",
-                "why": "A calendar with no gap produces a diet of whatever is nearby.",
-                "tell": "you would eat if the food and ten minutes were there.",
+                "why": "If you spend your entire day working and don't make time for food, you'll end up eating whatever is nearby, or nothing at all. It sounds really simple but sometimes we get so caught up in our lives that we forget about the basics that often have the most profound impact. It's honestly so worth it to spend 20 minutes cooking something basic with good ingredients or sometimes ordering food in, but the key is creating a dedicated block for it.",
+                "tell": "you'd eat if the food was right in front of you.",
                 "fix": [
-                  "Lunch as a fixed calendar entry.",
-                  "The same breakfast every workday, and lunch prepared the night before."
+                  "Put lunch in the calendar as a fixed entry and prepare it the night before.",
+                  "Have similar daily rotations of food for every meal to eliminate the decision fatigue of deciding what to eat every day. For breakfast I usually do a rice porridge with gelatin, skim milk, salt, sugar and cinnamon. For lunch, a lean protein with carb, like rice/rice noodles/potatoes with lean beef, chicken or fish. For dinner, pretty much the same but with added fat like butter, egg yolks etc."
                 ]
               },
               {
                 "k": "C",
                 "name": "Coffee stands in for the meal",
-                "why": "Caffeine blunts hunger for a few hours.",
-                "tell": "you notice at 15:00 that you have had three coffees and no food.",
+                "why": "Caffeine blunts your appetite for a few hours, so the cup becomes the meal. It's also a metabolic stimulant, so it raises the demand for fuel at the same moment it hides your hunger.",
+                "tell": "you notice at 15:00 that you've had three coffees and no food.",
                 "fix": [
-                  "Food before the first cup.",
-                  "See result 04A."
+                  "Never coffee before something to eat. Put sugar or milk in the cup."
                 ]
               },
               {
                 "k": "D",
                 "name": "Skipping on purpose",
-                "why": "Fasting windows and low-carbohydrate plans are missed meals by design. Four days of calorie restriction is enough to lower active thyroid hormone.",
-                "tell": "you fast or restrict deliberately, and since starting you are colder, sleeping worse, or flatter in training.",
+                "why": "Intermittent fasting and low-carb diets are trendy but they don't actually deliver long term performance and results. The body reads a missing meal as scarcity and slows your metabolism down to compensate. Think of it this way, if your metabolism was turned way up without fuel, you would be very stressed and likely crash out soon after. This mechanism is well understood with active thyroid hormone. The liver limits conversion of T4 to T3, the active form.",
+                "tell": "you fast or restrict on purpose, and since you started you're colder, sleeping worse, or flatter in training.",
                 "fix": [
-                  "If energy is the complaint, pause the plan for two weeks, eat three meals, and compare."
+                  "Do not fast or go low carb.",
+                  "If you are trying to lose weight, a very small deficit will work (200-400 calories). Keep carbs high, protein medium and fat low. Carbs signal abundance to the body and enable the nervous system to relax."
                 ]
               },
               {
                 "k": "E",
-                "name": "Busy days switch hunger off",
-                "why": "Adrenaline suppresses appetite. On the days you most need fuel you feel no hunger.",
-                "tell": "you forget to eat on high-pressure days and eat normally on quiet ones.",
+                "name": "What you grab is mostly sugar with fat, or mostly nothing",
+                "why": "A pastry and a coffee is decent, but we can do better. Protein with no carbohydrates has its own problem: protein raises insulin, and with no carbohydrates coming in, blood sugar drops.",
+                "tell": "your energy lifts for an hour after eating and then drops below where it started.",
                 "fix": [
-                  "On those days eat by the clock, whether or not you are hungry."
+                  "Carbohydrates and protein together every time, salted.",
+                  "Keep it low in fat during the day. Dietary fat isn't really necessary here and can potentially slow you down. Save most of it for dinner."
                 ]
               },
               {
                 "k": "F",
-                "name": "What gets grabbed is mostly sugar or mostly nothing",
-                "why": "A pastry and a coffee is fuel for an hour. Protein eaten with no carbohydrate drops blood sugar.",
-                "tell": "energy lifts for an hour after eating and then drops below where it started.",
+                "name": "Water without salt",
+                "why": "Most conventional advice tells you to drink multiple liters of water per day. This is bad advice and will most definitely interfere with digestion. You don't need to drink nearly as much liquid as you think.",
+                "tell": "you drink a lot, your urine is clear and frequent, and you're still thirsty or getting headaches.",
                 "fix": [
-                  "Carbohydrate and protein together each time, salted."
+                  "Add electrolytes to your first glass of water. Mine has a small pinch of salt, 1g of potassium chloride and 500mg of magnesium malate. Sodium holds water in the blood and potassium holds it inside your cells.",
+                  "I also add about 3g of potassium chloride to lunch and to dinner. The insulin from a high-carbohydrate meal moves potassium into cells along with glucose. Skip this one if you have kidney problems or take blood pressure medication."
                 ]
               },
               {
                 "k": "G",
-                "name": "Water without salt",
-                "why": "Water follows sodium. Without salt most of what you drink passes straight through.",
-                "tell": "you drink a lot, urinate clear and often, and are still thirsty or headachy.",
+                "name": "Not drinking enough",
+                "why": "Mild dehydration feels like fatigue and a headache. Your body is always losing electrolytes through urination, sweat and routine biological processes, more so if you have a decent amount of caffeine through the day. You don't need multiple liters of water. You need enough of it, with electrolytes.",
+                "tell": "your urine is dark by the afternoon and you rarely feel thirsty until the evening.",
                 "fix": [
-                  "Drink to thirst, not to a quota.",
-                  "A pinch of salt in the first glass of the day and after sweating."
+                  "A glass when you wake up and one with each meal. Do most of your drinking before late afternoon.",
+                  "Add electrolytes to your first glass of water. Mine has a small pinch of salt, 1g of potassium chloride and 500mg of magnesium malate. Sodium holds water in the blood and potassium holds it inside your cells."
                 ]
               },
               {
                 "k": "H",
-                "name": "Not drinking",
-                "why": "Mild dehydration reads as fatigue and a headache.",
-                "tell": "your urine is dark by afternoon and you rarely feel thirst until evening.",
+                "name": "Your gut makes eating unappealing",
+                "why": "If meals are followed by reflux, bloating or nausea, you program yourself to treat it as a chore and put it off. Diagnosing gut issues can be quite tricky because we have to audit what's causing the issue in the first place, but there are a few things we can try right away.",
+                "tell": "you feel uncomfortable after meals.",
                 "fix": [
-                  "A glass on waking and one with each meal."
+                  "Note which foods and what times.",
+                  "For one week remove the usual gut irritants: grains (pasta, bread, pizza, beer; sourdough is ok in small amounts), nuts and seeds, alcohol and seed oils. Cook with stable fats like coconut oil, ghee, butter or tallow instead.",
+                  "If the gas and bloating keep coming back after meals, try 300mg of bovine lactoferrin in an enteric-coated capsule. It binds the endotoxin that gut bacteria release and can reduce the harmful effects of pathogenic gut bacteria.",
+                  "Consider using S. Boulardii, a probiotic yeast. This helps modulate the gut microbiome and prevents unwanted overgrowths of pathogenic bacteria, fungi and yeasts.",
+                  "If your stomach feels irritated, try 150mg of zinc carnosine. It clings to the stomach lining, where zinc is needed for cell turnover.",
+                  "If fatty meals sit heavily, try 300mg of TUDCA, a bile acid that promotes bile flow.",
+                  "Symptoms that don't go away, or any bleeding, weight loss or pain at night, need a doctor."
                 ]
               },
               {
                 "k": "I",
-                "name": "Sudden hunger and crashes",
-                "why": "When blood sugar swings, hunger arrives all at once with shakiness, and the nearest sugar gets grabbed.",
-                "tell": "you go from fine to shaky and irritable in minutes.",
+                "name": "Medication",
+                "why": "ADHD medication, weight-loss injections, metformin and some antidepressants reduce appetite.",
+                "tell": "your appetite changed with a prescription.",
                 "fix": [
-                  "Regular meals with protein.",
-                  "Fasting insulin and HbA1c on the panel."
+                  "Bring it up with your prescriber and eat by the clock in the meantime. Do not stop anything prescribed."
                 ]
               },
               {
                 "k": "J",
-                "name": "The gut makes eating unappealing",
-                "why": "Reflux, bloating or nausea after meals teaches you to put eating off.",
-                "tell": "meals are followed by discomfort.",
+                "name": "A sluggish thyroid",
+                "why": "Low thyroid function lowers your appetite and slows down the gut. Many people have subclinical or undiagnosed hypothyroidism in 2026. It's also not something that a blood test would really catch because it doesn't determine actual tissue and intracellular concentration of thyroid hormone, so I'd start with temperature.",
+                "tell": "you have little appetite, constipation, and you feel cold.",
                 "fix": [
-                  "Note which foods and which times.",
-                  "Symptoms that persist, or any bleeding, weight loss or night-time pain, need a doctor."
+                  "Conduct a basal temperature test. Hold a basal thermometer snugly in your armpit for 10 minutes right after you wake up. Repeat for 3-5 mornings and average out the readings. Normal range is 97.8–98.2°F (36.6–36.8°C), anything below that could be a hypothyroidism indicator. Also, try testing temperature after breakfast. If it drops since the waking temp, that's another potential signal of low thyroid activity. In optimal conditions temp should rise after a meal.",
+                  "On a blood test, look for TSH, ideally it would be below 1. A higher value could be an indication of a lagging thyroid.",
+                  "Selenium is part of the enzymes that convert T4 into active T3. I take 200mcg every now and then, a daily dose isn't needed because the body stores it. Stay under 400mcg a day from all sources. A dozen oysters a week covers it too."
                 ]
               },
               {
                 "k": "K",
-                "name": "Medication",
-                "why": "Attention medication, weight-loss injections, metformin and some antidepressants reduce appetite.",
-                "tell": "appetite changed with a prescription.",
-                "fix": [
-                  "Raise it with your prescriber. Eat by the clock in the meantime."
-                ]
-              },
-              {
-                "k": "L",
-                "name": "A slow thyroid",
-                "why": "Low thyroid function lowers appetite and slows the gut.",
-                "tell": "little appetite, constipation, feeling cold.",
-                "fix": [
-                  "The home test and thyroid markers below."
-                ]
-              },
-              {
-                "k": "M",
                 "name": "Low mood",
-                "why": "Appetite is one of the first things to go.",
-                "tell": "you have had little interest in food for weeks, along with little interest in much else.",
+                "why": "Appetite is one of the first things to go when nothing seems exciting. It could be purely psychological based on your life circumstance, but it's often an upstream bottleneck in energy metabolism, and eating less makes that worse.",
+                "tell": "you've had little interest in food for weeks, and little interest in much else.",
                 "fix": [
-                  "Talk to your doctor."
+                  "Eat by the clock in the meantime, small and often.",
+                  "Certain breath work techniques can be interesting for this: fast inhalations followed by breath holds to get the energy flowing.",
+                  "Low energy days are also ok. Consider booking a massage, but also just embrace boredom. Often we get the best inspiration and insight when we aren't stimulated by anything external for a long enough period of time.",
+                  "Talk to a specialist or doctor if you feel it is warranted."
                 ]
               }
             ],
@@ -2725,9 +2591,8 @@ window.ICA = {
                     "go": [
                       "A",
                       "C",
-                      "E",
-                      "K",
-                      "L"
+                      "I",
+                      "J"
                     ]
                   },
                   {
@@ -2748,14 +2613,14 @@ window.ICA = {
                     "a": "Eating makes me feel worse",
                     "m": "",
                     "go": [
-                      "J"
+                      "H"
                     ]
                   }
                 ]
               },
               {
                 "tier": "now",
-                "q": "If not hungry: had you had coffee, was it a high-pressure day, or are you on medication?",
+                "q": "If not hungry: had you had coffee, or are you on medication?",
                 "how": "",
                 "out": [
                   {
@@ -2766,17 +2631,10 @@ window.ICA = {
                     ]
                   },
                   {
-                    "a": "Pressure",
-                    "m": "",
-                    "go": [
-                      "E"
-                    ]
-                  },
-                  {
                     "a": "Medication",
                     "m": "",
                     "go": [
-                      "K"
+                      "I"
                     ]
                   },
                   {
@@ -2784,33 +2642,34 @@ window.ICA = {
                     "m": "",
                     "go": [
                       "A",
-                      "L"
+                      "J",
+                      "K"
                     ]
                   }
                 ]
               },
               {
                 "tier": "now",
-                "q": "How much plain water do you drink, and what colour is your urine by mid-afternoon?",
+                "q": "How much plain water do you drink, and what color is your urine by mid-afternoon?",
                 "how": "",
                 "out": [
                   {
                     "a": "A lot; clear, and often",
                     "m": "",
                     "go": [
-                      "G"
+                      "F"
                     ]
                   },
                   {
                     "a": "Little; dark",
                     "m": "",
                     "go": [
-                      "H"
+                      "G"
                     ]
                   },
                   {
                     "a": "Pale yellow",
-                    "m": "Water is not the issue.",
+                    "m": "Water isn't the issue.",
                     "go": []
                   }
                 ]
@@ -2822,7 +2681,7 @@ window.ICA = {
                 "out": [
                   {
                     "a": "Gaps of five hours or more in the day",
-                    "m": "The gaps are the cost, whatever their reason.",
+                    "m": "The gaps are what's costing you, whatever the reason.",
                     "go": [
                       "B"
                     ]
@@ -2839,7 +2698,7 @@ window.ICA = {
                     "a": "Regular times, small or sugary portions",
                     "m": "",
                     "go": [
-                      "F"
+                      "E"
                     ]
                   }
                 ]
@@ -2866,14 +2725,14 @@ window.ICA = {
                     "a": "Temperature under about 36.6 °C (98 °F) throughout",
                     "m": "Thyroid markers.",
                     "go": [
-                      "L"
+                      "J"
                     ]
                   }
                 ]
               },
               {
                 "tier": "home",
-                "q": "Two weeks of three fixed meals. Score your energy at 14:30 from 1 to 5 each day.",
+                "q": "Two weeks: something to eat every 3 to 4 hours. Score your energy at 14:30 from 1 to 5 each day.",
                 "how": "",
                 "out": [
                   {
@@ -2887,22 +2746,7 @@ window.ICA = {
                     "a": "No change",
                     "m": "Take the panel.",
                     "go": [
-                      "I",
-                      "L"
-                    ]
-                  }
-                ]
-              },
-              {
-                "tier": "panel",
-                "q": "Fasting glucose, fasting insulin, HbA1c",
-                "how": "",
-                "out": [
-                  {
-                    "a": "Insulin high or HbA1c creeping up",
-                    "m": "",
-                    "go": [
-                      "I"
+                      "J"
                     ]
                   }
                 ]
@@ -2916,7 +2760,7 @@ window.ICA = {
                     "a": "Sodium at the low end",
                     "m": "",
                     "go": [
-                      "G"
+                      "F"
                     ]
                   },
                   {
@@ -2935,9 +2779,9 @@ window.ICA = {
                 "out": [
                   {
                     "a": "Any of those three",
-                    "m": "TSH in the upper part of the range, free T3 in the lower part, or cholesterol that has risen: thyroid function is worth a proper look with your doctor.",
+                    "m": "TSH above 1, free T3 in the lower part of its range, or cholesterol that has crept up. Any of these can point to a sluggish thyroid. Compare it with your waking temperature and take it to your doctor.",
                     "go": [
-                      "L"
+                      "J"
                     ]
                   }
                 ]
@@ -2946,12 +2790,12 @@ window.ICA = {
             "actions": [
               [
                 "06:30",
-                "A glass of water with a pinch of salt before anything else.",
-                "You wake a few hundred millilitres short, and sodium holds the water in."
+                "Electrolytes in your first glass of water, before anything else.",
+                "You wake up a few hundred milliliters short, and sodium holds the water in."
               ],
               [
                 "Within 90 min of waking",
-                "Eat something with carbohydrate and protein, however small.",
+                "Eat something with carbohydrates and protein, however small.",
                 "Ends the overnight fast before stress hormones have to."
               ],
               [
@@ -2960,195 +2804,164 @@ window.ICA = {
                 "The fixed lunch is the meal that prevents the 14:30 wall."
               ]
             ],
-            "outcome": [
-              "14:00",
-              "No wall",
-              "Lunch happened, the afternoon is flat and even, and you arrive at dinner hungry in the ordinary way."
-            ],
+            "outcome": "14:00 · No wall\nLunch happened, the afternoon is flat and even, and you get to dinner hungry in the normal way.",
             "pdf": "pages 2 and 4, breakfast and the noon lunch; Stack 01 · Morning electrolytes.",
             "call": "Ask which causes they marked. Then have them walk through yesterday's food and drink by the clock, and ask why each gap happened.",
             "opener": "Meals stood out. The last time you skipped one, was it no time, no appetite, or on purpose?"
           }
         }
       },
-      focus: {
-        label: "Focus", code: "D-05", area: "Protocols doc Stack 10 · Cognition",
-        results: {
-          a: {
+      "focus": {
+        "label": "Focus",
+        "code": "D-05",
+        "area": "Protocols doc Stack 10 · Cognition",
+        "results": {
+          "a": {
             "id": "05A",
             "name": "Minutes, then drift",
-            "headline": "Focus lasts minutes. Find what breaks it.",
-            "lead": "You can hold deep focus for minutes. Attention fails for reasons of supply (fuel, sleep, light, blood markers), reasons of setting (your phone, the hour, the task) and, for some people, wiring. I split the first two with one question: can you still hold an hour on something you enjoy?",
+            "headline": "Your focus only lasts a few minutes. Let's find out what's breaking it.",
+            "lead": "You can hold deep focus for a few minutes before you drift. In my experience attention breaks down for reasons of supply (fuel, sleep, light, micronutrients), reasons of setting (your phone, the time of day, the task) and, for some people, wiring. Can you still hold an hour on something you enjoy? If you can't, the first thing I'd look at is fuel. Seems very basic but the brain runs primarily on glucose. It doesn't store any of it, so it must be supplied from food, or the body will make it.",
             "causes": [
               {
                 "k": "A",
                 "name": "Fuel runs short mid-task",
-                "why": "The brain runs on a continuous supply of glucose and keeps almost no reserve. When supply dips, adrenaline props it up, and adrenaline produces scanning: checking, switching tabs, reaching for the phone.",
-                "tell": "focus is better after eating and worst late in the morning, and your hands are cold at the desk.",
+                "why": "The brain runs on glucose: about 120 g a day, a fifth of the body's energy at rest. It keeps almost no reserve, so it needs a continuous supply. When the supply dips, the body goes into survival mode and adrenaline props it up. Adrenaline puts you in scanning mode: checking, switching tabs, reaching for the phone.",
+                "tell": "your focus is better after eating and worst late in the morning, and your hands are cold at the desk.",
                 "fix": [
-                  "Carbohydrate and protein before the work starts, coffee with the meal.",
-                  "Fruit or juice at the first sign of drift."
+                  "Carbohydrates and protein before the work starts, and have your coffee with the meal.",
+                  "Fruit or juice with a pinch of salt at the first sign of drifting.",
+                  "Try 250mg of benfotiamine (a form of vitamin B1) and a B complex with breakfast. I take these every day, along with 5g of taurine. B1 is an essential cofactor in glucose metabolism, it turns on the entire complex that powers mitochondrial function. Taurine has a ton of benefits but mainly it helps us hold onto more glycogen and improve insulin sensitivity."
                 ]
               },
               {
                 "k": "B",
                 "name": "Short or poor sleep",
-                "why": "Sustained attention is the first thing sleep loss takes.",
-                "tell": "focus tracks last night.",
+                "why": "Sleep deprivation causes the entire system to lag behind, and sustained attention is the first thing to go.",
+                "tell": "your focus tracks how you slept last night.",
                 "fix": [
-                  "Work through the Sleep result."
+                  "In and out of bed at the same time every day.",
+                  "Work through the Sleep result first."
                 ]
               },
               {
                 "k": "C",
                 "name": "The phone and the inbox",
-                "why": "Each interruption restarts the climb to full depth.",
-                "tell": "the phone is on the desk with notifications on, and you focus well on a plane.",
+                "why": "It can take a while to get into a flow state of deep focus and every distraction costs you bandwidth. As a high functioning person, it's a really good idea to relentlessly audit your intake of external stimuli.",
+                "tell": "your phone is on the desk with notifications on, and you focus well on a plane.",
                 "fix": [
-                  "Phone in another room, inbox closed, one ninety-minute block."
+                  "Phone in another room, inbox closed, one ninety-minute block.",
+                  "Add time limits to your apps in the phone's settings. If you keep skipping them just delete the apps completely. You're honestly not missing as much as you think."
                 ]
               },
               {
                 "k": "D",
                 "name": "The wrong hours",
-                "why": "The three to four hours after breakfast are the best of the day for concentration: the night has cleared sleep pressure and cortisol is near its peak.",
-                "tell": "mornings go to email and the hard work is attempted after lunch.",
+                "why": "The three to four hours after breakfast are the best of the day for concentration. Sleep has cleared adenosine, cortisol is near its daily peak, and the caffeine from breakfast is at its highest. I typically give that window to my most focused work and stop around noon.",
+                "tell": "your mornings are spent checking emails and you attempt deep focus tasks after lunch.",
                 "fix": [
-                  "Hardest task at 08:30."
+                  "Hardest task right after breakfast.",
+                  "Try 500mg of rhodiola rosea with breakfast. This compound is known to help performance under stressful conditions.",
+                  "For deep work I sometimes add 240mg of ginkgo biloba and a choline source (CDP-choline or alpha-GPC) with breakfast. Ginkgo increases blood flow in the small vessels of the brain, and choline is what the brain makes acetylcholine from, the neurotransmitter of attention and memory. I keep this to a minimum, because when glucose metabolism works properly the brain already has an abundance of energy. The choline is mostly to correct a deficiency."
                 ]
               },
               {
                 "k": "E",
-                "name": "The task is not defined",
-                "why": "Attention slides off work that has no clear next step.",
-                "tell": "you drift at the start of vague tasks and are fine once inside a clear one.",
+                "name": "The task isn't defined",
+                "why": "Your attention can sway a lot more easily when you don't have a clearly defined task at hand to accomplish.",
+                "tell": "you drift at the start of vague tasks and you're fine once you're inside a clear one.",
                 "fix": [
-                  "Before the block, write the next physical action in one line."
+                  "Be very clear on what you are working on before you start. Set an intention and don't deviate from it."
                 ]
               },
               {
                 "k": "F",
-                "name": "Caffeine, mis-timed",
-                "why": "On an empty stomach it gives adrenaline and scanning. Too much gives the same.",
-                "tell": "you are alert and cannot stay on one thing.",
+                "name": "Caffeine at the wrong time",
+                "why": "Caffeine is a metabolic stimulant, so you need enough fuel to match the increased metabolic demands. Caffeine on an empty stomach causes blood sugar drops and the body releases adrenaline to cover the gap. This will definitely keep you alert but can cause overstimulation and a scattered brain.",
+                "tell": "you're alert but you can't stay focused on one thing.",
                 "fix": [
-                  "With food, two cups, the last at noon."
+                  "No caffeine after 11AM.",
+                  "Put sugar or milk in the cup. I have my espresso with sugar, with breakfast.",
+                  "Try 400-600mg of L-theanine with your coffee, this greatly reduces the anxiety driven effects of the caffeine."
                 ]
               },
               {
                 "k": "G",
-                "name": "Dim light, stillness and cold",
-                "why": "Bright light supports dopamine, movement keeps blood flowing to the brain, and warmth supports both body and mind.",
+                "name": "Harsh light, sitting still and cold",
+                "why": "Our biology runs on light. Bright natural light reaching the retina supports dopamine production. Office lighting tends to be cold and harsh. Consistent movement keeps blood flowing to the brain. Sitting for too long also worsens blood flow and breathing due to posture degradation over time. All of these factors have a direct contribution to your energy production and ability to focus.",
                 "tell": "you work better by a window, standing, or after a walk.",
                 "fix": [
-                  "A bright room or a window seat.",
-                  "Stand or walk for part of the block, and keep warm."
+                  "Get outside within an hour of waking, for at least 15 minutes, before any screen. Get bursts of sunlight throughout the day as well in 10 minute blocks. Go for walks.",
+                  "Make sure your workspace has a lot of natural light coming in, ideally not from harsh fluorescent ceiling lights.",
+                  "Use a standing desk with a soft cushion under the feet to protect the knees. Standing encourages more blood flow over sitting. I personally use a standing desk along with a walking pad, so I never sit while I work and also get my steps in without even having to think about it.",
+                  "15-30 minutes of low intensity cardio before you eat breakfast, at a pace where you can still hold a conversation. It raises blood flow to the brain and primes attention for the hours that follow."
                 ]
               },
               {
                 "k": "H",
-                "name": "A worry using the space",
-                "why": "A problem you have not written down takes up working memory.",
-                "tell": "the mind drifts to the same subject each time.",
+                "name": "Short-form video",
+                "why": "Consuming hours of ten-second clips trains your attention to expect something new every few seconds. This fragments your psyche and hijacks your focus.",
+                "tell": "you can't read a page of a book without reaching for your phone.",
                 "fix": [
-                  "Write it down with one next step before the block.",
-                  "See the Stress Load result."
+                  "Avoid any social media consumption for at least the first half of the day when focus is at highest capacity.",
+                  "Add time limits to your apps in the phone's settings. If you keep skipping them just delete the apps completely. You're honestly not missing as much as you think."
                 ]
               },
               {
                 "k": "I",
-                "name": "Short-form video",
-                "why": "Hours of ten-second clips train attention to expect a change every few seconds.",
-                "tell": "you cannot read a page of a book without reaching for the phone.",
+                "name": "A heavy, fatty lunch",
+                "why": "Glucose and fat compete to be burned in the mitochondria (the Randle cycle). When a fatty lunch raises triglycerides in the blood, cells burn less glucose, and the brain depends on glucose more than any other organ. This is a super common cause of energy tanking, especially in the afternoon.",
+                "tell": "the fog comes after a large or fried lunch.",
                 "fix": [
-                  "One week without short video and compare."
+                  "Keep lunch light and low in fat: rice or rice noodles with a lean protein. Save most of your fat for dinner.",
+                  "Walk for twenty minutes after the meal. Walking muscle takes up glucose without needing insulin, so blood sugar peaks lower and comes back down sooner."
                 ]
               },
               {
                 "k": "J",
-                "name": "A heavy, fatty lunch",
-                "why": "In the study Haidut cites, raised blood triglycerides lowered cognition.",
-                "tell": "the fog comes after a large or fried lunch.",
+                "name": "A sluggish thyroid",
+                "why": "Low thyroid function slows down nerve conduction. Reaction time, memory and perception all slow down with it. Many people have subclinical or undiagnosed hypothyroidism in 2026. It's also not something that a blood test would really catch because it doesn't determine actual tissue and intracellular concentration of thyroid hormone, so I'd start with temperature.",
+                "tell": "your recall and reactions feel slow, and you run cold.",
                 "fix": [
-                  "Rice or potatoes with lean protein at lunch, then a walk.",
-                  "Fasting triglycerides on the panel."
+                  "Conduct a basal temperature test. Hold a basal thermometer snugly in your armpit for 10 minutes right after you wake up. Repeat for 3-5 mornings and average out the readings. Normal range is 97.8–98.2°F (36.6–36.8°C), anything below that could be a hypothyroidism indicator. Also, try testing temperature after breakfast. If it drops since the waking temp, that's another potential signal of low thyroid activity. In optimal conditions temp should rise after a meal.",
+                  "On a blood test, look for TSH, ideally it would be below 1. A higher value could be an indication of a lagging thyroid.",
+                  "Selenium is part of the enzymes that convert T4 into active T3. I take 200mcg every now and then, a daily dose isn't needed because the body stores it. Stay under 400mcg a day from all sources. A dozen oysters a week covers it too."
                 ]
               },
               {
                 "k": "K",
-                "name": "A slow thyroid",
-                "why": "Low thyroid function slows nerve conduction. Peat ties slow reaction time to slowed memory and perception.",
-                "tell": "recall and reactions feel slow, and you run cold.",
+                "name": "Iron, B12 or vitamin D",
+                "why": "Being low in any of these is a known cause of poor concentration. In my experience a bottleneck in micronutrients and minerals is behind more brain fog than people expect.",
+                "tell": "the poor focus comes with breathlessness, pale skin, tingling in the hands or feet, or low mood in winter.",
                 "fix": [
-                  "The home test and thyroid markers below."
+                  "Get the blood markers in the checks below.",
+                  "Make sure you get in your micronutrients and cofactors. Weekly beef liver and oysters is enough to cover everything: about 100g of liver for B2, B12 and folate, and a dozen oysters for zinc and selenium.",
+                  "Get sun on your skin most days. That is where most of your vitamin D comes from. Supplement 10k IU/day if you live in a low sun environment. Can also consider using a Sperti sun lamp in the morning, this is another way to get in vitamin D."
                 ]
               },
               {
                 "k": "L",
-                "name": "Iron, B12 or vitamin D",
-                "why": "Each is a known cause of poor concentration.",
-                "tell": "poor focus comes with breathlessness, pale skin, tingling in hands or feet, or winter low mood.",
+                "name": "Medication, alcohol, cannabis",
+                "why": "Sedating antihistamines, sleep aids, last night's drinks and regular cannabis all dull your attention. Antihistamines like Benadryl in particular are notorious for next day grogginess due to their anti-cholinergic activity.",
+                "tell": "the fog tracks with something you take.",
                 "fix": [
-                  "The panel tier below."
+                  "If you drink, finish early in the evening and with plenty of food.",
+                  "Try taking GlyNAC (glycine mixed with NAC) before having some drinks. This can reduce the negative effects of alcohol.",
+                  "Use antihistamines very sparingly."
                 ]
               },
               {
                 "k": "M",
-                "name": "Eyes",
-                "why": "Uncorrected vision makes reading tiring within minutes.",
-                "tell": "you get headaches or sore eyes when reading.",
-                "fix": [
-                  "An eye test."
-                ]
-              },
-              {
-                "k": "N",
-                "name": "Medication, alcohol, cannabis",
-                "why": "Sedating antihistamines, sleep aids, last night's drinks and regular cannabis all dull attention.",
-                "tell": "the fog tracks with something you take.",
-                "fix": [
-                  "Ask your pharmacist; run two weeks without the non-prescribed ones."
-                ]
-              },
-              {
-                "k": "O",
-                "name": "Lifelong attention pattern",
-                "why": "For some people this has always been so, in every setting.",
-                "tell": "school reports said the same thing, and it happens at home as well as at work.",
-                "fix": [
-                  "Talk to your doctor about an assessment."
-                ]
-              },
-              {
-                "k": "P",
                 "name": "Low mood or anxiety",
-                "why": "Both narrow attention.",
-                "tell": "poor focus arrived with a change in mood.",
+                "why": "Both narrow your attention. It could be purely psychological based on your life circumstance, but it's often an upstream bottleneck in energy metabolism, so it's worth auditing.",
+                "tell": "the poor focus showed up with a change in mood.",
                 "fix": [
-                  "Talk to your doctor."
+                  "Certain breath work techniques can be interesting for this: fast inhalations followed by breath holds to get the energy flowing.",
+                  "Low energy days are also ok. Consider booking a massage, but also just embrace boredom. Often we get the best inspiration and insight when we aren't stimulated by anything external for a long enough period of time.",
+                  "Talk to a specialist or doctor if you feel it is warranted."
                 ]
               }
             ],
             "tree": [
-              {
-                "tier": "now",
-                "q": "Has it always been like this, since school?",
-                "how": "",
-                "out": [
-                  {
-                    "a": "Yes, everywhere",
-                    "m": "",
-                    "go": [
-                      "O"
-                    ]
-                  },
-                  {
-                    "a": "No, it got worse",
-                    "m": "Go on.",
-                    "go": []
-                  }
-                ]
-              },
               {
                 "tier": "now",
                 "q": "Can you hold an hour on something you enjoy: a film, a game, a book?",
@@ -3156,12 +2969,11 @@ window.ICA = {
                 "out": [
                   {
                     "a": "Yes",
-                    "m": "Attention works. The setting or the task is the cause.",
+                    "m": "Your attention works. It's the setting or the task.",
                     "go": [
                       "C",
                       "D",
-                      "E",
-                      "H"
+                      "E"
                     ]
                   },
                   {
@@ -3170,8 +2982,8 @@ window.ICA = {
                     "go": [
                       "A",
                       "B",
-                      "K",
-                      "L"
+                      "J",
+                      "K"
                     ]
                   }
                 ]
@@ -3226,7 +3038,7 @@ window.ICA = {
                     "m": "",
                     "go": [
                       "D",
-                      "J"
+                      "I"
                     ]
                   },
                   {
@@ -3234,8 +3046,8 @@ window.ICA = {
                     "m": "Supply. Run the next test and take the panel.",
                     "go": [
                       "B",
-                      "K",
-                      "L"
+                      "J",
+                      "K"
                     ]
                   }
                 ]
@@ -3249,12 +3061,12 @@ window.ICA = {
                     "a": "Temperature under about 36.6 °C (98 °F), slow pulse",
                     "m": "Thyroid markers.",
                     "go": [
-                      "K"
+                      "J"
                     ]
                   },
                   {
                     "a": "Fast waking pulse that settles after eating",
-                    "m": "Stress hormones held you through the night; fuel and sleep.",
+                    "m": "Stress hormones carried you through the night. Look at fuel and sleep.",
                     "go": [
                       "A",
                       "B"
@@ -3269,9 +3081,9 @@ window.ICA = {
                 "out": [
                   {
                     "a": "Any of those three",
-                    "m": "TSH in the upper part of the range, free T3 in the lower part, or cholesterol that has risen: thyroid function is worth a proper look with your doctor.",
+                    "m": "TSH above 1, free T3 in the lower part of its range, or cholesterol that has crept up. Any of these can point to a sluggish thyroid. Compare it with your waking temperature and take it to your doctor.",
                     "go": [
-                      "K"
+                      "J"
                     ]
                   }
                 ]
@@ -3283,24 +3095,23 @@ window.ICA = {
                 "out": [
                   {
                     "a": "Any of them low",
-                    "m": "",
+                    "m": "Correct it with your doctor, and get the weekly beef liver and oysters in.",
                     "go": [
-                      "L"
+                      "K"
                     ]
                   }
                 ]
               },
               {
                 "tier": "panel",
-                "q": "Fasting glucose, fasting insulin, fasting triglycerides",
+                "q": "Fasting glucose and fasting insulin",
                 "how": "",
                 "out": [
                   {
-                    "a": "Insulin or triglycerides high",
+                    "a": "Insulin high",
                     "m": "",
                     "go": [
-                      "A",
-                      "J"
+                      "A"
                     ]
                   }
                 ]
@@ -3309,12 +3120,12 @@ window.ICA = {
             "actions": [
               [
                 "Breakfast",
-                "Carbohydrate and protein before work starts, coffee with the meal.",
+                "Carbohydrates and protein before work starts, coffee with the meal.",
                 "Rules fuel in or out."
               ],
               [
-                "08:30",
-                "One ninety-minute block on the hardest task, phone in another room, by a window.",
+                "After breakfast",
+                "One ninety-minute block on the hardest task, phone in another room, in a room with natural light.",
                 "Rules the setting in or out."
               ],
               [
@@ -3323,204 +3134,141 @@ window.ICA = {
                 "Day one of the home test."
               ]
             ],
-            "outcome": [
-              "10:00",
-              "Ninety minutes gone and you did not notice",
-              "The hard thing is finished before most people have cleared their inbox."
-            ],
+            "outcome": "10:00 · Ninety minutes gone and you didn't notice\nThe hard thing is finished before most people have cleared their inbox.",
             "pdf": "page 3, the 08:30 deep work block; Stack 02 · Metabolic mastery; Stack 05 · Focus.",
             "call": "Ask which causes they marked. Then the enjoy-for-an-hour question, what the first two hours of the workday go to, and whether they eat before them.",
             "opener": "Focus stood out. Can you still lose an hour in something you enjoy, or is it gone there too?"
           },
-          b: {
+          "b": {
             "id": "05B",
-            "name": "The hard call slides",
-            "headline": "The hard call keeps moving to tomorrow. Find what is in the way.",
-            "lead": "The hard call keeps moving to tomorrow. That comes from low drive, from the hour the call lands in, or from the decision itself. There's very little research on procrastination itself, so the drive causes below come from what's known about dopamine, thyroid and long stress.",
+            "name": "Postponing the hard tasks",
+            "headline": "You keep pushing the hard call to tomorrow. Let's find out what's in the way.",
+            "lead": "Procrastination. The hard call or task keeps getting moved to tomorrow. The anticipation of having to do the thing feels like a giant mountain to climb. I firmly believe that a lot of what gets called a discipline problem is caused by underlying biological mechanisms. Low dopamine and norepinephrine in the brain regions involved with executive function. But that's usually just downstream of a more fundamental energy production bottleneck.",
             "causes": [
               {
                 "k": "A",
-                "name": "It lands in the afternoon",
-                "why": "Cortisol, which gets you moving, peaks in the morning and falls all day. A hard call left for 16:00 meets the least drive you will have.",
-                "tell": "nearly everything you put off, you put off after 14:00.",
+                "name": "Demanding too much in the afternoon",
+                "why": "Cortisol heavily dictates arousal. It follows a natural rhythm where it peaks in the morning, reaches the lowest point in the afternoon, then creeps back up towards nighttime. Trying to accomplish these hard tasks during the low cortisol time window of your day is like trying to swim against a current.",
+                "tell": "almost everything you put off, you put off after 14:00.",
                 "fix": [
-                  "Hard call first, before the inbox. Choose it the night before and write it down."
+                  "All the hard stuff should be addressed right when you start your day. Energy and executive function will be the highest."
                 ]
               },
               {
                 "k": "B",
-                "name": "Too little bright light",
-                "why": "Making dopamine needs bright light reaching the retina. Office lighting is a tenth of daylight or less.",
-                "tell": "you are indoors from morning to evening, and you are more decisive on holiday.",
+                "name": "Too little natural light or too much artificial light",
+                "why": "Our biology runs on light. Morning sunlight tells our body the day has started, which dictates our cortisol rhythm, testosterone output and dopamine signaling. Conversely, office lighting tends to be too bright and harsh, leading to long-term health problems.",
+                "tell": "you're indoors from morning to evening or spend most of your time under bright fluorescent lighting.",
                 "fix": [
-                  "Fifteen minutes outside before any screen.",
-                  "Work in the brightest room you have."
+                  "Get outside within an hour of waking, for at least 15 minutes and watch the sunrise. The millions of photosensitive neurons behind your eyes will thank you.",
+                  "Work in a room with lots of natural light coming in.",
+                  "Get in the sun at regular intervals throughout the day to keep fueling your light rhythm."
                 ]
               },
               {
                 "k": "C",
-                "name": "Protein is short at breakfast",
-                "why": "Dopamine is made from tyrosine, which comes from protein.",
-                "tell": "breakfast is toast, a pastry or coffee.",
+                "name": "Not enough protein at breakfast",
+                "why": "Dopamine is made from tyrosine, an amino acid that comes from protein. A breakfast of only coffee and a pastry gives the body very little to build it from.",
+                "tell": "breakfast is toast, a pastry or just coffee, or nothing at all.",
                 "fix": [
-                  "Eggs, milk or meat with the carbohydrate."
+                  "Eggs, milk or meat with your carbohydrates. My go to breakfast is rice porridge with gelatin and skim milk."
                 ]
               },
               {
                 "k": "D",
                 "name": "Months of pressure with no way out",
-                "why": "Chronic stress that effort does not relieve lowers dopamine production and thyroid hormone. The animal work calls it learned helplessness.",
-                "tell": "you have been under load for months, effort stopped paying, and you avoid things because the last attempts failed.",
+                "why": "When stress goes on for months and nothing you do relieves it, the body lowers dopamine production and thyroid hormone. In animal research this is called learned helplessness: the animal stops trying because it stopped being effective. The body treats stress as an accumulation from every source, so the load can reach a point where it becomes crushing instead of productive.",
+                "tell": "you've been under load for months, effort stopped paying off, and you avoid things because the last attempts failed.",
                 "fix": [
                   "One small task a day that you can finish and that visibly counts.",
-                  "Time with other people; isolation deepens it.",
-                  "Reduce the load where you can, and say so on the call."
+                  "Spend time with other people. Isolation makes it worse.",
+                  "Reduce the load where you can. Stress management is a balancing act and only you understand how much your body can take.",
+                  "Try 500mg of rhodiola rosea with breakfast. This compound is known to help performance under stressful conditions."
                 ]
               },
               {
                 "k": "E",
-                "name": "Fear of this particular outcome",
-                "why": "A call that risks a conflict or a loss is put off for what it might start.",
-                "tell": "it is one kind of decision, or one person, and other hard things get done.",
+                "name": "Too many open possibilities",
+                "why": "Many half-made decisions take up lots of space in your head. Perhaps you've got lots of projects on the go that are started but then they get put on hold for the next new thing. Being adaptive and competitive is important and also don't lose sight of why you started something in the first place.",
+                "tell": "there's a long list of unfinished projects.",
                 "fix": [
-                  "Write the first sentence you will say.",
-                  "Tell someone the time you will make it."
+                  "Be very clear on why you're working on something. For me, my north star is that I want to help as many people as possible get their energy back and turn into the person they know they can become."
                 ]
               },
               {
                 "k": "F",
-                "name": "The decision is not ready",
-                "why": "A fact is missing and the delay is the mind waiting for it.",
-                "tell": "if forced to decide this minute, you would not know which way.",
+                "name": "Short sleep",
+                "why": "Sleep deprivation causes the entire system to lag behind. After a short night, everything that takes effort costs more.",
+                "tell": "the sliding is worse after bad nights.",
                 "fix": [
-                  "Write the options and the one fact that would settle it. Go and get the fact."
+                  "In and out of bed at the same time every day.",
+                  "Work through the Sleep result first."
                 ]
               },
               {
                 "k": "G",
-                "name": "Too many open",
-                "why": "Twenty half-made decisions each take a share of attention.",
-                "tell": "there is a long list and all of it is started.",
+                "name": "Eating too little",
+                "why": "When you don't eat enough for what your day demands, the body treats it as a stressor and slows your metabolism down to match. Slower metabolism means less energy is being produced and less neurotransmitters being created. I completely understand why many people decide to restrict food and it's mostly because they notice a decline in energy when they eat, but that's a sign of a degraded metabolism. We're here to make sure your metabolism is firing on all cylinders.",
+                "tell": "you're dieting or fasting and you've been less decisive since.",
                 "fix": [
-                  "One per day, picked the night before. The others are officially not for today."
+                  "Eat consistently. Every 3-4 hours with enough carbohydrates to keep blood sugar stable.",
+                  "If you are trying to lose weight, a very small deficit will work (200-400 calories). Keep carbs high, protein medium and fat low. Carbs signal abundance to the body and enable the nervous system to relax."
                 ]
               },
               {
                 "k": "H",
-                "name": "Short sleep",
-                "why": "Everything that needs effort costs more.",
-                "tell": "the sliding is worse after bad nights.",
+                "name": "A sluggish thyroid",
+                "why": "Making dopamine also takes thyroid hormone. Many people have subclinical or undiagnosed hypothyroidism in 2026. It's also not something that a blood test would really catch because it doesn't determine actual tissue and intracellular concentration of thyroid hormone, so I'd start with temperature.",
+                "tell": "low drive, with feeling cold and slow.",
                 "fix": [
-                  "The Sleep result."
+                  "Conduct a basal temperature test. Hold a basal thermometer snugly in your armpit for 10 minutes right after you wake up. Repeat for 3-5 mornings and average out the readings. Normal range is 97.8–98.2°F (36.6–36.8°C), anything below that could be a hypothyroidism indicator. Also, try testing temperature after breakfast. If it drops since the waking temp, that's another potential signal of low thyroid activity. In optimal conditions temp should rise after a meal.",
+                  "On a blood test, look for TSH, ideally it would be below 1. A higher value could be an indication of a lagging thyroid.",
+                  "Selenium is part of the enzymes that convert T4 into active T3. I take 200mcg every now and then, a daily dose isn't needed because the body stores it. Stay under 400mcg a day from all sources. A dozen oysters a week covers it too."
                 ]
               },
               {
                 "k": "I",
-                "name": "Eating too little",
-                "why": "Restriction lowers active thyroid hormone within days, and drive goes with it.",
-                "tell": "you are dieting or fasting and less decisive since.",
+                "name": "Prolactin high, or testosterone low",
+                "why": "Dopamine and prolactin have a direct inverse relationship. High prolactin drives down dopamine. Low dopamine drives up prolactin. We all understand that low dopamine results in sluggishness and low motivation. Low testosterone goes with low drive across the board.",
+                "tell": "your drive is down everywhere: training, sex, hobbies.",
                 "fix": [
-                  "Three meals for two weeks and compare."
+                  "Prolactin and morning testosterone on your next blood test. Get the prolactin drawn when you're calm, and not after sex or hard exercise.",
+                  "Make sure you get in your micronutrients and cofactors to produce enough hormones and testosterone. Weekly beef liver and oysters is enough to cover everything.",
+                  "On the weeks I can't get oysters I take a sucrosomial zinc capsule (8.4mg). This form of zinc bypasses the body's absorption limitations of regular zinc."
                 ]
               },
               {
                 "k": "J",
-                "name": "A slow thyroid",
-                "why": "Making dopamine also needs thyroid hormone.",
-                "tell": "low drive with feeling cold and slow.",
+                "name": "Medication",
+                "why": "Some antidepressants blunt drive. This can be especially true with SSRI medications.",
+                "tell": "the sliding started after a prescription.",
                 "fix": [
-                  "The thyroid markers below."
+                  "Bring it up with your prescriber. Do not stop anything prescribed."
                 ]
               },
               {
                 "k": "K",
-                "name": "Prolactin high, or testosterone low",
-                "why": "High prolactin goes with low dopamine tone, and low testosterone with low drive across the board.",
-                "tell": "drive is down everywhere: training, sex, hobbies.",
+                "name": "Alcohol or cannabis most days",
+                "why": "Both flatten your motivation the following day. Alcohol also tampers with your sleep cycles, mostly in the second half of the night, and after a short night everything that takes effort costs more.",
+                "tell": "most of your evenings include one of them.",
                 "fix": [
-                  "Prolactin and morning testosterone on the panel. Draw prolactin calmly, not after sex or hard exercise."
+                  "You aren't missing anything, stop using both of them. The return on investment is very low for these compounds.",
+                  "Try taking GlyNAC (glycine mixed with NAC) before having some drinks. This can reduce the negative effects of alcohol."
                 ]
               },
               {
                 "k": "L",
-                "name": "Medication",
-                "why": "Some antidepressants blunt drive. In a study of healthy volunteers, a week of citalopram increased the tendency to avoid acting after failures.",
-                "tell": "the sliding started after a prescription.",
-                "fix": [
-                  "Raise it with your prescriber. Do not stop it yourself."
-                ]
-              },
-              {
-                "k": "M",
-                "name": "Alcohol or cannabis most days",
-                "why": "Both flatten motivation the following day.",
-                "tell": "most evenings include one of them.",
-                "fix": [
-                  "Two weeks without and compare."
-                ]
-              },
-              {
-                "k": "N",
                 "name": "Low mood",
-                "why": "When nothing feels worth starting, the hard call is only the most visible case.",
+                "why": "When nothing seems exciting, the hard task is just the most visible case. It could be purely psychological based on your life circumstance, but it's often an upstream bottleneck in energy metabolism, so it's worth auditing.",
                 "tell": "the flatness covers things you used to want to do.",
                 "fix": [
-                  "Talk to your doctor."
-                ]
-              },
-              {
-                "k": "O",
-                "name": "Lifelong pattern",
-                "why": "Trouble starting, since school, in every area, often goes with attention difficulties.",
-                "tell": "it has always been this way.",
-                "fix": [
-                  "Talk to your doctor about an assessment."
+                  "Certain breath work techniques can be interesting for this: fast inhalations followed by breath holds to get the energy flowing.",
+                  "Low energy days are also ok. Consider booking a massage, but also just embrace boredom. Often we get the best inspiration and insight when we aren't stimulated by anything external for a long enough period of time.",
+                  "Talk to a specialist or doctor if you feel it is warranted."
                 ]
               }
             ],
             "tree": [
-              {
-                "tier": "now",
-                "q": "Is it one particular call, or every hard thing?",
-                "how": "",
-                "out": [
-                  {
-                    "a": "One call, or one person",
-                    "m": "",
-                    "go": [
-                      "E",
-                      "F"
-                    ]
-                  },
-                  {
-                    "a": "Everything hard",
-                    "m": "Go on.",
-                    "go": []
-                  }
-                ]
-              },
-              {
-                "tier": "now",
-                "q": "If you had to decide right now, do you know what you would decide?",
-                "how": "",
-                "out": [
-                  {
-                    "a": "No",
-                    "m": "The decision is not ready.",
-                    "go": [
-                      "F"
-                    ]
-                  },
-                  {
-                    "a": "Yes, and I still do not make the call",
-                    "m": "Fear of the outcome, or low drive.",
-                    "go": [
-                      "E",
-                      "A"
-                    ]
-                  }
-                ]
-              },
               {
                 "tier": "now",
                 "q": "Is drive down outside work as well: training, sex, hobbies?",
@@ -3531,9 +3279,9 @@ window.ICA = {
                     "m": "",
                     "go": [
                       "D",
-                      "J",
-                      "K",
-                      "N"
+                      "H",
+                      "I",
+                      "L"
                     ]
                   },
                   {
@@ -3542,14 +3290,14 @@ window.ICA = {
                     "go": [
                       "A",
                       "D",
-                      "G"
+                      "E"
                     ]
                   }
                 ]
               },
               {
                 "tier": "home",
-                "q": "One week: write down each decision you put off and the time of day you put it off.",
+                "q": "One week: write down each hard task you put off and the time of day you put it off.",
                 "how": "",
                 "out": [
                   {
@@ -3561,7 +3309,7 @@ window.ICA = {
                   },
                   {
                     "a": "Spread through the day",
-                    "m": "Timing is not the cause.",
+                    "m": "It isn't timing.",
                     "go": [
                       "D",
                       "E"
@@ -3571,11 +3319,11 @@ window.ICA = {
               },
               {
                 "tier": "home",
-                "q": "Five workdays: daylight before any screen, protein at breakfast, the hard call at 08:30.",
-                "how": "Choose the call the night before.",
+                "q": "Five workdays: daylight before any screen, protein at breakfast, the hard task at the start of the day.",
+                "how": "",
                 "out": [
                   {
-                    "a": "Made on four days of five",
+                    "a": "Done on four days of five",
                     "m": "Light, protein or timing. Drop one at a time to see which.",
                     "go": [
                       "A",
@@ -3585,11 +3333,10 @@ window.ICA = {
                   },
                   {
                     "a": "Still sliding",
-                    "m": "It is the decision or the load.",
+                    "m": "It's the load, or too many projects left open.",
                     "go": [
                       "D",
-                      "E",
-                      "F"
+                      "E"
                     ]
                   }
                 ]
@@ -3601,9 +3348,9 @@ window.ICA = {
                 "out": [
                   {
                     "a": "Raised",
-                    "m": "Repeat it calmly. If it is still raised, see your doctor.",
+                    "m": "Repeat it when you're calm. If it's still raised, see your doctor.",
                     "go": [
-                      "K"
+                      "I"
                     ]
                   }
                 ]
@@ -3615,9 +3362,9 @@ window.ICA = {
                 "out": [
                   {
                     "a": "Any of those three",
-                    "m": "TSH in the upper part of the range, free T3 in the lower part, or cholesterol that has risen: thyroid function is worth a proper look with your doctor.",
+                    "m": "TSH above 1, free T3 in the lower part of its range, or cholesterol that has crept up. Any of these can point to a sluggish thyroid. Compare it with your waking temperature and take it to your doctor.",
                     "go": [
-                      "J"
+                      "H"
                     ]
                   }
                 ]
@@ -3629,16 +3376,17 @@ window.ICA = {
                 "out": [
                   {
                     "a": "Low testosterone, or total normal with free low",
-                    "m": "",
+                    "m": "Bring food and sleep back up, get your weekly beef liver and oysters in, then repeat it before you conclude anything.",
                     "go": [
-                      "K"
+                      "G",
+                      "I"
                     ]
                   },
                   {
                     "a": "Low vitamin D or ferritin",
                     "m": "Correct with your doctor and retest.",
                     "go": [
-                      "N"
+                      "L"
                     ]
                   }
                 ]
@@ -3646,26 +3394,22 @@ window.ICA = {
             ],
             "actions": [
               [
-                "Tonight",
-                "Choose tomorrow's hard call and write its first sentence.",
-                "Removes the morning negotiation."
+                "On waking",
+                "Fifteen minutes outside before any screen.",
+                "Tests light."
               ],
               [
-                "06:30",
-                "Fifteen minutes outside before any screen, then breakfast with a complete protein.",
-                "Tests light and protein together."
+                "Breakfast",
+                "Eggs, milk or meat with your carbohydrates.",
+                "Tests protein."
               ],
               [
-                "08:30",
-                "Make the call before the inbox.",
+                "Start of the workday",
+                "The hard task before anything else.",
                 "Tests timing."
               ]
             ],
-            "outcome": [
-              "14:00",
-              "The hard call happened this morning",
-              "The afternoon is calls, admin and easy work, by design."
-            ],
+            "outcome": "14:00 · The hard call happened this morning\nThe afternoon is calls, admin and easy work, by design.",
             "pdf": "page 2, the 06:30 wake-up; pages 3 and 5, how the day is split between the 08:30 and 16:30 blocks; Stack 05 · Focus.",
             "call": "Ask which causes they marked. Then what they are putting off and for how long, whether drive is down outside work, and daylight before noon.",
             "opener": "What is the one thing you have been putting off longest?"
@@ -3673,141 +3417,127 @@ window.ICA = {
         }
       }
     },
-
     /* Every driver at 75 or more. If the average of the two energy questions (Q02, Q03) is under 75: "flat". Otherwise: "ok". */
     inRange: {
-      flat: {
+      "flat": {
         "driftLabel": "Outside the five drivers",
         "area": "Bloodwork first",
         "id": "06A",
         "name": "In range, still flat",
-        "headline": "Your habits are in order. The cause is somewhere a questionnaire cannot see.",
-        "lead": "You sleep, eat, train and switch off about as well as anyone, and your morning or your afternoon is still flat. That rules out the usual advice. What's left is mostly measured in blood, plus a short list of things outside it.",
+        "headline": "Your habits are dialed in but your energy is still flat.",
+        "lead": "You're on top of your sleep, food, training and recovering. You feel like you've tried everything. That rules out most of the usual advice. Maybe you got a blood test and were told your labs are normal, but doctors will only flag certain markers if you are actively dying. There isn't really much focus on optimization. In my experience, unexplained energy loss points to thyroid function, or to a nuanced bottleneck in micronutrients and minerals.",
         "causes": [
           {
             "k": "A",
             "name": "Thyroid conversion",
-            "why": "The gland makes mostly T4; about 80% of the active hormone, T3, is made elsewhere in the body. A standard panel reports TSH alone, which can sit in range while T3 is low.",
-            "tell": "you run cold, your waking temperature is low, and cholesterol has crept up.",
+            "why": "The thyroid gland makes mostly T4. About 80% of T3, the active hormone, is made elsewhere in the body. A standard panel only reports TSH, which can sit in range while T3 is low. And a blood test only shows what's in the blood, it doesn't determine actual tissue and intracellular concentration of thyroid hormone. That's why temperature readings give a better picture. Many people have subclinical or undiagnosed hypothyroidism in 2026.",
+            "tell": "you run cold, your waking temperature is low, and your cholesterol has crept up.",
             "fix": [
-              "Ask for free T4 and free T3 beside TSH, and read total cholesterol beside them."
+              "Ask for free T4 and free T3 next to TSH, and read total cholesterol beside them.",
+              "Conduct a basal temperature test. Hold a basal thermometer snugly in your armpit for 10 minutes right after you wake up. Repeat for 3-5 mornings and average out the readings. Normal range is 97.8–98.2°F (36.6–36.8°C), anything below that could be a hypothyroidism indicator. Also, try testing temperature after breakfast. If it drops since the waking temp, that's another potential signal of low thyroid activity. In optimal conditions temp should rise after a meal.",
+              "On a blood test, look for TSH, ideally it would be below 1. A higher value could be an indication of a lagging thyroid.",
+              "Selenium is part of the enzymes that convert T4 into active T3. I take 200mcg every now and then, a daily dose isn't needed because the body stores it. Stay under 400mcg a day from all sources. A dozen oysters a week covers it too."
             ]
           },
           {
             "k": "B",
             "name": "Iron, low or high",
-            "why": "Low iron limits oxygen delivery. Too much iron is its own problem. Haemoglobin alone shows neither early.",
-            "tell": "breathless on stairs, heavy legs, restless legs at night; or a family history of iron overload.",
+            "why": "Iron carries oxygen in the blood, so low iron limits how much oxygen reaches your tissues. Too much iron is its own problem. Hemoglobin on its own won't show you either one early.",
+            "tell": "you're out of breath on stairs, with heavy legs or restless legs at night. Or there is a family history of iron overload.",
             "fix": [
-              "Ferritin with transferrin saturation and a full blood count. Never take iron without the result."
+              "Ferritin with transferrin saturation and a full blood count. Avoid taking iron supplements.",
+              "If ferritin comes back low, try 300mg of bovine lactoferrin, an iron-binding protein from milk. Pick an enteric-coated capsule so stomach acid doesn't break it down. This will help liberate some of the body's stored iron reserves."
             ]
           },
           {
             "k": "C",
-            "name": "Anaemia or low B12",
-            "why": "Both leave tissue short of oxygen.",
-            "tell": "pale, short of breath, tingling hands or feet, a sore tongue.",
+            "name": "Low B vitamins",
+            "why": "Human metabolism relies heavily on B vitamins. The liver stores them and utilizes them for critical biological processes. If we aren't getting enough of them from food, metabolism will stall and we won't be feeling our best.",
+            "tell": "you're pale, short of breath, with tingling hands or feet or a sore tongue.",
             "fix": [
-              "Full blood count and B12."
+              "About 100g of beef liver a week covers full spectrum B vitamins. No other food has a more complete nutritional profile. As a bonus liver offers plenty of copper and vitamin A, which are also crucial for metabolism to function optimally."
             ]
           },
           {
             "k": "D",
             "name": "Blood sugar handling",
-            "why": "Fasting glucose is the last number to move. Insulin rises years before it.",
-            "tell": "sleepy after meals, a growing waist.",
+            "why": "If you are insulin resistant, blood sugar handling will be impaired. After a carb heavy meal, blood sugar can fall too slow because of an overshoot in insulin, resulting in reactive hypoglycemia. This causes you to become fatigued, shaky and sleepy.",
+            "tell": "you're sleepy after meals and your waist is growing.",
             "fix": [
-              "Fasting insulin and HbA1c beside fasting glucose."
+              "Walk for twenty minutes after the meal. Walking muscle takes up glucose without needing insulin, so blood sugar peaks lower and comes back down sooner.",
+              "Try 250mg of benfotiamine, a form of vitamin B1 along with 5g of taurine. B1 is an essential cofactor in glucose metabolism, it turns on the entire complex that powers mitochondrial function. Taurine has a ton of benefits but mainly it helps us hold onto more glycogen and improve insulin sensitivity."
             ]
           },
           {
             "k": "E",
             "name": "Sex hormones",
-            "why": "Total testosterone can be normal while the free fraction is low, when SHBG is high. An LH value inside the range can still be wrong for the testosterone beside it.",
-            "tell": "low libido, fewer morning erections, slow recovery; in women, cycle changes.",
+            "why": "Total testosterone can come back normal while the free testosterone, the part your body can use, is low. That happens when SHBG, the protein that binds testosterone, is high. Estrogen could be out of range as well. Too little or too high produce their own unique negative effects. Prolactin is another one worth looking at, as it runs inversely to dopamine. High prolactin means low dopamine.",
+            "tell": "low libido, fewer morning erections, slow recovery.",
             "fix": [
-              "SHBG, free testosterone, LH, FSH and prolactin beside total testosterone."
+              "SHBG, free testosterone, estradiol, LH, FSH and prolactin next to total testosterone on a blood test.",
+              "Make sure you get in your micronutrients and cofactors to produce enough hormones and testosterone. Weekly beef liver and oysters is enough to cover micronutrients. Magnesium, zinc, vitamin D, vitamin K2 are also essential."
             ]
           },
           {
             "k": "F",
             "name": "Low vitamin D",
-            "why": "Usually not on a standard panel.",
-            "tell": "worse in winter, little sun, aching muscles.",
+            "why": "It usually isn't on a standard blood panel unless you ask for it. Vitamin D is essentially a steroid hormone, without it you will not feel good.",
+            "tell": "you feel worse during the winter, you get little sun, and your muscles ache.",
             "fix": [
-              "25-OH vitamin D."
+              "25-OH vitamin D on a blood test.",
+              "Get sun on your skin most days. That is where most of your vitamin D comes from. Supplement 10k IU/day if you live in a low sun environment. Can also consider using a Sperti sun lamp in the morning, this is another way to get in vitamin D."
             ]
           },
           {
             "k": "G",
-            "name": "A sleep disorder you do not know about",
-            "why": "People with a closing airway often rate their sleep as fine.",
-            "tell": "you snore, wake with a dry mouth, or doze off in the day.",
+            "name": "Minerals",
+            "why": "Magnesium is the mineral we burn through the most during stress and is responsible for tons of enzymatic reactions in the body. Many people are deficient without realizing it. Selenium & molybdenum are cofactors in energy production and thyroid function. Selenium is part of the enzymes that turn T4 inactive thyroid hormone into T3, the active kind your cells actually use. Zinc is essential for hormone production. You can have every habit dialed in and still run short without proper mineral repletion.",
+            "tell": "you rarely eat liver, oysters or other shellfish, you sweat a lot, or you get cramps and muscle twitches.",
             "fix": [
-              "Record a night of audio. See result 01B."
+              "Make sure you get in your micronutrients and cofactors. Weekly beef liver and oysters is enough to cover certain micros: about 100g of liver for the copper, and a dozen oysters for zinc and selenium. Oysters are better than supplementing zinc directly because the zinc in oysters is bound to a peptide that greatly enhances absorption.",
+              "Magnesium is the one I take every day: 500mg of magnesium malate in the morning and 500mg of magnesium glycinate before bed. Other great forms are taurinate and sucrosomial. You can't take too much, only too little.",
+              "On the weeks I can't get oysters I take a sucrosomial zinc capsule (8.4mg). This form of zinc bypasses the body's absorption limitations of regular zinc.",
+              "Boron is a great trace mineral to supplement, it lowers SHBG and supports how the body handles calcium."
             ]
           },
           {
             "k": "H",
-            "name": "Medication",
-            "why": "Antihistamines, beta blockers, some antidepressants, some blood pressure and pain medicines cause fatigue.",
-            "tell": "the flatness began with a prescription or a dose change.",
+            "name": "A sleep disorder you don't know about",
+            "why": "People with sleep apnea often rate their own sleep as fine. The airway narrows or closes during sleep, oxygen drops, and the brain pulls you out of deep sleep just enough to restart breathing. It can happen dozens of times an hour and you won't remember any of it.",
+            "tell": "you snore, wake up with a dry mouth, or doze off during the day.",
             "fix": [
-              "Review the list with a pharmacist."
+              "Record one night of audio on your phone to see if you snore.",
+              "If you're snoring with pauses, that warrants a sleep study."
             ]
           },
           {
             "k": "I",
-            "name": "Alcohol",
-            "why": "Regular drinking at levels that feel moderate flattens mornings.",
-            "tell": "most evenings include a drink.",
+            "name": "Medication",
+            "why": "Antihistamines, beta blockers, some antidepressants and some blood pressure and pain medications cause fatigue.",
+            "tell": "the flatness started with a prescription or a dose change.",
             "fix": [
-              "Three weeks without and compare."
+              "Ask your pharmacist. Do not stop anything prescribed."
             ]
           },
           {
             "k": "J",
             "name": "Infection or its aftermath",
-            "why": "Fatigue can outlast an infection by months.",
-            "tell": "it began after being ill.",
+            "why": "Fatigue after an infection can last for months. This happens especially when we get sick but push through it instead of taking adequate actions and time to recover properly. This tends to prolong the illness and prevent our immune system from doing its job.",
+            "tell": "it started after you were sick and hasn't lifted.",
             "fix": [
-              "See your doctor; a blood count and inflammation markers are the start."
+              "Keep your activity levels low. Get plenty of sunlight.",
+              "Try supplementing TMG (trimethylglycine) 500mg, astragalus extract 500mg, high dose vitamin C from acerola cherry powder, NACET and glutathione to help clear any oxidative stress and assist your immune system."
             ]
           },
           {
             "k": "K",
             "name": "Low mood",
-            "why": "Depression often shows as fatigue with habits intact.",
-            "tell": "things you used to look forward to feel flat too.",
+            "why": "Psychological anhedonia. Nothing seems exciting, while your habits stay intact. Likely due to an upstream bottleneck in energy metabolism. Could be purely psychological too based on your life circumstance, but worth auditing.",
+            "tell": "the things you used to look forward to feel flat too.",
             "fix": [
-              "Talk to your doctor."
-            ]
-          },
-          {
-            "k": "L",
-            "name": "Heart or lungs",
-            "why": "Uncommon, and it has to be on the list.",
-            "tell": "breathless on mild effort, swollen ankles, a racing or irregular pulse.",
-            "fix": [
-              "See your doctor this week."
-            ]
-          },
-          {
-            "k": "M",
-            "name": "The reference range",
-            "why": "A range is the middle 95% of the people that lab tested, many of them unwell. Inside it means no disease was found. It was never built to say you are well.",
-            "tell": "you were told everything is normal and do not feel normal.",
-            "fix": [
-              "Get the report itself and read the numbers beside their ranges, with someone who reads for optimal."
-            ]
-          },
-          {
-            "k": "N",
-            "name": "The reading was generous",
-            "why": "Fives across the board on a self-report sometimes describe the plan more than the week.",
-            "tell": "one of the driver questions made you hesitate.",
-            "fix": [
-              "Retake it answering for last week only, then follow the driver that drops."
+              "Certain breath work techniques can be interesting for this: fast inhalations followed by breath holds to get the energy flowing.",
+              "Low energy days are also ok. Consider booking a massage, but also just embrace boredom. Often we get the best inspiration and insight when we aren't stimulated by anything external for a long enough period of time.",
+              "Talk to a specialist or doctor if you feel it is warranted."
             ]
           }
         ],
@@ -3828,7 +3558,7 @@ window.ICA = {
                 "a": "With a medication or dose change",
                 "m": "",
                 "go": [
-                  "H"
+                  "I"
                 ]
               },
               {
@@ -3840,14 +3570,14 @@ window.ICA = {
           },
           {
             "tier": "now",
-            "q": "Breathless on mild effort, swollen ankles, or an irregular pulse?",
+            "q": "Do you snore, or doze off during the day?",
             "how": "",
             "out": [
               {
                 "a": "Yes",
-                "m": "Doctor this week.",
+                "m": "",
                 "go": [
-                  "L"
+                  "H"
                 ]
               },
               {
@@ -3859,25 +3589,19 @@ window.ICA = {
           },
           {
             "tier": "now",
-            "q": "Do you snore or doze in the day? Do you drink most evenings?",
+            "q": "Do you eat beef liver, oysters or other shellfish most weeks?",
             "how": "",
             "out": [
               {
-                "a": "Snore or doze",
-                "m": "",
+                "a": "No",
+                "m": "Start there. It costs one meal a week.",
                 "go": [
+                  "C",
                   "G"
                 ]
               },
               {
-                "a": "Drink most evenings",
-                "m": "",
-                "go": [
-                  "I"
-                ]
-              },
-              {
-                "a": "Neither",
+                "a": "Yes",
                 "m": "Go on.",
                 "go": []
               }
@@ -3890,10 +3614,8 @@ window.ICA = {
             "out": [
               {
                 "a": "Yes",
-                "m": "Tick it against the table below. Most people find half of the right column was never tested.",
-                "go": [
-                  "M"
-                ]
+                "m": "Check it against the table below. Most people find that half of the right column was never tested.",
+                "go": []
               },
               {
                 "a": "No, or never had one",
@@ -3934,8 +3656,8 @@ window.ICA = {
             "how": "",
             "out": [
               {
-                "a": "Free T3 low in range, or cholesterol risen",
-                "m": "",
+                "a": "Any of those three",
+                "m": "TSH above 1, free T3 in the lower part of its range, or cholesterol that has crept up. Any of these can point to a sluggish thyroid. Compare it with your waking temperature and take it to your doctor.",
                 "go": [
                   "A"
                 ]
@@ -3944,15 +3666,14 @@ window.ICA = {
           },
           {
             "tier": "panel",
-            "q": "Ferritin with transferrin saturation, full blood count, B12",
+            "q": "Ferritin with transferrin saturation, full blood count",
             "how": "",
             "out": [
               {
-                "a": "Low ferritin, saturation, haemoglobin or B12",
+                "a": "Low ferritin, saturation or hemoglobin",
                 "m": "",
                 "go": [
-                  "B",
-                  "C"
+                  "B"
                 ]
               },
               {
@@ -3966,25 +3687,11 @@ window.ICA = {
           },
           {
             "tier": "panel",
-            "q": "Fasting glucose, fasting insulin, HbA1c",
+            "q": "Total testosterone, SHBG, free testosterone, estradiol, LH, FSH, prolactin",
             "how": "",
             "out": [
               {
-                "a": "Insulin high with normal glucose",
-                "m": "",
-                "go": [
-                  "D"
-                ]
-              }
-            ]
-          },
-          {
-            "tier": "panel",
-            "q": "Total testosterone, SHBG, free testosterone, LH, FSH, prolactin",
-            "how": "",
-            "out": [
-              {
-                "a": "Free low with total normal, or prolactin raised",
+                "a": "Free low with total normal, estradiol out of range, or prolactin raised",
                 "m": "Repeat before concluding.",
                 "go": [
                   "E"
@@ -4013,11 +3720,12 @@ window.ICA = {
             "out": [
               {
                 "a": "",
-                "m": "Look again at sleep you cannot observe, mood, and the generous reading.",
+                "m": "Look again at B vitamins and minerals, which the panel doesn't cover, then at sleep you can't observe and mood.",
                 "go": [
+                  "C",
                   "G",
-                  "K",
-                  "N"
+                  "H",
+                  "K"
                 ]
               }
             ]
@@ -4027,12 +3735,12 @@ window.ICA = {
           [
             "14 mornings",
             "Temperature and pulse on waking, forty minutes after breakfast, and mid-afternoon. Write them down.",
-            "The cheapest picture of metabolic rate there is, and it makes any blood result easier to read."
+            "It's the cheapest picture of your metabolic rate there is, and it makes any blood result easier to read."
           ],
           [
             "This week",
-            "Find your last blood report and tick off what it includes against the table.",
-            "Most people learn that half of the list was never tested."
+            "Find your last blood report and tick off what it includes against the table. Put beef liver and oysters on the shopping list.",
+            "Most people learn that half of the list was never tested, and the liver and oysters cover what no panel looks at."
           ],
           [
             "At the draw",
@@ -4041,34 +3749,30 @@ window.ICA = {
           ]
         ],
         "measureTable": true,
-        "outcome": [
-          "06:10",
-          "Up before the alarm",
-          "On the same habits you already have. The difference is that they finally pay out."
-        ],
+        "outcome": "06:10 · Up before the alarm\nOn the same habits you already have. The difference is that they finally pay off.",
         "pdf": "the whole day is there to compare against yours. If they already match, the PDF will not be the answer either, and the panel is.",
         "call": "The strongest lead for the call. Ask what was on the last panel and when, and ask them to bring it. Bloodwork first.",
         "opener": "Your habits read in range and the energy doesn't, which usually means the answer is in the bloodwork. When was your last panel, and do you still have the report?"
       },
-      ok: {
+      "ok": {
         "driftLabel": "None",
         "area": "Baseline panel",
         "id": "06B",
         "name": "In range",
-        "headline": "Your reading is in range.",
-        "lead": "On your own answers, sleep, stress, recovery, fuel and focus all sit in the optimal band, and your energy at 06:30 and 14:30 agrees. I wouldn't fix anything. I'd record it: blood taken while you feel well is your own reference range, and it's far narrower than the lab's.",
+        "headline": "Your reading is in range. Let's keep it there.",
+        "lead": "Going by your answers, sleep, stress, recovery, fuel and focus all sit in the optimal band. Your energy is stable. At this point there isn't much to fix, but there is always room for optimization.",
         "causes": [],
         "tree": [],
         "actions": [
           [
             "06:30",
             "Keep the wake time and the morning light.",
-            "These two hold the rest of the day's timing in place."
+            "These two hold the timing of the rest of your day in place."
           ],
           [
             "This month",
             "Get a full panel while you feel good, using the table below, and file it.",
-            "A personal baseline can only be taken while things are working."
+            "You can only take a personal baseline while things are working."
           ],
           [
             "Once a quarter",
@@ -4077,17 +3781,12 @@ window.ICA = {
           ]
         ],
         "measureTable": true,
-        "outcome": [
-          "",
-          "This, kept",
-          "The same reading in five years."
-        ],
+        "outcome": "This, kept\nThe same reading in five years.",
         "pdf": "read it as a comparison with another day that works. Take what is useful.",
         "call": "Low intent. If they book, the call is about a baseline panel and what they want more of.",
         "opener": "Everything read in range. What made you take it?"
       }
     },
-
     /* The panel table: shown on 06A and 06B, and under every result for Plateaued leads. */
     panelTable: {
       title: "What a standard panel leaves out",
@@ -4095,7 +3794,7 @@ window.ICA = {
       rows: [
         ["TSH", "Free T4, free T3, reverse T3"],
         ["Total testosterone", "SHBG, free testosterone, LH, FSH, prolactin"],
-        ["Haemoglobin", "Ferritin with transferrin saturation"],
+        ["Hemoglobin", "Ferritin with transferrin saturation"],
         ["Fasting glucose", "Fasting insulin, HbA1c"],
         ["Total cholesterol, read for heart risk", "The same number read beside thyroid: it rises when thyroid function is low"],
         ["Usually nothing", "Vitamin D (25-OH), morning cortisol"]
@@ -4104,9 +3803,9 @@ window.ICA = {
 
     /* Stage: from the last two questions (unchanged rule). The line sits under the three actions. */
     stages: {
-      starting:  { label: "Starting",  line: "You haven't tried much yet, which makes this cheap to find. The checks above cost nothing. I'd work through them for two weeks before buying anything.", angle: "Basics first. Light, food, sleep, stress." },
-      guessing:  { label: "Guessing",  line: "You have a shelf and no way of telling what on it works. Run the home test above for a week before adding anything. Then stop every supplement you can't give a reason for (nothing prescribed) and run it again.", angle: "Audit what they take. Bloodwork to show what's working." },
-      plateaued: { label: "Plateaued", line: "You've done the basics and been told your labs are normal. Find the report. The panel tier above and the table under it list what a standard panel leaves out, and that is where I usually find flat energy on a normal panel.", angle: "Advanced. Bloodwork-led, optimal ranges, targeted work." }
+      starting:  { label: "Starting",  line: "You haven't tried much yet, and that makes this cheap to figure out. The checks above cost nothing. I'd work through them for two weeks before buying anything.", angle: "Basics first. Light, food, sleep, stress." },
+      guessing:  { label: "Guessing",  line: "You have a shelf full of supplements and no way of telling which ones are working. Run the home test above for a week before you add anything. Then stop every supplement you can't give a reason for (nothing prescribed) and run it again.", angle: "Audit what they take. Bloodwork to show what's working." },
+      plateaued: { label: "Plateaued", line: "You've done the basics and you've been told your labs are normal. Find the report. The panel checks above and the table under them list what a standard panel leaves out, and that's usually where I find the cause of flat energy on a normal panel.", angle: "Advanced. Bloodwork-led, optimal ranges, targeted work." }
     },
 
     results: {
@@ -4119,12 +3818,12 @@ window.ICA = {
       "driftCode": "CAL-02 · PRIMARY DRIFT",
       "alsoOut": "Also under the band: {list}.",
       "causesCode": "CAL-03 · WHAT COULD BE DRIVING IT",
-      "causesIntro": "I can't tell these apart from fifteen answers. You can, in about a week. Read the list, mark the ones that sound like you, then work down the checks below.",
+      "causesIntro": "Read the list, mark the ones that sound like you, then work through the checks below.",
       "tellLabel": "Likely if",
       "fixLabel": "Try",
       "treeCode": "CAL-04 · FIND OUT WHICH",
       "treeTitle": [
-        "Work down",
+        "Work through",
         "the checks."
       ],
       "tiers": {
@@ -4141,7 +3840,7 @@ window.ICA = {
           "Ask for these"
         ]
       },
-      "redFlags": "These need a doctor this week: chest pain, breathlessness at rest, fainting, weight loss you did not plan, blood in the stool, a fever that has lasted more than a week, or a low mood with thoughts of harming yourself.",
+      "redFlags": "These need a doctor this week: chest pain, breathlessness at rest, fainting, weight loss you didn't plan, blood in the stool, a fever that has lasted more than a week, or a low mood with thoughts of harming yourself.",
       "actionsCode": "CAL-05 · TOMORROW",
       "actionsTitle": [
         "Three things for tomorrow,",
@@ -4150,7 +3849,7 @@ window.ICA = {
       "actionsNote": "What I'd do before knowing the cause",
       "outcomeCode": "WHAT IN RANGE LOOKS LIKE",
       "recapCode": "CAL-06 · YOUR READING",
-      "recapBody": "This is your starting number. Work down the checks for two weeks, take the reading again, and see what moved.",
+      "recapBody": "This is your starting number. Work through the checks for two weeks, take the reading again, and see what moved.",
       "recapBodyOk": "This is your number today. I'd take the reading again in three months and compare.",
       "pdfLead": "In the routine PDF:",
       "closeCode": "CAL-07 · THE CALL",
@@ -4205,7 +3904,79 @@ window.ICA = {
       ["What do I get, and what does it cost all-in?", "Six months one on one: a protocol built for you and updated weekly, text access with a reply within 24 hours, and check-in calls when you need them. Bloodwork and other tests are done as needed. I go through the full investment on the call."],
       ["What happens if it doesn't work?", "Your energy is tracked from a starting baseline. If it isn't above that baseline in days 24 to 30, the protocol is rebuilt and a month is added at no extra cost."]
     ],
-    sticky: "Book my 15-minute call"
+    sticky: "Book my 15-minute call",
+
+    /* Personal fit: shown in the call block after the closing video, before the program list.
+       {name} is the person's first name; with no name the heading starts at "Your reading".
+       Rows: [what their answers show, what the six months does about it]. Program facts only (from Etienne, Nov 25). */
+    fit: {
+      code: "CAL-07 · WHY THIS FITS",
+      heading: "{name}, your reading is the kind I build the Six-Month Calibration for.",
+      lead: "Here's what your answers show, and what the six months does about it.",
+      button: "Book my 15-minute call",
+      byResult: {
+        "01A": { rows: [
+            ["You wake at night and can't get back to sleep.", "We work out which cause it is first, with the checks and bloodwork where they're needed, then change that one thing."],
+            ["There are about ten possible causes, and guessing wastes months.", "I adjust the protocol every week, based on how your nights go and the data we collect."],
+            ["The day starts tired before it starts.", "When a night goes badly, you text me and hear back within 24 hours."]],
+          close: "{name}, each broken night costs you the next day. Six months gives us time to find the cause, change it and measure the difference." },
+        "01B": { rows: [
+            ["You sleep the hours and still wake up tired.", "We look at what happens during the night and in your bloodwork, beyond the hours in bed."],
+            ["More sleep hasn't fixed it.", "The basics come first: light, food timing, training and the room. Targeted work comes in if those don't move it."],
+            ["You don't know what to change first.", "The protocol is built around your history and changed every week as the data comes in."]],
+          close: "{name}, eight hours that don't restore you is a signal worth reading properly. Six months gives us time to find out why and measure the change." },
+        "02A": { rows: [
+            ["Your body stays switched on after the day is done.", "We start with the basics that bring stress hormones down: food, light, training load and your evenings."],
+            ["Switching off has become something you try to force.", "Supplementation comes in only where your situation calls for it, and bloodwork shows us what's working."],
+            ["Stress shows up in your sleep and your energy the next day.", "The protocol changes every week based on your progress, so what isn't working gets replaced."]],
+          close: "{name}, staying wired into the evening costs you sleep and the next morning. Six months gives us time to bring it down and measure the change." },
+        "02B": { rows: [
+            ["By evening you have nothing left for the people at home.", "We look at where your energy goes during the day, and what your bloodwork says about the supply."],
+            ["Coffee and willpower carry you to dinner, then run out.", "The basics come first: meals, light, training and recovery. Targeted work comes in when those aren't enough."],
+            ["You can't tell which part of the day costs you most.", "I adjust the protocol every week from your progress, and you can text me any time with a reply within 24 hours."]],
+          close: "{name}, the evening is when the people who matter get you. Six months gives us time to find where the energy goes and measure what changes." },
+        "03A": { rows: [
+            ["The weekend goes to recovering from the week.", "We look at what's slowing recovery: sleep, food, training load and the markers on your bloodwork."],
+            ["Rest doesn't seem to refill the tank.", "The protocol starts with the basics and adds targeted work only when your situation calls for it."],
+            ["Every week ends the same way.", "It changes every week based on your progress, so we see quickly what works for you."]],
+          close: "{name}, a weekend spent recovering is a weekend gone. Six months gives us time to find what's draining you and measure the change." },
+        "03B": { rows: [
+            ["Training takes days to recover from.", "We look at repair: protein, carbohydrate, sleep, training load, and the markers on your bloodwork that slow it down."],
+            ["You're putting in the work and losing days to it.", "The protocol is built around your training and your goal, and adjusted every week from how you recover."],
+            ["You're never sure whether to push or back off.", "You text me any time and hear back within 24 hours, with short check-in calls when you need them."]],
+          close: "{name}, slow recovery limits every session that follows. Six months gives us time to find what's slowing it and measure the change." },
+        "04A": { rows: [
+            ["Your day runs on caffeine.", "We rebuild the supply first: meals, carbohydrate, light and sleep. Then we look at the caffeine."],
+            ["Without it you can't get going.", "Bloodwork shows us what the caffeine is covering for, so we can work on that."],
+            ["Cutting back on your own hasn't stuck.", "The protocol changes every week based on your progress, and you can text me when a day goes sideways."]],
+          close: "{name}, a day that runs on caffeine is borrowing from tomorrow. Six months gives us time to rebuild the supply and measure the change." },
+        "04B": { rows: [
+            ["Meals get skipped or grabbed on the run.", "We start with the basics: when you eat, what you eat, and a routine that fits your day."],
+            ["Your energy rises and crashes with them.", "Bloodwork shows us how your body is handling the gaps, and the protocol is built around that."],
+            ["Busy days make the plan fall apart.", "It changes every week based on your progress, and you can text me any time with a reply within 24 hours."]],
+          close: "{name}, skipped meals cost you the afternoon. Six months gives us time to build steady fuel into your days and measure the change." },
+        "05A": { rows: [
+            ["You focus for minutes, then drift.", "We look at the inputs first: sleep, fuel, light and caffeine. Then bloodwork for what a questionnaire can't see."],
+            ["Pushing harder hasn't fixed it.", "Targeted work comes in only when your situation calls for it, and we measure whether it helps."],
+            ["Your work needs more attention than you can give it right now.", "The protocol changes every week based on your progress, and you can text me with a reply within 24 hours."]],
+          close: "{name}, attention is what your work runs on. Six months gives us time to find what's breaking it and measure the change." },
+        "05B": { rows: [
+            ["The hard tasks keep getting pushed to later.", "We look at what's behind it first: sleep, fuel, stress load and the markers on your bloodwork."],
+            ["You know what needs doing and can't get started.", "The basics come first, with targeted work added only when your situation calls for it."],
+            ["Each delay adds to the pile.", "The protocol changes every week from your progress, and you can text me any time with a reply within 24 hours."]],
+          close: "{name}, every task you push to tomorrow is still waiting tomorrow. Six months gives us time to find what's holding you back and measure the change." },
+        "06A": { rows: [
+            ["Your habits are in order and your energy is still flat.", "We go to the bloodwork, including the markers a standard panel leaves out."],
+            ["The obvious fixes are already done.", "Targeted work comes in where your results call for it, built around your history and your goal."],
+            ["You've been told everything looks normal.", "The protocol changes every week based on your data, so we can see what's moving."]],
+          close: "{name}, flat energy with good habits points to something a questionnaire can't see. Six months gives us time to find it and measure the change." },
+        "06B": { rows: [
+            ["Your reading is in range.", "We record your baseline while you feel well, with bloodwork that becomes your own reference."],
+            ["You want to stay here as life gets busier.", "The protocol is built around your goal and adjusted every week from your data."],
+            ["You want to know what a better version looks like.", "You text me any time with a reply within 24 hours, and we book short check-in calls when you need them."]],
+          close: "{name}, in range is where we start from. Six months gives us time to see how much better it gets, and to measure it." }
+      }
+    }
   },
 
   /* ---------- Admin: the opener written into each Text / WhatsApp / email button ---------- */

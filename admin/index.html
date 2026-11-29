@@ -48,7 +48,7 @@ button,input,select{font:inherit; color:inherit}
 .stat span{font-family:var(--mono); font-size:8px; letter-spacing:.22em; text-transform:uppercase; color:var(--steel)}
 @media (max-width:520px){ .stats{grid-template-columns:1fr 1fr} .stat:nth-child(3){border-left:0} .stat:nth-child(n+3){border-top:1px solid var(--hairline)} }
 .controls{display:grid; grid-template-columns:1fr; gap:8px; margin-bottom:14px}
-@media (min-width:640px){ .controls{grid-template-columns:1.5fr 1fr 1fr auto} }
+@media (min-width:640px){ .controls{grid-template-columns:repeat(3,1fr)} }
 .controls input,.controls select{width:100%; background:var(--panel); border:1px solid var(--hairline); padding:10px 12px; min-height:44px; outline:none}
 .controls input:focus,.controls select:focus{border-color:var(--ink)}
 .list{border:1px solid var(--hairline); background:var(--panel); margin-bottom:40px}
@@ -143,7 +143,7 @@ const A = C.assessment;
 const app = document.getElementById("app");
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const SESSION = "ica-admin-session";
-let session = null, data = { coach:null, leads:[] }, view = { q:"", drift:"", stage:"", tab:"leads" };
+let session = null, data = { coach:null, leads:[] }, view = { q:"", drift:"", stage:"", tab:"leads", range:"all", since:"", status:"" };
 try { session = JSON.parse(sessionStorage.getItem(SESSION) || "null"); } catch(e){}
 const seenKey = () => `ica-admin-seen-${(session && session.coach) || "site"}`;
 const lastSeen = () => { try { return localStorage.getItem(seenKey()) || ""; } catch(e){ return ""; } };
@@ -194,7 +194,25 @@ function opener(l){
 const smsHref = l => `sms:${digits(l.phone)}${/iP(hone|ad|od)/.test(navigator.userAgent) ? "&" : "?"}body=${encodeURIComponent(opener(l))}`;
 const waHref = l => `https://wa.me/${digits(l.phone).replace(/^\+/,"")}?text=${encodeURIComponent(opener(l))}`;
 const mailHref = l => `mailto:${encodeURIComponent(l.email)}?subject=${encodeURIComponent(C.admin.emailSubject || "Your reading")}&body=${encodeURIComponent(opener(l))}`;
-const filtered = () => data.leads.filter(l =>
+/* Results page sections in page order, for "Furthest read". Must match the marks list in index.html. */
+const SECTIONS = ["Their reading", "Their result", "The checks", "Three things for tomorrow", "Closing score", "The call", "Why it fits", "The program", "The guarantee", "Stefan's story", "Before you book", "The calendar"];
+const mmss = s => Math.floor(s / 60) + ":" + String(Math.round(s % 60)).padStart(2, "0");
+const ymd = t => { const x = new Date(t); return x.getFullYear() + "-" + String(x.getMonth()+1).padStart(2,"0") + "-" + String(x.getDate()).padStart(2,"0"); };
+function inRange(iso){
+  if (view.range === "all") return true;
+  const d = ymd(iso);
+  if (view.range === "today") return d === ymd(Date.now());
+  if (view.range === "yesterday") return d === ymd(Date.now() - 864e5);
+  if (view.range === "7") return new Date(iso).getTime() > Date.now() - 7*864e5;
+  if (view.range === "30") return new Date(iso).getTime() > Date.now() - 30*864e5;
+  if (view.range === "since") return !view.since || d >= view.since;
+  return true;
+}
+const evs = l => l.events || {};
+const vidLine = (l, k) => { const w = (l.video || {})[k]; if (!w || !w.play) return ""; if (w.s) return "Watched " + mmss(w.s) + (w.len ? " (got to " + mmss(w.to || 0) + " of " + mmss(w.len) + ")" : ""); return w.p ? (w.p === 100 ? "Watched to the end" : "Watched " + w.p + "%") : "Started, under 25%"; };
+const statusOf = l => evs(l).booked ? "booked" : evs(l).book_click ? "clicked" : "follow";
+const filtered = () => data.leads.filter(l => inRange(l.created_at) &&
+  (!view.status || statusOf(l) === view.status) &&
   (!view.drift || (l.drift || "none") === view.drift) &&
   (!view.stage || l.stage === view.stage) &&
   (!view.q || [l.name,l.phone,l.email,l.instagram,l.drift_label,l.stage_label,l.result,l.result_label].join(" ").toLowerCase().includes(view.q.toLowerCase())));
@@ -212,12 +230,15 @@ function renderApp(){
   <div class="wrap" id="tab-funnel" ${view.tab==="funnel" ? "" : "hidden"}></div>
   <div class="wrap" id="tab-leads" ${view.tab==="leads" ? "" : "hidden"}>
     <div class="stats">
-      <div class="stat"><b>${data.leads.length}</b><span>Total leads</span></div>
-      <div class="stat"><b>${data.leads.filter(l => new Date(l.created_at).getTime() > week).length}</b><span>Last 7 days</span></div>
+      <div class="stat"><b>${data.leads.filter(l => inRange(l.created_at)).length}</b><span>Leads in this range</span></div>
+      <div class="stat"><b>${data.leads.filter(l => inRange(l.created_at) && evs(l).booked).length}</b><span>Booked a call</span></div>
+      ${(() => { const w = data.leads.filter(l => inRange(l.created_at) && ((l.video||{}).closing||{}).s); return `<div class="stat"><b>${w.length ? mmss(w.reduce((a, l) => a + l.video.closing.s, 0) / w.length) : "\u2013"}</b><span>Avg closing video watch${w.length ? ` (${w.length})` : ""}</span></div>`; })()}
       <div class="stat"><b>${newCount}</b><span>New since last visit</span></div>
-      <div class="stat"><b>${avg}</b><span>Avg energy</span></div>
     </div>
     <div class="controls">
+      <select id="fr">${[["all","All time"],["today","Today"],["yesterday","Yesterday"],["7","Last 7 days"],["30","Last 30 days"],["since","From a date"]].map(([v,t]) => `<option value="${v}" ${view.range===v?"selected":""}>${t}</option>`).join("")}</select>
+      <input type="date" id="fsince" value="${esc(view.since)}" ${view.range === "since" ? "" : "hidden"}>
+      <select id="fst"><option value="">Everyone</option>${[["follow","Didn\u2019t click book (follow up)"],["clicked","Clicked book, not booked"],["booked","Booked"]].map(([v,t]) => `<option value="${v}" ${view.status===v?"selected":""}>${t}</option>`).join("")}</select>
       <input id="q" placeholder="Search name, number, email, handle" value="${esc(view.q)}">
       <select id="fd"><option value="">All drifts</option>${A.driverOrder.map(k => `<option value="${k}" ${view.drift===k?"selected":""}>${esc(A.drivers[k].label)}</option>`).join("")}<option value="none" ${view.drift==="none"?"selected":""}>In range</option></select>
       <select id="fs"><option value="">All stages</option>${Object.entries(A.stages).map(([k,s]) => `<option value="${k}" ${view.stage===k?"selected":""}>${esc(s.label)}</option>`).join("")}</select>
@@ -231,6 +252,9 @@ function renderApp(){
   document.getElementById("q").oninput = e => { view.q = e.target.value; renderList(seen); };
   document.getElementById("fd").onchange = e => { view.drift = e.target.value; renderList(seen); };
   document.getElementById("fs").onchange = e => { view.stage = e.target.value; renderList(seen); };
+  document.getElementById("fr").onchange = e => { view.range = e.target.value; renderApp(); };
+  document.getElementById("fsince").onchange = e => { view.since = e.target.value; renderApp(); };
+  document.getElementById("fst").onchange = e => { view.status = e.target.value; renderList(seen); };
   document.getElementById("csv").onclick = exportCsv;
   document.getElementById("out").onclick = () => { sessionStorage.removeItem(SESSION); session = null; renderLogin(); };
   document.getElementById("refresh").onclick = async () => { const r = await api(session); if (r.ok){ data = r; renderApp(); toast("Updated"); } else toast(r.error); };
@@ -249,6 +273,7 @@ function renderList(seen){
         <span class="chip ${l.drift ? "" : "ok"}">${l.result ? `${esc(l.result)} · ${esc(l.result_label)}` : l.drift ? `${esc(l.drift_label)} drift` : "In range"}</span>
         <span class="chip">${esc(l.stage_label || "")}</span>
         <span class="chip">${l.channel === "whatsapp" ? "WhatsApp" : "Text"}</span>
+        ${evs(l).booked ? `<span class="chip ok">Booked</span>` : evs(l).book_click ? `<span class="chip">Clicked book</span>` : ""}
       </div>
     </button>`).join("") + `</div>`;
   el.querySelectorAll(".lead").forEach(b => b.onclick = () => openLead(b.dataset.id));
@@ -291,6 +316,14 @@ function openLead(id){
         ${l.meta && l.meta.ref ? `<span class="k">Came from</span><span>${esc(l.meta.ref)}</span>` : ""}
       </div>
     </section>
+    ${(() => { const rows = [];
+      if (l.furthest && l.furthest.i) rows.push(["Furthest read", `${SECTIONS[l.furthest.i - 1] || ""} (${l.furthest.i} of ${SECTIONS.length})`]);
+      const vr = vidLine(l, "result"), vc = vidLine(l, "closing");
+      if (vr) rows.push(["Result video", vr]); if (vc) rows.push(["Closing video", vc]);
+      if (evs(l).fit_click) rows.push(["Tapped book in Why this fits", fmt(evs(l).fit_click)]);
+      if (evs(l).book_click) rows.push(["Clicked book", fmt(evs(l).book_click)]);
+      if (evs(l).booked) rows.push(["Booked", fmt(evs(l).booked)]);
+      return rows.length ? `<section><h3 class="sh">On the results page</h3><div class="plate kv">${rows.map(([k, v]) => `<span class="k">${esc(k)}</span><span>${esc(v)}</span>`).join("")}</div></section>` : (l.created_at > "2026-11-29" ? `<section><h3 class="sh">On the results page</h3><p class="muted">Nothing recorded yet past the reading.</p></section>` : ""); })()}
     ${meters ? `<section><h3 class="sh">Reading</h3><div class="plate">${meters}</div></section>` : ""}
     ${(l.causes||[]).length ? `<section><h3 class="sh">Causes they were shown</h3><ol class="plate todo">${l.causes.map(c => `<li>${esc(c)}</li>`).join("")}</ol></section>` : ""}
     ${(l.actions||[]).length ? `<section><h3 class="sh">What they were told to do</h3><ol class="plate todo">${l.actions.map(a => `<li>${esc(a)}</li>`).join("")}</ol></section>` : ""}
@@ -310,12 +343,14 @@ function loadFunnel(){
     .concat((A.questions || []).map((q,i) => ({ q: i+1, label:`Answered Q${String(i+1).padStart(2,"0")}`, sub: q.part, group: i ? null : "Questions" })))
     .concat([{ e:"gate_view", label:"Saw the details screen", group:"Details" }, { e:"gate_submit", label:"Left their details (lead)" },
       { e:"results_view", label:"Saw their reading", group:"Results page" }, { e:"tree_view", label:"Reached the checks" }, { e:"recap_view", label:"Reached the closing score" },
-      { e:"call_view", label:"Reached the call" }, { e:"offer_view", label:"Saw the program" }, { e:"book_click", label:"Clicked book" }, { e:"booked", label:"Booked a call" }]);
+      { e:"call_view", label:"Reached the call" }, { e:"fit_view", label:"Saw why it fits them" }, { e:"offer_view", label:"Saw the program" }, { e:"book_click", label:"Clicked book" }, { e:"booked", label:"Booked a call" }]);
   const both = [["Visits","land"],["Started","start"],["Leads","gate_submit"],["Book clicks","book_click"],["Booked","booked"]];
   funnelUI = XPLRFunnel.mount(el, {
     pin: () => session.pin, steps,
     tiles: [{ label:"Visits", step:"land" }, { label:"Started", step:"start", of:"land" }, { label:"Starters who left details", step:"gate_submit", of:"start" }, { label:"Booked", step:"booked" }],
-    engagement: { title:"On the results page", base:"results_view", items:[["Opened a cause","cause_open"],["Tapped a cause chip in the checks","chip_click"],["Played their result video","video_result"],["Played the closing video","video_closing"],["Read the client story","proof_view"],["Opened a question in Before you book","faq_open"],["Tapped the sticky book button","sticky_click"],["Saw the calendar","cal_view"],["Downloaded the routine PDF","pdf"],["Copied their reading","copy"],["Retook it","retake"]] },
+    engagement: { title:"On the results page", base:"results_view", items:[["Opened a cause","cause_open"],["Tapped a cause chip in the checks","chip_click"],["Played their result video","video_result"],["Result video 25%","video_result_25"],["Result video half","video_result_50"],["Result video 75%","video_result_75"],["Result video to the end","video_result_done"],
+      ["Played the closing video","video_closing"],["Closing video 25%","video_closing_25"],["Closing video half","video_closing_50"],["Closing video 75%","video_closing_75"],["Closing video to the end","video_closing_done"],
+      ["Tapped book in Why this fits","fit_click"],["Read the client story","proof_view"],["Opened a question in Before you book","faq_open"],["Tapped the sticky book button","sticky_click"],["Saw the calendar","cal_view"],["Downloaded the routine PDF","pdf"],["Copied their reading","copy"],["Retook it","retake"]] },
     breakdowns: [
       { title:"By source", key:"src", head:"Source", cols: both, rate:["Lead rate","gate_submit","land"] },
       { title:"By result", key:"p.r", head:"Result", label: id => id + " · " + ((RESULTS[id] || {}).name || ""), cols:[["Readings","results_view"],["Opened a cause","cause_open"],["Reached the call","call_view"],["Book clicks","book_click"],["Booked","booked"]] },
@@ -329,10 +364,11 @@ function exportCsv(){
   const rows = filtered(); if (!rows.length) return toast("Nothing to export");
   const dims = A.driverOrder.length ? A.driverOrder : [...new Set(rows.flatMap(l => Object.keys(l.scores||{})))];
   const maxQ = Math.max(...rows.map(l => (l.answers||[]).length));
-  const head = ["date","name","email","phone","channel","instagram","energy","primary_drift","result","stage",...dims, ...Array.from({length:maxQ},(_,i)=>`q${i+1}`),"source"];
+  const head = ["date","name","email","phone","channel","instagram","energy","primary_drift","result","stage",...dims, ...Array.from({length:maxQ},(_,i)=>`q${i+1}`),"source","furthest_read","result_video","result_video_seconds","closing_video","closing_video_seconds","clicked_book","booked"];
   const cell = v => `"${String(v ?? "").replace(/"/g,'""')}"`;
   const out = [head.map(cell).join(",")].concat(rows.map(l => [l.created_at, l.name, l.email, l.phone, l.channel, l.instagram, l.energy, l.drift_label, l.result ? `${l.result} ${l.result_label}` : "", l.stage_label,
-    ...dims.map(d => (l.scores||{})[d] ?? ""), ...Array.from({length:maxQ},(_,i) => ((l.answers||[])[i]||{}).answer ?? ""), (l.meta||{}).utm || ""].map(cell).join(",")));
+    ...dims.map(d => (l.scores||{})[d] ?? ""), ...Array.from({length:maxQ},(_,i) => ((l.answers||[])[i]||{}).answer ?? ""), (l.meta||{}).utm || "",
+    l.furthest && l.furthest.i ? SECTIONS[l.furthest.i - 1] || l.furthest.i : "", vidLine(l, "result"), ((l.video||{}).result||{}).s || "", vidLine(l, "closing"), ((l.video||{}).closing||{}).s || "", evs(l).book_click || "", evs(l).booked || ""].map(cell).join(",")));
   const blob = new Blob(["﻿" + out.join("\n")], { type:"text/csv;charset=utf-8" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${data.coach.slug}-leads-${new Date().toISOString().slice(0,10)}.csv`; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
