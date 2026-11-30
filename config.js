@@ -459,7 +459,7 @@ window.ICA = {
                 "Day one of the home test."
               ]
             ],
-            "outcome": "03:10 · Asleep\nYou sleep through the night in one piece, and you are up before the alarm because you are done sleeping.",
+            "outcome": ["03:10","Asleep","You sleep through the night in one piece, and you are up before the alarm because you are done sleeping."],
             "pdf": "page 5, the 19:30 dinner and the 21:00 wind-down, and Stack 07 · Sleep.",
             "call": "Ask which causes they marked. Then dinner (what and when), weeknight drinks, snoring, and whether eating at 03:10 has ever put them back to sleep.",
             "opener": "The night waking stood out. When you wake, what is the first thing you notice?"
@@ -809,7 +809,7 @@ window.ICA = {
                 "Your airway is the one cause no routine can fix, so we check it first."
               ]
             ],
-            "outcome": "06:10 · Up before the alarm\nYou wake up because you're done sleeping, with energy to spend on the first hour.",
+            "outcome": ["06:10","Up before the alarm","You wake up because you're done sleeping, with energy to spend on the first hour."],
             "pdf": "page 2, the 06:30 wake-up; page 5, the 21:00 wind-down; Stack 07 · Sleep.",
             "call": "Ask about snoring first, then the last coffee, weekend wake time and what the hour before bed looks like. A yes on snoring goes to a sleep study before any protocol.",
             "opener": "Full nights that don't restore you stood out. Has anyone ever told you that you snore?"
@@ -1136,7 +1136,7 @@ window.ICA = {
                 "Day one of the home test."
               ]
             ],
-            "outcome": "17:30 · Done, and it feels done\nThe work stays at your desk, you feel calm and regulated.",
+            "outcome": ["17:30","Done, and it feels done","The work stays at your desk, you feel calm and regulated."],
             "pdf": "page 5, the 16:30 block and the 21:00 wind-down; Stack 07 · Sleep.",
             "call": "Ask which causes they marked. Then what they eat between lunch and dinner, coffees and the time of the last, cold hands, and whether weekends are different.",
             "opener": "Finishing work still wired stood out. Is it the same on weekends, or only workdays?"
@@ -1430,7 +1430,7 @@ window.ICA = {
                 "Day one of the home test."
               ]
             ],
-            "outcome": "20:30 · Something left at dinner\nYou still have patience for the people at home at the end of a full day, with some to spare.",
+            "outcome": ["20:30","Something left at dinner","You still have patience for the people at home at the end of a full day, with some to spare."],
             "pdf": "page 5, the 16:30 block and the 19:30 dinner.",
             "call": "Ask which causes they marked. Then what happens between leaving work and dinner, whether weekends differ, and who notices the change first.",
             "opener": "The evenings stood out. Is it the same at weekends, or only after work?"
@@ -1752,7 +1752,7 @@ window.ICA = {
                 "The home test."
               ]
             ],
-            "outcome": "SAT · A Saturday you get to spend\nYou're up at the usual time with plans you keep, because the week didn't crush you.",
+            "outcome": ["SAT","A Saturday you get to spend","You're up at the usual time with plans you keep, because the week didn't crush you."],
             "pdf": "page 4, the 15:30 recovery block; pages 2 to 5, the three meals and when they fall.",
             "call": "Ask which causes they marked. Then the vacation question, a normal Tuesday's food by the hour, Saturday's wake time and the training week.",
             "opener": "The weekends stood out. When you take a week off, does your energy come back by the end of it?"
@@ -2105,7 +2105,7 @@ window.ICA = {
                 "The home test."
               ]
             ],
-            "outcome": "18:00 · The workout is still in you\nTraining goes back to being the thing you want to do, because your recovery keeps up with what you ask of it.",
+            "outcome": ["18:00","The workout is still in you","Training goes back to being the thing you want to do, because your recovery keeps up with what you ask of it."],
             "pdf": "page 4, noon lunch to the 15:30 recovery block; Stack 06 · Workout electrolytes.",
             "call": "Ask which causes they marked. Then the training week (days, session length, sets per exercise), food before and after, weight trend, and what changed in the last two months.",
             "opener": "Recovery after training stood out. What has changed in your training or your work in the last couple of months?"
@@ -2450,7 +2450,7 @@ window.ICA = {
                 "Tests the lunch dip."
               ]
             ],
-            "outcome": "14:00 · No wall\nTwo o'clock is just another hour, and the four o'clock meeting gets the same person the nine o'clock one did.",
+            "outcome": ["14:00","No wall","Two o'clock is just another hour, and the four o'clock meeting gets the same person the nine o'clock one did."],
             "pdf": "page 2, breakfast and the espresso; Stack 02 · Metabolic mastery, where the caffeine entry explains the pairing with food.",
             "call": "Ask which causes they marked. Then first coffee against first food, cups by 15:00, hours slept, and what a day without any is like.",
             "opener": "The caffeine stood out. Which cup of the day could you least do without?"
@@ -2804,7 +2804,7 @@ window.ICA = {
                 "The fixed lunch is the meal that prevents the 14:30 wall."
               ]
             ],
-            "outcome": "14:00 · No wall\nLunch happened, the afternoon is flat and even, and you get to dinner hungry in the normal way.",
+            "outcome": ["14:00","No wall","Lunch happened, the afternoon is flat and even, and you get to dinner hungry in the normal way."],
             "pdf": "pages 2 and 4, breakfast and the noon lunch; Stack 01 · Morning electrolytes.",
             "call": "Ask which causes they marked. Then have them walk through yesterday's food and drink by the clock, and ask why each gap happened.",
             "opener": "Meals stood out. The last time you skipped one, was it no time, no appetite, or on purpose?"
@@ -3134,7 +3134,7 @@ window.ICA = {
                 "Day one of the home test."
               ]
             ],
-            "outcome": "10:00 · Ninety minutes gone and you didn't notice\nThe hard thing is finished before most people have cleared their inbox.",
+            "outcome": ["10:00","Ninety minutes gone and you didn't notice","The hard thing is finished before most people have cleared their inbox."],
             "pdf": "page 3, the 08:30 deep work block; Stack 02 · Metabolic mastery; Stack 05 · Focus.",
             "call": "Ask which causes they marked. Then the enjoy-for-an-hour question, what the first two hours of the workday go to, and whether they eat before them.",
             "opener": "Focus stood out. Can you still lose an hour in something you enjoy, or is it gone there too?"
@@ -3409,7 +3409,7 @@ window.ICA = {
                 "Tests timing."
               ]
             ],
-            "outcome": "14:00 · The hard call happened this morning\nThe afternoon is calls, admin and easy work, by design.",
+            "outcome": ["14:00","The hard call happened this morning","The afternoon is calls, admin and easy work, by design."],
             "pdf": "page 2, the 06:30 wake-up; pages 3 and 5, how the day is split between the 08:30 and 16:30 blocks; Stack 05 · Focus.",
             "call": "Ask which causes they marked. Then what they are putting off and for how long, whether drive is down outside work, and daylight before noon.",
             "opener": "What is the one thing you have been putting off longest?"
@@ -3749,7 +3749,7 @@ window.ICA = {
           ]
         ],
         "measureTable": true,
-        "outcome": "06:10 · Up before the alarm\nOn the same habits you already have. The difference is that they finally pay off.",
+        "outcome": ["06:10","Up before the alarm","On the same habits you already have. The difference is that they finally pay off."],
         "pdf": "the whole day is there to compare against yours. If they already match, the PDF will not be the answer either, and the panel is.",
         "call": "The strongest lead for the call. Ask what was on the last panel and when, and ask them to bring it. Bloodwork first.",
         "opener": "Your habits read in range and the energy doesn't, which usually means the answer is in the bloodwork. When was your last panel, and do you still have the report?"
@@ -3781,7 +3781,7 @@ window.ICA = {
           ]
         ],
         "measureTable": true,
-        "outcome": "This, kept\nThe same reading in five years.",
+        "outcome": ["","This, kept","The same reading in five years."],
         "pdf": "read it as a comparison with another day that works. Take what is useful.",
         "call": "Low intent. If they book, the call is about a baseline panel and what they want more of.",
         "opener": "Everything read in range. What made you take it?"
@@ -3818,7 +3818,7 @@ window.ICA = {
       "driftCode": "CAL-02 · PRIMARY DRIFT",
       "alsoOut": "Also under the band: {list}.",
       "causesCode": "CAL-03 · WHAT COULD BE DRIVING IT",
-      "causesIntro": "Read the list, mark the ones that sound like you, then work through the checks below.",
+      "causesIntro": "Read the list, mark the ones that sound like you, then work through each check below.",
       "tellLabel": "Likely if",
       "fixLabel": "Try",
       "treeCode": "CAL-04 · FIND OUT WHICH",
@@ -3854,13 +3854,13 @@ window.ICA = {
       "pdfLead": "In the routine PDF:",
       "closeCode": "CAL-07 · THE CALL",
       "closeTitle": [
-        "This reading is",
-        "self-reported."
+        "Take the",
+        "next step."
       ],
-      "closeBody": "A real calibration is measured against your bloodwork. Give me fifteen minutes and I'll tell you whether there is a better version of this.",
-      "guarantee": "On the Six-Month Calibration your energy is tracked from a starting baseline. If your energy in days 24 to 30 isn't above it, the protocol is rebuilt and a month is added at no extra cost.",
+      "closeBody": "Let me paint you a picture of what it's like to work with ET at CalibreX.",
+      "guarantee": "On the Six-Month Calibration your energy is tracked from a starting baseline. If your energy after day 30 isn't above it, the protocol is rebuilt and a month is added at no extra cost.",
       "bookButton": "Book the 15-minute call",
-      "bookNote": "Fifteen minutes · No obligation",
+      "bookNote": "Fifteen minutes",
       "retake": "Retake",
       "copy": "Copy my reading",
       "causesCopy": "Causes I was shown"
@@ -3893,16 +3893,16 @@ window.ICA = {
         name: "Stefan Albert",
         role: "Client",
         photo: "assets/client-stefan.webp",
-        quote: "The process of working with ET has been great and easy. He really takes the time to communicate so that we can address bottlenecks. My concentration, energy and motivation have gotten better. I feel much better than I used to. Lots of trial and error, but every time we try new things it keeps getting better. The 1 on 1 support has been really life changing. The human touch makes a massive difference: having access to you, communicating changes and getting very fast feedback."
+        quote: "The process of working with ET has been great and easy. He really takes the time to communicate so that we can address bottlenecks. My concentration, energy and motivation have gotten better. I feel much better than I used to. Lots of trial and error, but every time we try new things it keeps getting better. The 1 on 1 support has been really life changing. The human touch makes a massive difference: having access to him, communicating changes and getting very fast feedback."
       }
     ],
     faqCode: "BEFORE YOU BOOK",
     faq: [
-      ["What happens on the 15-minute call?", "We go through your reading together. I tell you whether the Six-Month Calibration is the right fit, and you decide. No obligation."],
-      ["Why would this work when everything else I've tried hasn't?", "Most plans are a fixed template. This one starts from your history and your goal, begins with the basics, and changes every week based on your progress and the data we collect. If something isn't moving, we change it."],
-      ["What results should I expect, and how soon?", "The first checkpoint is days 24 to 30, measured against your starting baseline. What changes first is different for everyone, so we go through what's realistic for you on the call."],
-      ["What do I get, and what does it cost all-in?", "Six months one on one: a protocol built for you and updated weekly, text access with a reply within 24 hours, and check-in calls when you need them. Bloodwork and other tests are done as needed. I go through the full investment on the call."],
-      ["What happens if it doesn't work?", "Your energy is tracked from a starting baseline. If it isn't above that baseline in days 24 to 30, the protocol is rebuilt and a month is added at no extra cost."]
+      ["What happens on the 15-minute call?", "We go through your reading together and get to know each other. I tell you whether the Six-Month Calibration is the right fit, and you decide."],
+      ["Why would this work when everything else I've tried hasn't?", "Most conventional advice fails to address the nuance in your situation. This program meets you where you're at and works with you to systematically address every controllable aspect of your biology. We collect your history, understand your goal, begins with the basics then continuously adapt every week based on your progress and the data we collect along the way. If something isn't moving, we change it."],
+      ["What results should I expect, and how soon?", "Real change takes a considerable amount of time and consistency to bear fruits. You'll start to notice some baseline energy improvements after the first 30 days. From there, you'll notice changes in phases throughout the program, depending on how we structure it. I don't make any guarantees because the process looks slightly different for everyone. You might see results from adding in a specific supplement whereas for someone else it doesn't do much."],
+      ["What do I get, and what does it cost all-in?", "Six months one on one: a protocol built based on your history, unique to you. You record data (what you are taking, how you are feeling, etc) as the protocol progresses. We use this data in combination with your bloodwork and other tests to modify the protocol in real time and give you the best possible results. Unlimited text access with a reply within 24 hours. Book check-in calls when you need them. I go through the full investment on the call."],
+      ["What happens if it doesn't work?", "If you don't notice any noticeable change in your energy baseline after the first 30 days, the protocol is rebuilt and a month is added at no extra cost."]
     ],
     sticky: "Book my 15-minute call",
 

@@ -41,12 +41,35 @@ button,input,select{font:inherit; color:inherit}
 .bar{position:sticky; top:0; z-index:5; background:var(--porcelain); border-bottom:1px solid var(--hairline); padding:14px 0}
 .bar .wrap{display:flex; align-items:center; justify-content:space-between; gap:12px}
 .bar img{height:11px}
-.stats{display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--hairline); background:var(--panel); margin:20px 0}
-.stat{padding:12px 14px; border-left:1px solid var(--hairline)}
-.stat:first-child{border-left:0}
+.stats{display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--hairline); background:var(--panel); margin:20px 0}
+.stat{padding:12px 14px; border:0; border-left:1px solid var(--hairline); background:transparent}
+.stat:nth-child(3n+1){border-left:0}
+.stat:nth-child(n+4){border-top:1px solid var(--hairline)}
+button.stat{font:inherit; color:inherit; text-align:left; cursor:pointer; width:100%}
+button.stat:hover{background:#fff}
+button.stat small{display:block; margin-top:6px; font-family:var(--mono); font-size:8px; letter-spacing:.18em; text-transform:uppercase; color:var(--verdant)}
+.chip.fu{background:var(--porcelain); border-color:var(--steel)}
+.furow{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:14px 0 4px}
+.vialbl{margin:12px 0 6px; font-size:13px; color:var(--steel)}
+.via{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:6px}
+.via label{cursor:pointer; position:relative}
+.via input{position:absolute; opacity:0; pointer-events:none}
+.via span{display:inline-block; padding:8px 12px; border:1px solid var(--hairline); font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase; background:#fff; color:var(--ink)}
+.via input:checked + span{background:var(--verdant); border-color:var(--verdant); color:#fff}
+.via input:checked + span:before{content:"\2713  "}
+.via input:focus-visible + span{outline:2px solid var(--ink); outline-offset:2px}
+.btn.sm{min-height:38px; padding:6px 14px}
+.btn.del{background:transparent; color:#9B2C2C; border:1px solid #E3BDBD}
+.btn.del.armed{background:#9B2C2C; color:#fff; border-color:#9B2C2C}
+.who{list-style:none; padding:0; margin:8px 0 0; display:grid; gap:8px}
+.who button{width:100%; display:flex; justify-content:space-between; gap:10px; align-items:center; text-align:left; background:#fff; border:1px solid var(--hairline); padding:12px 14px; font:inherit; color:inherit; cursor:pointer}
+.who button.booked{box-shadow:inset 3px 0 0 var(--verdant)}
+.who small{color:var(--steel)}
+.who .det{display:block; font-size:13px; margin-top:2px}
+.muted{color:var(--steel); font-size:13.5px}
 .stat b{display:block; font-family:var(--display); font-stretch:125%; font-weight:600; font-size:30px; line-height:1}
 .stat span{font-family:var(--mono); font-size:8px; letter-spacing:.22em; text-transform:uppercase; color:var(--steel)}
-@media (max-width:520px){ .stats{grid-template-columns:1fr 1fr} .stat:nth-child(3){border-left:0} .stat:nth-child(n+3){border-top:1px solid var(--hairline)} }
+@media (max-width:520px){ .stats{grid-template-columns:1fr 1fr} .stat:nth-child(n){border-left:1px solid var(--hairline); border-top:0} .stat:nth-child(2n+1){border-left:0} .stat:nth-child(n+3){border-top:1px solid var(--hairline)} }
 .controls{display:grid; grid-template-columns:1fr; gap:8px; margin-bottom:14px}
 @media (min-width:640px){ .controls{grid-template-columns:repeat(3,1fr)} }
 .controls input,.controls select{width:100%; background:var(--panel); border:1px solid var(--hairline); padding:10px 12px; min-height:44px; outline:none}
@@ -210,7 +233,49 @@ function inRange(iso){
 }
 const evs = l => l.events || {};
 const vidLine = (l, k) => { const w = (l.video || {})[k]; if (!w || !w.play) return ""; if (w.s) return "Watched " + mmss(w.s) + (w.len ? " (got to " + mmss(w.to || 0) + " of " + mmss(w.len) + ")" : ""); return w.p ? (w.p === 100 ? "Watched to the end" : "Watched " + w.p + "%") : "Started, under 25%"; };
-const statusOf = l => evs(l).booked ? "booked" : evs(l).book_click ? "clicked" : "follow";
+const statusOf = l => evs(l).booked ? "booked" : evs(l).book_click ? "clicked" : l.followed_at ? "followed" : "follow";
+const STATUS = { booked:["Booked","ok"], clicked:["Clicked book",""], followed:["Followed up","fu"], follow:["Follow up",""] };
+const VIA = [["text","Text"],["email","Email"],["whatsapp","WhatsApp"],["instagram","Instagram"],["call","Call"]];
+const viaText = l => (l.followed_via || []).map(v => (VIA.find(x => x[0] === v) || [v, v])[1]).join(", ");
+/* Tappable stats on the Leads tab: f picks who is listed, det adds a line under the name. */
+const STATS = {
+  all:      { title:"Leads in this range", f: () => true },
+  follow:   { title:"Need a follow-up", f: l => statusOf(l) === "follow", note:"Finished the reading, didn\u2019t click book, not followed up yet." },
+  followed: { title:"Followed up", f: l => !!l.followed_at, det: l => "Followed up " + fmt(l.followed_at) + (viaText(l) ? " by " + viaText(l) : ""), sort: (a, b) => b.followed_at.localeCompare(a.followed_at) },
+  booked:   { title:"Booked a call", f: l => !!evs(l).booked, det: l => "Booked " + fmt(evs(l).booked) + (l.booked_by_hand ? " (marked by hand)" : "") },
+  watch:    { title:"Watched the closing video", f: l => !!((l.video || {}).closing || {}).play, det: l => vidLine(l, "closing"), sort: (a, b) => (((b.video||{}).closing||{}).s || 0) - (((a.video||{}).closing||{}).s || 0) },
+  new:      { title:"New since your last visit", f: (l, seen) => l.created_at > seen }
+};
+function showList(title, list, opts){
+  opts = opts || {};
+  list = list.slice().sort(opts.sort || ((a, b) => b.created_at.localeCompare(a.created_at)));
+  const panel = document.getElementById("panel");
+  panel.innerHTML = `<div class="head"><div><h2 class="disp">${esc(title)}</h2><p class="mono">${list.length} ${list.length === 1 ? "lead" : "leads"}</p></div><button class="x" id="close" aria-label="Close">\u00d7</button></div>
+    <section>${opts.note ? `<p class="muted" style="margin:0">${esc(opts.note)}</p>` : ""}
+    ${list.length ? `<ul class="who">${list.map(l => `<li><button class="${evs(l).booked ? "booked" : ""}" data-id="${l.id}"><span><b>${esc(l.name)}</b><br><small>${esc(l.result ? l.result + " \u00b7 " + (l.result_label || "") : "")} \u00b7 ${fmt(l.created_at)}</small>${opts.det && opts.det(l) ? `<span class="det">${esc(opts.det(l))}</span>` : ""}</span><span class="chip ${STATUS[statusOf(l)][1]}">${STATUS[statusOf(l)][0]}</span></button></li>`).join("")}</ul>` : `<p class="muted">Nobody yet.</p>`}</section>`;
+  const sheet = document.getElementById("sheet"); sheet.classList.add("on");
+  document.getElementById("close").onclick = () => sheet.classList.remove("on");
+  sheet.onclick = e => { if (e.target === sheet) sheet.classList.remove("on"); };
+  panel.querySelectorAll(".who button").forEach(b => b.onclick = () => openLead(b.dataset.id));
+}
+/* Funnel tab: tap a step to see who reached it. Steps before the details screen: everyone with a name passed them. */
+const SECTION_AT = { results_view:1, tree_view:3, recap_view:5, call_view:6, fit_view:7, offer_view:8, proof_view:10, cal_view:12 };
+const WHO = e => {
+  if (["land","start","gate_view","gate_submit"].includes(e)) return l => true;
+  if (SECTION_AT[e]) return l => ((l.furthest || {}).i || 0) >= SECTION_AT[e] || !!evs(l).book_click || !!evs(l).booked;
+  if (["book_click","booked","fit_click"].includes(e)) return l => !!evs(l)[e] || (e === "book_click" && !!evs(l).booked);
+  const m = String(e).match(/^video_(result|closing)(?:_(25|50|75|done))?$/);
+  if (m) { const need = m[2] ? (m[2] === "done" ? 100 : +m[2]) : 0; return l => { const w = (l.video || {})[m[1]]; return !!w && !!w.play && (w.p || 0) >= need; }; }
+  return null;
+};
+function showWho(e, label){
+  const f = WHO(e); if (!f) return;
+  const vid = String(e).match(/^video_(result|closing)/);
+  showList(label, data.leads.filter(l => f(l)), {
+    note: "Only people who left their details have names. The funnel count also includes visitors who never did, so it can be higher.",
+    det: vid ? (l => vidLine(l, vid[1])) : null
+  });
+}
 const filtered = () => data.leads.filter(l => inRange(l.created_at) &&
   (!view.status || statusOf(l) === view.status) &&
   (!view.drift || (l.drift || "none") === view.drift) &&
@@ -230,15 +295,16 @@ function renderApp(){
   <div class="wrap" id="tab-funnel" ${view.tab==="funnel" ? "" : "hidden"}></div>
   <div class="wrap" id="tab-leads" ${view.tab==="leads" ? "" : "hidden"}>
     <div class="stats">
-      <div class="stat"><b>${data.leads.filter(l => inRange(l.created_at)).length}</b><span>Leads in this range</span></div>
-      <div class="stat"><b>${data.leads.filter(l => inRange(l.created_at) && evs(l).booked).length}</b><span>Booked a call</span></div>
-      ${(() => { const w = data.leads.filter(l => inRange(l.created_at) && ((l.video||{}).closing||{}).s); return `<div class="stat"><b>${w.length ? mmss(w.reduce((a, l) => a + l.video.closing.s, 0) / w.length) : "\u2013"}</b><span>Avg closing video watch${w.length ? ` (${w.length})` : ""}</span></div>`; })()}
-      <div class="stat"><b>${newCount}</b><span>New since last visit</span></div>
+      ${(() => { const n = k => data.leads.filter(l => inRange(l.created_at) && STATS[k].f(l, seen)).length;
+        const w = data.leads.filter(l => inRange(l.created_at) && ((l.video||{}).closing||{}).s);
+        const tile = (k, big, label) => `<button class="stat" data-k="${k}"><b>${big}</b><span>${label}</span><small>See who \u203a</small></button>`;
+        return tile("all", n("all"), "Leads in this range") + tile("follow", n("follow"), "Need a follow-up") + tile("followed", n("followed"), "Followed up") +
+          tile("booked", n("booked"), "Booked a call") + tile("watch", w.length ? mmss(w.reduce((a, l) => a + l.video.closing.s, 0) / w.length) : "\u2013", "Avg closing video watch" + (w.length ? ` (${w.length})` : "")) + tile("new", newCount, "New since last visit"); })()}
     </div>
     <div class="controls">
       <select id="fr">${[["all","All time"],["today","Today"],["yesterday","Yesterday"],["7","Last 7 days"],["30","Last 30 days"],["since","From a date"]].map(([v,t]) => `<option value="${v}" ${view.range===v?"selected":""}>${t}</option>`).join("")}</select>
       <input type="date" id="fsince" value="${esc(view.since)}" ${view.range === "since" ? "" : "hidden"}>
-      <select id="fst"><option value="">Everyone</option>${[["follow","Didn\u2019t click book (follow up)"],["clicked","Clicked book, not booked"],["booked","Booked"]].map(([v,t]) => `<option value="${v}" ${view.status===v?"selected":""}>${t}</option>`).join("")}</select>
+      <select id="fst"><option value="">Everyone</option>${[["follow","Need a follow-up"],["followed","Followed up"],["clicked","Clicked book, not booked"],["booked","Booked"]].map(([v,t]) => `<option value="${v}" ${view.status===v?"selected":""}>${t}</option>`).join("")}</select>
       <input id="q" placeholder="Search name, number, email, handle" value="${esc(view.q)}">
       <select id="fd"><option value="">All drifts</option>${A.driverOrder.map(k => `<option value="${k}" ${view.drift===k?"selected":""}>${esc(A.drivers[k].label)}</option>`).join("")}<option value="none" ${view.drift==="none"?"selected":""}>In range</option></select>
       <select id="fs"><option value="">All stages</option>${Object.entries(A.stages).map(([k,s]) => `<option value="${k}" ${view.stage===k?"selected":""}>${esc(s.label)}</option>`).join("")}</select>
@@ -255,6 +321,7 @@ function renderApp(){
   document.getElementById("fr").onchange = e => { view.range = e.target.value; renderApp(); };
   document.getElementById("fsince").onchange = e => { view.since = e.target.value; renderApp(); };
   document.getElementById("fst").onchange = e => { view.status = e.target.value; renderList(seen); };
+  document.querySelectorAll("button.stat[data-k]").forEach(b => b.onclick = () => { const k = STATS[b.dataset.k]; if (k) showList(k.title, data.leads.filter(l => (b.dataset.k === "new" || inRange(l.created_at)) && k.f(l, seen)), k); });
   document.getElementById("csv").onclick = exportCsv;
   document.getElementById("out").onclick = () => { sessionStorage.removeItem(SESSION); session = null; renderLogin(); };
   document.getElementById("refresh").onclick = async () => { const r = await api(session); if (r.ok){ data = r; renderApp(); toast("Updated"); } else toast(r.error); };
@@ -273,7 +340,7 @@ function renderList(seen){
         <span class="chip ${l.drift ? "" : "ok"}">${l.result ? `${esc(l.result)} · ${esc(l.result_label)}` : l.drift ? `${esc(l.drift_label)} drift` : "In range"}</span>
         <span class="chip">${esc(l.stage_label || "")}</span>
         <span class="chip">${l.channel === "whatsapp" ? "WhatsApp" : "Text"}</span>
-        ${evs(l).booked ? `<span class="chip ok">Booked</span>` : evs(l).book_click ? `<span class="chip">Clicked book</span>` : ""}
+        ${statusOf(l) !== "follow" ? `<span class="chip ${STATUS[statusOf(l)][1]}">${STATUS[statusOf(l)][0]}</span>` : ""}
       </div>
     </button>`).join("") + `</div>`;
   el.querySelectorAll(".lead").forEach(b => b.onclick = () => openLead(b.dataset.id));
@@ -305,6 +372,13 @@ function openLead(id){
         <a class="btn line" href="${esc(mailHref(l))}">Email</a>
         <button class="btn line" id="copyop">Copy opener</button>
       </div>
+      <div class="furow">${l.followed_at ? `<span class="chip fu">\u2713 Followed up ${esc(fmt(l.followed_at))}</span><button class="btn line sm" id="followlead">Undo</button>` : `<button class="btn sm" id="followlead">Mark as followed up</button>`}</div>
+      <p class="vialbl">How did you reach them?</p>
+      <div class="via">${VIA.map(([k, t]) => `<label><input type="checkbox" data-via="${k}" ${(l.followed_via || []).includes(k) ? "checked" : ""}><span>${t}</span></label>`).join("")}</div>
+      <div class="furow">
+        <button class="btn ${evs(l).booked ? "line " : ""}sm" id="bookedlead">${evs(l).booked ? "Undo booked" : "Mark as booked"}</button>
+        <button class="btn sm del" id="dellead">Delete lead</button>
+      </div>
     </section>
     <section>
       <h3 class="sh">Contact</h3>
@@ -332,6 +406,43 @@ function openLead(id){
   document.getElementById("close").onclick = () => sheet.classList.remove("on");
   sheet.onclick = e => { if (e.target === sheet) sheet.classList.remove("on"); };
   document.getElementById("copyop").onclick = async () => { try { await navigator.clipboard.writeText(opener(l)); toast("Copied"); } catch(e){ toast("Copy not available here"); } };
+  /* followed up: mark that Etienne has messaged them */
+  const fb = document.getElementById("followlead");
+  fb.onclick = async () => {
+    const on = !l.followed_at; fb.disabled = true;
+    const r = await api(Object.assign({}, session, { action: "followed", id: l.id, on }));
+    if (!r.ok) { fb.disabled = false; return toast(r.error || "Couldn\u2019t update"); }
+    if (on) l.followed_at = (r.lead && r.lead.followed_at) || new Date().toISOString(); else { delete l.followed_at; delete l.followed_via; }
+    renderApp(); openLead(l.id); toast(on ? "Marked as followed up" : "Follow-up removed");
+  };
+  /* ticking how they were reached also marks them followed up */
+  document.querySelectorAll("[data-via]").forEach(cb => cb.onchange = async () => {
+    const via = [...document.querySelectorAll("[data-via]:checked")].map(x => x.dataset.via);
+    document.querySelectorAll("[data-via]").forEach(x => x.disabled = true);
+    const r = await api(Object.assign({}, session, { action: "followed", id: l.id, on: true, via }));
+    if (!r.ok) { document.querySelectorAll("[data-via]").forEach(x => x.disabled = false); cb.checked = !cb.checked; return toast(r.error || "Couldn\u2019t update"); }
+    const firstTime = !l.followed_at;
+    l.followed_at = (r.lead && r.lead.followed_at) || l.followed_at || new Date().toISOString(); l.followed_via = via;
+    renderApp(); openLead(l.id); if (firstTime) toast("Marked as followed up");
+  });
+  /* booked by hand: for calls booked through a DM, or on a different phone than the reading */
+  document.getElementById("bookedlead").onclick = async () => {
+    const on = !evs(l).booked, b = document.getElementById("bookedlead"); b.disabled = true;
+    const r = await api(Object.assign({}, session, { action: "booked", id: l.id, on }));
+    if (!r.ok) { b.disabled = false; return toast(r.error || "Couldn\u2019t update"); }
+    if (r.lead) { l.events = r.lead.events; if (r.lead.booked_by_hand) l.booked_by_hand = true; else delete l.booked_by_hand; }
+    renderApp(); openLead(l.id); toast(on ? "Marked as booked" : "Booked removed");
+  };
+  /* delete: first tap arms it, second tap within 5 seconds deletes for good */
+  const dl = document.getElementById("dellead"); let armed = 0;
+  dl.onclick = async () => {
+    if (Date.now() > armed) { armed = Date.now() + 5000; dl.textContent = "Tap again to delete for good"; dl.classList.add("armed"); setTimeout(() => { if (Date.now() > armed) { dl.textContent = "Delete lead"; dl.classList.remove("armed"); } }, 5100); return; }
+    dl.disabled = true; dl.textContent = "Deleting\u2026";
+    const r = await api(Object.assign({}, session, { action: "delete", id: l.id }));
+    if (!r.ok && !/already gone/.test(r.error || "")) { dl.disabled = false; dl.textContent = "Delete lead"; dl.classList.remove("armed"); armed = 0; return toast(r.error || "Couldn\u2019t delete"); }
+    data.leads = data.leads.filter(x => x.id !== l.id);
+    document.getElementById("sheet").classList.remove("on"); renderApp(); toast("Lead deleted");
+  };
 }
 
 
@@ -346,7 +457,7 @@ function loadFunnel(){
       { e:"call_view", label:"Reached the call" }, { e:"fit_view", label:"Saw why it fits them" }, { e:"offer_view", label:"Saw the program" }, { e:"book_click", label:"Clicked book" }, { e:"booked", label:"Booked a call" }]);
   const both = [["Visits","land"],["Started","start"],["Leads","gate_submit"],["Book clicks","book_click"],["Booked","booked"]];
   funnelUI = XPLRFunnel.mount(el, {
-    pin: () => session.pin, steps,
+    pin: () => session.pin, steps, who: WHO, onPick: showWho,
     tiles: [{ label:"Visits", step:"land" }, { label:"Started", step:"start", of:"land" }, { label:"Starters who left details", step:"gate_submit", of:"start" }, { label:"Booked", step:"booked" }],
     engagement: { title:"On the results page", base:"results_view", items:[["Opened a cause","cause_open"],["Tapped a cause chip in the checks","chip_click"],["Played their result video","video_result"],["Result video 25%","video_result_25"],["Result video half","video_result_50"],["Result video 75%","video_result_75"],["Result video to the end","video_result_done"],
       ["Played the closing video","video_closing"],["Closing video 25%","video_closing_25"],["Closing video half","video_closing_50"],["Closing video 75%","video_closing_75"],["Closing video to the end","video_closing_done"],
@@ -364,11 +475,11 @@ function exportCsv(){
   const rows = filtered(); if (!rows.length) return toast("Nothing to export");
   const dims = A.driverOrder.length ? A.driverOrder : [...new Set(rows.flatMap(l => Object.keys(l.scores||{})))];
   const maxQ = Math.max(...rows.map(l => (l.answers||[]).length));
-  const head = ["date","name","email","phone","channel","instagram","energy","primary_drift","result","stage",...dims, ...Array.from({length:maxQ},(_,i)=>`q${i+1}`),"source","furthest_read","result_video","result_video_seconds","closing_video","closing_video_seconds","clicked_book","booked"];
+  const head = ["date","name","email","phone","channel","instagram","energy","primary_drift","result","stage",...dims, ...Array.from({length:maxQ},(_,i)=>`q${i+1}`),"source","furthest_read","result_video","result_video_seconds","closing_video","closing_video_seconds","clicked_book","booked","booked_by_hand","followed_up","followed_up_by"];
   const cell = v => `"${String(v ?? "").replace(/"/g,'""')}"`;
   const out = [head.map(cell).join(",")].concat(rows.map(l => [l.created_at, l.name, l.email, l.phone, l.channel, l.instagram, l.energy, l.drift_label, l.result ? `${l.result} ${l.result_label}` : "", l.stage_label,
     ...dims.map(d => (l.scores||{})[d] ?? ""), ...Array.from({length:maxQ},(_,i) => ((l.answers||[])[i]||{}).answer ?? ""), (l.meta||{}).utm || "",
-    l.furthest && l.furthest.i ? SECTIONS[l.furthest.i - 1] || l.furthest.i : "", vidLine(l, "result"), ((l.video||{}).result||{}).s || "", vidLine(l, "closing"), ((l.video||{}).closing||{}).s || "", evs(l).book_click || "", evs(l).booked || ""].map(cell).join(",")));
+    l.furthest && l.furthest.i ? SECTIONS[l.furthest.i - 1] || l.furthest.i : "", vidLine(l, "result"), ((l.video||{}).result||{}).s || "", vidLine(l, "closing"), ((l.video||{}).closing||{}).s || "", evs(l).book_click || "", evs(l).booked || "", l.booked_by_hand ? "yes" : "", l.followed_at || "", viaText(l)].map(cell).join(",")));
   const blob = new Blob(["﻿" + out.join("\n")], { type:"text/csv;charset=utf-8" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${data.coach.slug}-leads-${new Date().toISOString().slice(0,10)}.csv`; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
