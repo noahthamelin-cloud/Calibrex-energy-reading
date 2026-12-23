@@ -1,5 +1,5 @@
 /* =====================================================================
-   XPLR Funnel Tracking · browser side · v1.0 (Nov 2026)
+   XPLR Funnel Tracking · browser side · v1.2 (Dec 2026: one save at a time)
    Anonymous step tracking for any XPLR build. Sends step names only, never names,
    emails or numbers, to the build's own Netlify function (functions/track.js).
 
@@ -55,13 +55,24 @@
     let queue = [];
     const keep = () => { sess.at = Date.now(); try { sessionStorage.setItem("xplr-sess-" + site, JSON.stringify(sess)); } catch (e) {} };
 
-    function flush() {
-      if (off || !queue.length) return;
-      const body = JSON.stringify({ site, coach: site, sid: sess.sid, vid, day: sess.day, src: sess.src, cmp: sess.cmp, dev, ev: queue });
-      queue = [];
+    /* v1.2: one save at a time. Two batches for the same visit used to reach the server together and the
+       second overwrote the first (lost "left details" steps). Batches now wait for the previous one to finish.
+       When the page is closing there is no time to wait, so whatever is left goes in one beacon. */
+    let chain = Promise.resolve(), inflight = 0, closing = false;
+    const payload = ev => JSON.stringify({ site, coach: site, sid: sess.sid, vid, day: sess.day, src: sess.src, cmp: sess.cmp, dev, ev });
+    function beacon(body) {
       try { if (navigator.sendBeacon && navigator.sendBeacon(endpoint, new Blob([body], { type: "text/plain" }))) return; } catch (e) {}
       try { fetch(endpoint, { method: "POST", body, keepalive: true }); } catch (e) {}
     }
+    function flush() {
+      if (off || !queue.length) return;
+      const batch = queue; queue = [];
+      if (closing) return beacon(payload(batch));   // page is going away: send now rather than risk losing it
+      inflight++;
+      chain = chain.then(() => fetch(endpoint, { method: "POST", body: payload(batch), keepalive: true }).catch(() => {}))
+        .catch(() => {}).then(() => { inflight--; });
+    }
+    function flushClosing() { closing = true; flush(); }
     function step(e, extra, now) {
       if (off || !e) return;
       extra = extra || {};
@@ -99,10 +110,10 @@
       const el = ev.target.closest && ev.target.closest("[data-track]");
       if (el) step(el.dataset.track, el.dataset.trackK ? { k: el.dataset.trackK } : null, el.tagName === "A");
     }, true);
-    w.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush(); });
-    w.addEventListener("pagehide", flush);
+    w.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flushClosing(); else closing = false; });
+    w.addEventListener("pagehide", flushClosing);
     if (document.readyState !== "loading") scan(); else document.addEventListener("DOMContentLoaded", () => scan());
     return { step, flush, whenSeen, watchVideo, scan, off: () => off, session: () => ({ sid: sess.sid, src: sess.src }) };
   }
-  w.XPLRTrack = { init, version: "1.0" };
+  w.XPLRTrack = { init, version: "1.2" };
 })(window);

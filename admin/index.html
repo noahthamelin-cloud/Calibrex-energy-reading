@@ -66,6 +66,26 @@ button.stat small{display:block; margin-top:6px; font-family:var(--mono); font-s
 .who button.booked{box-shadow:inset 3px 0 0 var(--verdant)}
 .who small{color:var(--steel)}
 .who .det{display:block; font-size:13px; margin-top:2px}
+.script{margin:14px 0 0; padding-top:12px; border-top:1px solid var(--hairline)}
+.script:first-of-type{border-top:0; padding-top:0}
+.script .sk{display:flex; justify-content:space-between; align-items:center; gap:8px; margin:0 0 6px; font-size:13.5px}
+.script.done .opener{opacity:.6}
+.script .acts{margin-top:8px}
+@media (max-width:480px){ .bar .btn{min-height:36px; padding:6px 10px; letter-spacing:.12em} .bar .wrap > div:last-child{gap:6px !important} }
+.lsec{margin:22px 0 0}
+.lrow{display:flex; gap:12px; align-items:center; justify-content:space-between; background:var(--panel); border:1px solid var(--hairline); padding:12px 14px; margin:8px 0 0}
+.lrow .lt{min-width:0}
+.lrow .lt b{display:block; font-size:14px}
+.lrow .lt span{display:block; font-size:12.5px; color:var(--steel)}
+.lrow code{display:block; font-family:var(--mono); font-size:11px; color:var(--steel); overflow-wrap:anywhere; margin-top:3px}
+.lrow .lb{display:flex; gap:6px; flex:none}
+@media (max-width:520px){ .lrow{flex-direction:column; align-items:stretch} .lrow .lb .btn{flex:1} }
+.clientrow .in{display:inline-flex; align-items:center; border:1px solid var(--hairline); background:#fff; padding:0 10px; min-height:38px}
+.clientrow .in input{border:0; width:110px; font:inherit; padding:6px 4px; background:transparent}
+.chip.hot{background:#1E6B4E; border-color:#1E6B4E; color:#fff}
+.qualp{margin:10px 0 0; font-size:14px}
+.chip.textnow{background:#FBF3C9; border-color:#E5CF6A; color:#171D1A}
+.speed{margin:14px 0 4px; padding:10px 12px; background:#FBF3C9; border-left:3px solid #1E6B4E; font-size:13.5px}
 .muted{color:var(--steel); font-size:13.5px}
 .stat b{display:block; font-family:var(--display); font-stretch:125%; font-weight:600; font-size:30px; line-height:1}
 .stat span{font-family:var(--mono); font-size:8px; letter-spacing:.22em; text-transform:uppercase; color:var(--steel)}
@@ -214,9 +234,16 @@ function opener(l){
   const start = (C.admin.openerStart || "").replace("{name}", first(l.name));
   return r ? `${start} ${r.opener}` : start;
 }
-const smsHref = l => `sms:${digits(l.phone)}${/iP(hone|ad|od)/.test(navigator.userAgent) ? "&" : "?"}body=${encodeURIComponent(opener(l))}`;
-const waHref = l => `https://wa.me/${digits(l.phone).replace(/^\+/,"")}?text=${encodeURIComponent(opener(l))}`;
-const mailHref = l => `mailto:${encodeURIComponent(l.email)}?subject=${encodeURIComponent(C.admin.emailSubject || "Your reading")}&body=${encodeURIComponent(opener(l))}`;
+const smsHref = (l, t) => `sms:${digits(l.phone)}${/iP(hone|ad|od)/.test(navigator.userAgent) ? "&" : "?"}body=${encodeURIComponent(t ?? opener(l))}`;
+const waHref = (l, t) => `https://wa.me/${digits(l.phone).replace(/^\+/,"")}?text=${encodeURIComponent(t ?? opener(l))}`;
+const mailHref = (l, t) => `mailto:${encodeURIComponent(l.email)}?subject=${encodeURIComponent(C.admin.emailSubject || "Your reading")}&body=${encodeURIComponent(t ?? opener(l))}`;
+/* V2 follow-up texts (config.js admin.scripts), filled in for this lead */
+const BOOK = ((C.booking || {}).url || "").replace(/^https?:\/\//, "");
+function scriptText(l, sc){
+  const r = resultOf(l);
+  return sc.text.replace("{opener}", opener(l)).replace(/\{name\}/g, first(l.name)).replace(/\{result\}/g, r ? r.name.toLowerCase() : "your energy pattern").replace(/\{link\}/g, BOOK);
+}
+const ago = iso => { const m = Math.max(0, Math.round((Date.now() - new Date(iso)) / 60000)); return m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " d ago"; };
 /* Results page sections in page order, for "Furthest read". Must match the marks list in index.html. */
 const SECTIONS = ["Their reading", "Their result", "The checks", "Three things for tomorrow", "Closing score", "The call", "Why it fits", "The program", "The guarantee", "Stefan's story", "Before you book", "The calendar"];
 const mmss = s => Math.floor(s / 60) + ":" + String(Math.round(s % 60)).padStart(2, "0");
@@ -233,14 +260,19 @@ function inRange(iso){
 }
 const evs = l => l.events || {};
 const vidLine = (l, k) => { const w = (l.video || {})[k]; if (!w || !w.play) return ""; if (w.s) return "Watched " + mmss(w.s) + (w.len ? " (got to " + mmss(w.to || 0) + " of " + mmss(w.len) + ")" : ""); return w.p ? (w.p === 100 ? "Watched to the end" : "Watched " + w.p + "%") : "Started, under 25%"; };
-const statusOf = l => evs(l).booked ? "booked" : evs(l).book_click ? "clicked" : l.followed_at ? "followed" : "follow";
+/* V2 qualification: hot = wants to start now or within three months AND ready to invest money */
+const QUAL = (A.qualify || {}).items || [];
+const qlab = (l, k) => { const q = l.qual || {}; if (q[k + "_label"]) return q[k + "_label"]; const it = QUAL.find(i => i.key === k); const o = it && it.opts.find(x => x[1] === q[k]); return o ? o[0] : ""; };
+const isHot = l => !!l.qual && ["now","soon"].includes(l.qual.when) && ["all","money"].includes(l.qual.invest);
+const statusOf = l => evs(l).booked ? "booked" : (evs(l).book_click || evs(l).top_book_click) ? "clicked" : l.followed_at ? "followed" : "follow";
 const STATUS = { booked:["Booked","ok"], clicked:["Clicked book",""], followed:["Followed up","fu"], follow:["Follow up",""] };
 const VIA = [["text","Text"],["email","Email"],["whatsapp","WhatsApp"],["instagram","Instagram"],["call","Call"]];
 const viaText = l => (l.followed_via || []).map(v => (VIA.find(x => x[0] === v) || [v, v])[1]).join(", ");
 /* Tappable stats on the Leads tab: f picks who is listed, det adds a line under the name. */
 const STATS = {
   all:      { title:"Leads in this range", f: () => true },
-  follow:   { title:"Need a follow-up", f: l => statusOf(l) === "follow", note:"Finished the reading, didn\u2019t click book, not followed up yet." },
+  hot:      { title:"Hot leads", f: l => isHot(l), note:"Want to start within three months and ready to invest money. Text these first.", det: l => qlab(l, "when") + " " + qlab(l, "invest") },
+  follow:   { title:"Need a follow-up", f: l => statusOf(l) === "follow", sort: (a, b) => (isHot(b) - isHot(a)) || b.created_at.localeCompare(a.created_at), note:"Finished the reading, didn\u2019t click book, not followed up yet. Newest first: text these first.", det: l => "Came in " + ago(l.created_at) + ((l.returns || {}).n ? " \u00b7 came back " + l.returns.n + "\u00d7" : "") },
   followed: { title:"Followed up", f: l => !!l.followed_at, det: l => "Followed up " + fmt(l.followed_at) + (viaText(l) ? " by " + viaText(l) : ""), sort: (a, b) => b.followed_at.localeCompare(a.followed_at) },
   booked:   { title:"Booked a call", f: l => !!evs(l).booked, det: l => "Booked " + fmt(evs(l).booked) + (l.booked_by_hand ? " (marked by hand)" : "") },
   watch:    { title:"Watched the closing video", f: l => !!((l.video || {}).closing || {}).play, det: l => vidLine(l, "closing"), sort: (a, b) => (((b.video||{}).closing||{}).s || 0) - (((a.video||{}).closing||{}).s || 0) },
@@ -264,6 +296,7 @@ const WHO = e => {
   if (["land","start","gate_view","gate_submit"].includes(e)) return l => true;
   if (SECTION_AT[e]) return l => ((l.furthest || {}).i || 0) >= SECTION_AT[e] || !!evs(l).book_click || !!evs(l).booked;
   if (["book_click","booked","fit_click"].includes(e)) return l => !!evs(l)[e] || (e === "book_click" && !!evs(l).booked);
+  const qm = String(e).match(/^qual_(\w+)$/); if (qm) return l => !!(l.qual || {})[qm[1]];
   const m = String(e).match(/^video_(result|closing)(?:_(25|50|75|done))?$/);
   if (m) { const need = m[2] ? (m[2] === "done" ? 100 : +m[2]) : 0; return l => { const w = (l.video || {})[m[1]]; return !!w && !!w.play && (w.p || 0) >= need; }; }
   return null;
@@ -277,11 +310,49 @@ function showWho(e, label){
   });
 }
 const filtered = () => data.leads.filter(l => inRange(l.created_at) &&
-  (!view.status || statusOf(l) === view.status) &&
+  (!view.status || (view.status === "hot" ? isHot(l) : statusOf(l) === view.status)) &&
   (!view.drift || (l.drift || "none") === view.drift) &&
   (!view.stage || l.stage === view.stage) &&
   (!view.q || [l.name,l.phone,l.email,l.instagram,l.drift_label,l.stage_label,l.result,l.result_label].join(" ").toLowerCase().includes(view.q.toLowerCase())));
 
+/* V2 Links tab: every link to share, already tagged with where it is posted, so the Funnel can split by source. */
+const SITE = location.origin;
+const LINKS = () => [
+  ["Share links", "Use the one that matches where you post it. Each one tells the Funnel tab where the visit came from.", [
+    ["Instagram bio", "", SITE + "/?utm_source=instagram&utm_campaign=bio"],
+    ["Instagram stories", "", SITE + "/?utm_source=instagram&utm_campaign=story"],
+    ["Instagram DMs", "", SITE + "/?utm_source=instagram&utm_campaign=dm"],
+    ["Email list", "For newsletters and email blasts.", SITE + "/?utm_source=email"],
+    ["WhatsApp", "", SITE + "/?utm_source=whatsapp"],
+    ["Text message", "", SITE + "/?utm_source=sms"],
+    ["Facebook", "", SITE + "/?utm_source=facebook"],
+    ["TikTok", "", SITE + "/?utm_source=tiktok"],
+    ["YouTube", "For video descriptions and pinned comments.", SITE + "/?utm_source=youtube"],
+    ["Meta ads", "Put this in the ad's website URL.", SITE + "/?utm_source=meta&utm_campaign=ads"]]],
+  ["Your own links", "", [
+    ["Booking calendar", "The 15-minute call.", (C.booking || {}).url || ""],
+    ["This admin", "", SITE + "/admin/"],
+    ["Test without counting a visit", "Open once on your own phone: that browser stops counting as a visitor.", SITE + "/?notrack=1"]]]
+];
+function linksHTML(){
+  return LINKS().map(([title, note, rows]) => `<section class="lsec"><h3 class="sh">${esc(title)}</h3>${note ? `<p class="muted">${esc(note)}</p>` : ""}
+    ${rows.filter(r => r[2]).map(([t, d, u]) => `<div class="lrow"><div class="lt"><b>${esc(t)}</b>${d ? `<span>${esc(d)}</span>` : ""}<code>${esc(u.replace(/^https?:\/\//, ""))}</code></div>
+      <div class="lb"><button class="btn sm" data-copylink="${esc(u)}">Copy</button><a class="btn line sm" href="${esc(u)}" target="_blank" rel="noopener">Open</a></div></div>`).join("")}</section>`).join("");
+}
+/* V2 Clients tab: leads marked as clients in their card, with what they paid. */
+const money = n => "$" + Math.round(n || 0).toLocaleString("en-US");
+function clientsHTML(){
+  const cl = data.leads.filter(l => l.client).sort((a, b) => b.client.at.localeCompare(a.client.at));
+  const total = cl.reduce((a, l) => a + (l.client.amount || 0), 0);
+  const booked = data.leads.filter(l => evs(l).booked).length;
+  return `<div class="stats">
+      <div class="stat"><b>${cl.length}</b><span>Clients</span></div>
+      <div class="stat"><b>${money(total)}</b><span>Cash from clients</span></div>
+      <div class="stat"><b>${booked ? Math.round(cl.length / booked * 100) + "%" : "\u2013"}</b><span>Calls that became clients</span></div>
+    </div>
+    ${cl.length ? `<ul class="who">${cl.map(l => `<li><button class="booked" data-id="${l.id}"><span><b>${esc(l.name)}</b><br><small>${esc(l.result ? l.result + " \u00b7 " + (l.result_label || "") : "")} \u00b7 client since ${fmt(l.client.at)}</small></span><span class="chip ok">${money(l.client.amount)}</span></button></li>`).join("")}</ul>`
+      : `<p class="muted">No clients yet. When someone signs up after the call, open their lead and tap Mark as client.</p>`}`;
+}
 function renderApp(){
   const seen = lastSeen(), week = Date.now() - 7*864e5;
   const newCount = data.leads.filter(l => l.created_at > seen).length;
@@ -290,21 +361,23 @@ function renderApp(){
   app.innerHTML = `
   <div class="bar"><div class="wrap">${logo()}<div style="display:flex;gap:8px"><button class="btn line" id="refresh">Refresh</button><button class="btn line" id="out">Sign out</button></div></div></div>
   <div class="wrap">
-    <div class="tabs" role="tablist"><button data-tab="leads" aria-pressed="${view.tab==="leads"}">Leads</button><button data-tab="funnel" aria-pressed="${view.tab==="funnel"}">Funnel</button></div>
+    <div class="tabs" role="tablist"><button data-tab="leads" aria-pressed="${view.tab==="leads"}">Leads</button><button data-tab="clients" aria-pressed="${view.tab==="clients"}">Clients</button><button data-tab="funnel" aria-pressed="${view.tab==="funnel"}">Funnel</button><button data-tab="links" aria-pressed="${view.tab==="links"}">Links</button></div>
   </div>
   <div class="wrap" id="tab-funnel" ${view.tab==="funnel" ? "" : "hidden"}></div>
+  <div class="wrap" id="tab-links" ${view.tab==="links" ? "" : "hidden"}>${view.tab === "links" ? linksHTML() : ""}</div>
+  <div class="wrap" id="tab-clients" ${view.tab==="clients" ? "" : "hidden"}>${view.tab === "clients" ? clientsHTML() : ""}</div>
   <div class="wrap" id="tab-leads" ${view.tab==="leads" ? "" : "hidden"}>
     <div class="stats">
       ${(() => { const n = k => data.leads.filter(l => inRange(l.created_at) && STATS[k].f(l, seen)).length;
         const w = data.leads.filter(l => inRange(l.created_at) && ((l.video||{}).closing||{}).s);
         const tile = (k, big, label) => `<button class="stat" data-k="${k}"><b>${big}</b><span>${label}</span><small>See who \u203a</small></button>`;
-        return tile("all", n("all"), "Leads in this range") + tile("follow", n("follow"), "Need a follow-up") + tile("followed", n("followed"), "Followed up") +
+        return tile("all", n("all"), "Leads in this range") + tile("hot", n("hot"), "Hot leads") + tile("follow", n("follow"), "Need a follow-up") + tile("followed", n("followed"), "Followed up") +
           tile("booked", n("booked"), "Booked a call") + tile("watch", w.length ? mmss(w.reduce((a, l) => a + l.video.closing.s, 0) / w.length) : "\u2013", "Avg closing video watch" + (w.length ? ` (${w.length})` : "")) + tile("new", newCount, "New since last visit"); })()}
     </div>
     <div class="controls">
       <select id="fr">${[["all","All time"],["today","Today"],["yesterday","Yesterday"],["7","Last 7 days"],["30","Last 30 days"],["since","From a date"]].map(([v,t]) => `<option value="${v}" ${view.range===v?"selected":""}>${t}</option>`).join("")}</select>
       <input type="date" id="fsince" value="${esc(view.since)}" ${view.range === "since" ? "" : "hidden"}>
-      <select id="fst"><option value="">Everyone</option>${[["follow","Need a follow-up"],["followed","Followed up"],["clicked","Clicked book, not booked"],["booked","Booked"]].map(([v,t]) => `<option value="${v}" ${view.status===v?"selected":""}>${t}</option>`).join("")}</select>
+      <select id="fst"><option value="">Everyone</option>${[["hot","Hot leads"],["follow","Need a follow-up"],["followed","Followed up"],["clicked","Clicked book, not booked"],["booked","Booked"]].map(([v,t]) => `<option value="${v}" ${view.status===v?"selected":""}>${t}</option>`).join("")}</select>
       <input id="q" placeholder="Search name, number, email, handle" value="${esc(view.q)}">
       <select id="fd"><option value="">All drifts</option>${A.driverOrder.map(k => `<option value="${k}" ${view.drift===k?"selected":""}>${esc(A.drivers[k].label)}</option>`).join("")}<option value="none" ${view.drift==="none"?"selected":""}>In range</option></select>
       <select id="fs"><option value="">All stages</option>${Object.entries(A.stages).map(([k,s]) => `<option value="${k}" ${view.stage===k?"selected":""}>${esc(s.label)}</option>`).join("")}</select>
@@ -315,6 +388,8 @@ function renderApp(){
   renderList(seen);
   app.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { view.tab = b.dataset.tab; renderApp(); });
   if (view.tab === "funnel") loadFunnel();
+  app.querySelectorAll("[data-copylink]").forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.copylink); toast("Copied"); } catch(e){ toast("Copy not available here"); } });
+  app.querySelectorAll("#tab-clients .who button").forEach(b => b.onclick = () => openLead(b.dataset.id));
   document.getElementById("q").oninput = e => { view.q = e.target.value; renderList(seen); };
   document.getElementById("fd").onchange = e => { view.drift = e.target.value; renderList(seen); };
   document.getElementById("fs").onchange = e => { view.stage = e.target.value; renderList(seen); };
@@ -336,11 +411,13 @@ function renderList(seen){
       <div class="top"><b>${esc(l.name)}</b><time>${fmt(l.created_at)}</time></div>
       <div class="sub">
         ${l.created_at > seen ? `<span class="chip new">New</span>` : ""}
+        ${isHot(l) ? `<span class="chip hot">Hot</span>` : l.qual && l.qual.invest ? `<span class="chip">${esc({ all:"Ready to invest", money:"Will invest", diy:"DIY", none:"Not spending" }[l.qual.invest] || "")}</span>` : ""}
         <span class="chip ink">Energy ${l.energy ?? "–"}</span>
         <span class="chip ${l.drift ? "" : "ok"}">${l.result ? `${esc(l.result)} · ${esc(l.result_label)}` : l.drift ? `${esc(l.drift_label)} drift` : "In range"}</span>
         <span class="chip">${esc(l.stage_label || "")}</span>
         <span class="chip">${l.channel === "whatsapp" ? "WhatsApp" : "Text"}</span>
-        ${statusOf(l) !== "follow" ? `<span class="chip ${STATUS[statusOf(l)][1]}">${STATUS[statusOf(l)][0]}</span>` : ""}
+        ${statusOf(l) !== "follow" ? `<span class="chip ${STATUS[statusOf(l)][1]}">${STATUS[statusOf(l)][0]}</span>` : `<span class="chip textnow">Text now \u00b7 ${esc(ago(l.created_at))}</span>`}
+        ${(l.returns || {}).n ? `<span class="chip">Came back ${l.returns.n}\u00d7</span>` : ""}
       </div>
     </button>`).join("") + `</div>`;
   el.querySelectorAll(".lead").forEach(b => b.onclick = () => openLead(b.dataset.id));
@@ -359,19 +436,25 @@ function openLead(id){
     <section>
       <h3 class="sh">Call prep</h3>
       <div class="plate callprep">
-        <span class="mono">Energy ${l.energy ?? "–"} · Stage ${esc(l.stage_label||"")}</span>
+        <span class="mono">Energy ${l.energy ?? "–"} · Stage ${esc(l.stage_label||"")}${isHot(l) ? " \u00b7 HOT" : ""}</span>
+        ${l.qual ? `<p class="qualp"><b>Wants to start:</b> ${esc(qlab(l, "when"))}<br><b>Ready to put in:</b> ${esc(qlab(l, "invest"))}</p>` : ""}
         <div class="big">${r ? `${esc(r.id)} · ${esc(r.name)}` : d ? `${esc(d.label)} drift` : "Drivers in range"}</div>
         ${r && r.call ? `<p><b>Ask:</b> ${esc(r.call)}</p>` : ""}
         <p><b>Stage:</b> ${esc(st.angle || "")}</p>
         <span class="mono" style="display:block;margin-top:12px">Likely area · ${esc(r ? r.area : d ? d.area : "Bloodwork first")}</span>
       </div>
-      <div class="opener" id="opener">${esc(opener(l))}</div>
-      <div class="acts">
-        <a class="btn ${prefWA ? "line" : "pref"}" href="${esc(smsHref(l))}">Text</a>
-        <a class="btn ${prefWA ? "pref" : "line"}" href="${esc(waHref(l))}" target="_blank" rel="noopener">WhatsApp</a>
-        <a class="btn line" href="${esc(mailHref(l))}">Email</a>
-        <button class="btn line" id="copyop">Copy opener</button>
-      </div>
+      ${!l.followed_at ? `<p class="speed">Came in ${esc(ago(l.created_at))}. Leads reached within five minutes are far more likely to book, so send text 1 now.</p>` : ""}
+      ${(C.admin.scripts || [{ when:"Send this first", text:"{opener}" }]).map((sc, k) => { const t = scriptText(l, sc), sent = (l.sent || {})[k + 1]; return `
+      <div class="script ${sent ? "done" : ""}">
+        <p class="sk"><b>${k + 1}. ${esc(sc.when)}</b>${sent ? `<span class="chip ok">\u2713 Sent ${esc(fmt(sent))}</span>` : ""}</p>
+        <div class="opener">${esc(t)}</div>
+        <div class="acts">
+          <a class="btn ${prefWA ? "line" : "pref"} sm" data-send="${k + 1}" data-via="text" href="${esc(smsHref(l, t))}">Text</a>
+          <a class="btn ${prefWA ? "pref" : "line"} sm" data-send="${k + 1}" data-via="whatsapp" href="${esc(waHref(l, t))}" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn line sm" data-send="${k + 1}" data-via="email" href="${esc(mailHref(l, t))}">Email</a>
+          <button class="btn line sm" data-copy="${k + 1}">Copy</button>
+        </div>
+      </div>`; }).join("")}
       <div class="furow">${l.followed_at ? `<span class="chip fu">\u2713 Followed up ${esc(fmt(l.followed_at))}</span><button class="btn line sm" id="followlead">Undo</button>` : `<button class="btn sm" id="followlead">Mark as followed up</button>`}</div>
       <p class="vialbl">How did you reach them?</p>
       <div class="via">${VIA.map(([k, t]) => `<label><input type="checkbox" data-via="${k}" ${(l.followed_via || []).includes(k) ? "checked" : ""}><span>${t}</span></label>`).join("")}</div>
@@ -379,6 +462,8 @@ function openLead(id){
         <button class="btn ${evs(l).booked ? "line " : ""}sm" id="bookedlead">${evs(l).booked ? "Undo booked" : "Mark as booked"}</button>
         <button class="btn sm del" id="dellead">Delete lead</button>
       </div>
+      <div class="furow clientrow">${l.client ? `<span class="chip ok">\u2713 Client \u00b7 ${money(l.client.amount)}</span><button class="btn line sm" id="unclient">Undo</button>`
+        : `<span class="in"><span>$</span><input id="camt" type="number" inputmode="numeric" min="0" step="100" value="10000" aria-label="Amount paid"></span><button class="btn sm" id="mkclient">Mark as client</button>`}</div>
     </section>
     <section>
       <h3 class="sh">Contact</h3>
@@ -394,6 +479,8 @@ function openLead(id){
       if (l.furthest && l.furthest.i) rows.push(["Furthest read", `${SECTIONS[l.furthest.i - 1] || ""} (${l.furthest.i} of ${SECTIONS.length})`]);
       const vr = vidLine(l, "result"), vc = vidLine(l, "closing");
       if (vr) rows.push(["Result video", vr]); if (vc) rows.push(["Closing video", vc]);
+      if ((l.returns || {}).n) rows.push(["Came back to their reading", `${l.returns.n} ${l.returns.n === 1 ? "time" : "times"}, last ${fmt(l.returns.last)}`]);
+      if (evs(l).top_book_click) rows.push(["Tapped book under their score", fmt(evs(l).top_book_click)]);
       if (evs(l).fit_click) rows.push(["Tapped book in Why this fits", fmt(evs(l).fit_click)]);
       if (evs(l).book_click) rows.push(["Clicked book", fmt(evs(l).book_click)]);
       if (evs(l).booked) rows.push(["Booked", fmt(evs(l).booked)]);
@@ -405,7 +492,16 @@ function openLead(id){
   const sheet = document.getElementById("sheet"); sheet.classList.add("on");
   document.getElementById("close").onclick = () => sheet.classList.remove("on");
   sheet.onclick = e => { if (e.target === sheet) sheet.classList.remove("on"); };
-  document.getElementById("copyop").onclick = async () => { try { await navigator.clipboard.writeText(opener(l)); toast("Copied"); } catch(e){ toast("Copy not available here"); } };
+  /* V2: copying or sending a follow-up text ticks it off and marks the lead followed up (with how) */
+  const markSent = async (step, via) => {
+    const r = await api(Object.assign({}, session, { action: "followed", id: l.id, on: true, step, addVia: via }));
+    if (r.ok && r.lead) { l.followed_at = r.lead.followed_at; l.followed_via = r.lead.followed_via; l.sent = r.lead.sent; renderApp(); openLead(l.id); }
+  };
+  document.querySelectorAll("[data-send]").forEach(a => a.addEventListener("click", () => setTimeout(() => markSent(+a.dataset.send, a.dataset.via), 400)));
+  document.querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => {
+    const sc = (C.admin.scripts || [])[+b.dataset.copy - 1]; const t = sc ? scriptText(l, sc) : opener(l);
+    try { await navigator.clipboard.writeText(t); toast("Copied. Paste it in, then it's marked sent."); markSent(+b.dataset.copy, null); } catch(e){ toast("Copy not available here"); }
+  });
   /* followed up: mark that Etienne has messaged them */
   const fb = document.getElementById("followlead");
   fb.onclick = async () => {
@@ -433,6 +529,16 @@ function openLead(id){
     if (r.lead) { l.events = r.lead.events; if (r.lead.booked_by_hand) l.booked_by_hand = true; else delete l.booked_by_hand; }
     renderApp(); openLead(l.id); toast(on ? "Marked as booked" : "Booked removed");
   };
+  /* became a client */
+  const setClient = async (on) => {
+    const amt = on ? Number((document.getElementById("camt") || {}).value || 0) : 0;
+    const r = await api(Object.assign({}, session, { action: "client", id: l.id, on, amount: amt }));
+    if (!r.ok) return toast(r.error || "Couldn\u2019t update");
+    if (on) l.client = r.lead.client; else delete l.client;
+    renderApp(); openLead(l.id); toast(on ? "Marked as client" : "Client removed");
+  };
+  const mc = document.getElementById("mkclient"); if (mc) mc.onclick = () => setClient(true);
+  const uc = document.getElementById("unclient"); if (uc) uc.onclick = () => setClient(false);
   /* delete: first tap arms it, second tap within 5 seconds deletes for good */
   const dl = document.getElementById("dellead"); let armed = 0;
   dl.onclick = async () => {
@@ -452,19 +558,24 @@ function loadFunnel(){
   const el = document.getElementById("tab-funnel");
   const steps = [{ e:"land", label:"Landed on the reading", group:"Arrive" }, { e:"start", label:"Started" }]
     .concat((A.questions || []).map((q,i) => ({ q: i+1, label:`Answered Q${String(i+1).padStart(2,"0")}`, sub: q.part, group: i ? null : "Questions" })))
+    .concat(QUAL.map((it, k) => ({ e:"qual_" + it.key, label: k ? "Answered: what they'll put in" : "Answered: when to start", group: k ? null : "Qualifying (V2)" })))
     .concat([{ e:"gate_view", label:"Saw the details screen", group:"Details" }, { e:"gate_submit", label:"Left their details (lead)" },
       { e:"results_view", label:"Saw their reading", group:"Results page" }, { e:"tree_view", label:"Reached the checks" }, { e:"recap_view", label:"Reached the closing score" },
       { e:"call_view", label:"Reached the call" }, { e:"fit_view", label:"Saw why it fits them" }, { e:"offer_view", label:"Saw the program" }, { e:"book_click", label:"Clicked book" }, { e:"booked", label:"Booked a call" }]);
   const both = [["Visits","land"],["Started","start"],["Leads","gate_submit"],["Book clicks","book_click"],["Booked","booked"]];
   funnelUI = XPLRFunnel.mount(el, {
     pin: () => session.pin, steps, who: WHO, onPick: showWho,
-    tiles: [{ label:"Visits", step:"land" }, { label:"Started", step:"start", of:"land" }, { label:"Starters who left details", step:"gate_submit", of:"start" }, { label:"Booked", step:"booked" }],
-    engagement: { title:"On the results page", base:"results_view", items:[["Opened a cause","cause_open"],["Tapped a cause chip in the checks","chip_click"],["Played their result video","video_result"],["Result video 25%","video_result_25"],["Result video half","video_result_50"],["Result video 75%","video_result_75"],["Result video to the end","video_result_done"],
+    /* A visit that only reopened a saved result is not a new lead: kept out of the funnel, counted in its own tile. */
+    filter: x => !((x.st.includes("results_return") || x.st.includes("results_view")) && !x.st.includes("gate_submit") && !x.st.includes("start")),   // also cleans visits from before this fix
+    tiles: [{ label:"Visits", step:"land" }, { label:"Started", step:"start", of:"land" }, { label:"Starters who left details", step:"gate_submit", of:"start" }, { label:"Booked", step:"booked" }, { label:"Shown the nudge (V2)", step:"nudge" }],
+    engagement: { title:"On the results page", base:"results_view", items:[["Opened a cause","cause_open"],["Tapped a cause chip in the checks","chip_click"],["Tapped book under their score (V2)","top_book_click"],["Played their result video","video_result"],["Result video 25%","video_result_25"],["Result video half","video_result_50"],["Result video 75%","video_result_75"],["Result video to the end","video_result_done"],
       ["Played the closing video","video_closing"],["Closing video 25%","video_closing_25"],["Closing video half","video_closing_50"],["Closing video 75%","video_closing_75"],["Closing video to the end","video_closing_done"],
       ["Tapped book in Why this fits","fit_click"],["Read the client story","proof_view"],["Opened a question in Before you book","faq_open"],["Tapped the sticky book button","sticky_click"],["Saw the calendar","cal_view"],["Downloaded the routine PDF","pdf"],["Copied their reading","copy"],["Retook it","retake"]] },
     breakdowns: [
       { title:"By source", key:"src", head:"Source", cols: both, rate:["Lead rate","gate_submit","land"] },
       { title:"By result", key:"p.r", head:"Result", label: id => id + " · " + ((RESULTS[id] || {}).name || ""), cols:[["Readings","results_view"],["Opened a cause","cause_open"],["Reached the call","call_view"],["Book clicks","book_click"],["Booked","booked"]] },
+      { title:"By readiness to invest (V2)", key:"p.invest", head:"Answer", label: v => ({ all:"Whatever it takes", money:"Will invest if it makes sense", diy:"Time, rather DIY", none:"Not spending now" }[v] || v), cols:[["Visits","land"],["Leads","gate_submit"],["Book clicks","book_click"],["Booked","booked"]] },
+      { title:"By when they want to start (V2)", key:"p.when", head:"Answer", label: v => ({ now:"Now", soon:"1 to 3 months", later:"Later this year", curious:"Just curious" }[v] || v), cols:[["Visits","land"],["Leads","gate_submit"],["Booked","booked"]] },
       { title:"By stage", key:"p.st", head:"Stage", cols:[["Readings","results_view"],["Reached the call","call_view"],["Booked","booked"]] }
     ],
     tops: [{ title:"Most opened causes", head:"Cause", event:"cause_open", by:"p.r", label:(k, id) => { const c = ((RESULTS[id] || {}).causes || []).find(x => x.k === k); return id + " · " + k + " · " + (c ? c.name : ""); } }]
@@ -475,11 +586,11 @@ function exportCsv(){
   const rows = filtered(); if (!rows.length) return toast("Nothing to export");
   const dims = A.driverOrder.length ? A.driverOrder : [...new Set(rows.flatMap(l => Object.keys(l.scores||{})))];
   const maxQ = Math.max(...rows.map(l => (l.answers||[]).length));
-  const head = ["date","name","email","phone","channel","instagram","energy","primary_drift","result","stage",...dims, ...Array.from({length:maxQ},(_,i)=>`q${i+1}`),"source","furthest_read","result_video","result_video_seconds","closing_video","closing_video_seconds","clicked_book","booked","booked_by_hand","followed_up","followed_up_by"];
+  const head = ["date","name","email","phone","channel","instagram","energy","primary_drift","result","stage",...dims, ...Array.from({length:maxQ},(_,i)=>`q${i+1}`),"source","furthest_read","result_video","result_video_seconds","closing_video","closing_video_seconds","clicked_book","booked","booked_by_hand","followed_up","followed_up_by","texts_sent","came_back","client_since","client_amount","hot","wants_to_start","ready_to_put_in"];
   const cell = v => `"${String(v ?? "").replace(/"/g,'""')}"`;
   const out = [head.map(cell).join(",")].concat(rows.map(l => [l.created_at, l.name, l.email, l.phone, l.channel, l.instagram, l.energy, l.drift_label, l.result ? `${l.result} ${l.result_label}` : "", l.stage_label,
     ...dims.map(d => (l.scores||{})[d] ?? ""), ...Array.from({length:maxQ},(_,i) => ((l.answers||[])[i]||{}).answer ?? ""), (l.meta||{}).utm || "",
-    l.furthest && l.furthest.i ? SECTIONS[l.furthest.i - 1] || l.furthest.i : "", vidLine(l, "result"), ((l.video||{}).result||{}).s || "", vidLine(l, "closing"), ((l.video||{}).closing||{}).s || "", evs(l).book_click || "", evs(l).booked || "", l.booked_by_hand ? "yes" : "", l.followed_at || "", viaText(l)].map(cell).join(",")));
+    l.furthest && l.furthest.i ? SECTIONS[l.furthest.i - 1] || l.furthest.i : "", vidLine(l, "result"), ((l.video||{}).result||{}).s || "", vidLine(l, "closing"), ((l.video||{}).closing||{}).s || "", evs(l).book_click || "", evs(l).booked || "", l.booked_by_hand ? "yes" : "", l.followed_at || "", viaText(l), Object.keys(l.sent || {}).join(" "), (l.returns || {}).n || "", (l.client || {}).at || "", (l.client || {}).amount ?? "", isHot(l) ? "yes" : "", qlab(l, "when"), qlab(l, "invest")].map(cell).join(",")));
   const blob = new Blob(["﻿" + out.join("\n")], { type:"text/csv;charset=utf-8" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${data.coach.slug}-leads-${new Date().toISOString().slice(0,10)}.csv`; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);

@@ -227,6 +227,42 @@ p.sub{font-family:var(--mono); font-size:9px; letter-spacing:.24em; text-transfo
 .toast{position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); background:var(--ink); color:var(--porcelain); padding:10px 18px; font-family:var(--mono); font-size:10px; letter-spacing:.2em; text-transform:uppercase; opacity:0; transition:opacity .2s; pointer-events:none; z-index:20}
 .toast.on{opacity:1}
 @media (prefers-reduced-motion: reduce){ .scale .needle,.track i{transition:none} }
+/* V2: book button under the score */
+.topcta{margin:22px 0 0}
+.topcta p{margin:8px 0 0; font-size:13px; color:var(--steel); text-align:center}
+/* V2 landing: question 1 on the landing page */
+.intro.v2 main{justify-content:flex-start; padding-top:34px}
+.intro.v2 .meta1{font-family:var(--mono); font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--steel); margin:18px 0 0}
+.intro.v2 .q1{margin:26px 0 0}
+.intro.v2 .q1 .eyebrow{margin-bottom:8px}
+.intro.v2 .q1h{font-size:clamp(22px,6vw,30px); line-height:1.08; margin:0 0 6px}
+.intro.v2 .q1 .hint{margin:0 0 12px}
+.intro.v2 .opt{align-items:center}
+.intro.v2 .opt .go{margin-left:auto; padding-left:10px; color:var(--deep); font-family:var(--mono); opacity:.55; transition:transform .2s, opacity .2s}
+.intro.v2 .opt:hover .go,.intro.v2 .opt:focus-visible .go{opacity:1; transform:translateX(3px)}
+.intro.v2 .opt:hover{background:var(--mint)}
+@media (max-width:767px){ .intro.v2 .hero-scale{display:none} .intro.v2 h1{font-size:clamp(36px,10.5vw,60px)} .intro.v2 .lede{font-size:14.5px} }
+@keyframes nudgeIn{0%{transform:translateX(0)}20%{transform:translateX(7px)}40%{transform:translateX(-4px)}60%{transform:translateX(3px)}80%,100%{transform:translateX(0)}}
+@keyframes nudgePulse{0%,100%{transform:scale(1)}35%{transform:scale(1.025)}70%{transform:scale(.995)}}
+.opts.nudge{animation:nudgePulse .7s ease-in-out both}
+.opts.nudge .opt{animation:nudgeIn .6s ease-in-out both; animation-delay:.15s}
+.starthere{display:inline-flex; align-items:center; gap:10px; margin:0 0 14px; padding:8px 12px; background:var(--plate); font-family:var(--mono); font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink)}
+.starthere span{font-weight:600}
+.starthere em{font-style:normal; letter-spacing:.08em; text-transform:none; font-family:inherit; opacity:.85}
+.starthere .arr{display:inline-block; font-weight:600; animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion: reduce){ .starthere .arr{animation:none} .opts.nudge,.opts.nudge .opt{animation:none} }
+.opts.nudge .opt:nth-child(2){animation-delay:.08s}.opts.nudge .opt:nth-child(3){animation-delay:.16s}.opts.nudge .opt:nth-child(4){animation-delay:.24s}.opts.nudge .opt:nth-child(5){animation-delay:.32s}.opts.nudge .opt:nth-child(6){animation-delay:.4s}
+.opts.nudge .opt .go{opacity:1}
+/* V2 landing on desktop: headline left, question 1 right, both above the fold */
+@media (min-width:980px){
+  .intro.v2 main{justify-content:center; padding:40px 0}
+  .intro.v2 main .wrap{max-width:1120px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:64px; align-items:start}
+  .intro.v2 main .wrap > *{grid-column:1}
+  .intro.v2 main .wrap > .q1{grid-column:2; grid-row:1 / span 6; margin:0; align-self:center}
+  .intro.v2 h1{font-size:clamp(44px,4.6vw,64px)}
+  .intro.v2 .fine{grid-column:1}
+}
 /* ---- Causes list and decision tree. Copy this block into index.html. Uses the engine's existing tokens. ---- */
 .cz-intro{color:var(--steel);font-size:15px;margin:0 0 14px}
 .cz{border-top:1px solid var(--hairline)}
@@ -429,11 +465,16 @@ function status(v){
   return v >= A.band.optimal ? ["in-range", A.status.optimal] : v >= A.band.drifting ? ["", A.status.drifting] : ["", A.status.out];
 }
 
+/* A result shown straight after the details screen counts as results_view. Opening the link again later shows the
+   saved result: that is results_return, so the funnel doesn't count a returning visit as a new lead. */
+let freshResult = false;
+
 /* ---------- router ---------- */
 function render(){
   window.scrollTo(0,0);
   if (state.step < 0) return renderIntro();
   if (state.step < N) return renderQuestion();
+  if (state.step === N && nextQual() >= 0) return renderQual(nextQual());
   if (state.step === N) return renderGate();
   renderResults();
 }
@@ -442,6 +483,7 @@ function render(){
 function renderIntro(){
   const resume = Object.keys(state.answers).length > 0 && !state.submitted && state.step < N;
   const done = state.submitted || state.step > N;
+  if (!resume && !done && Q[0] && Q[0].type === "scenario") return renderLanding();
   app.innerHTML = `<div class="intro">${nav()}
   <main><div class="wrap">
     <p class="eyebrow">${esc(A.code)}<span class="rule"></span><span class="note opt">Rev ${new Date().getFullYear()}-${pad(new Date().getMonth()+1)}</span></p>
@@ -462,6 +504,55 @@ function renderIntro(){
   };
   const r = document.getElementById("restart");
   if (r) r.onclick = () => { state = { step:0, answers:{}, submitted:false }; save(); render(); };
+}
+/* V2 landing (Dec 2026): question 1 sits on the landing page, so the first tap answers it and starts the reading.
+   One tap fewer than a start button. A one-time nudge runs on the answers if nobody has tapped after a few seconds. */
+function renderLanding(){
+  const q = Q[0], LP = A.landing || {};
+  app.innerHTML = `<div class="intro v2">${nav()}
+  <main><div class="wrap">
+    <p class="eyebrow">${esc(A.code)}<span class="rule"></span><span class="note opt">Rev ${new Date().getFullYear()}-${pad(new Date().getMonth()+1)}</span></p>
+    <h1 class="disp">${headline(A.headline)}</h1>
+    <p class="lede">${esc(LP.lede || A.lede)}</p>
+    <div class="hero-scale">${scale([{v:82,from:18,ghost:true},{v:88,from:41,ghost:true},{v:79,from:6}], { aria:"Needles settling into the optimal band" })}</div>
+    <p class="meta1">${A.meta.map(esc).join(" \u00b7 ")}</p>
+    <section class="q1" aria-labelledby="q1h">
+      <p class="starthere"><span>${esc(LP.start || "Start here")}</span><b class="arr" aria-hidden="true">\u2193</b><em>${esc(LP.startHint || "Tap the one closest to you")}</em></p>
+      <p class="eyebrow">${esc(LP.q1Label || "Question 01 of 15")}</p>
+      <h2 class="disp q1h" id="q1h">${esc(q.q)}</h2>
+      <p class="hint">${esc(q.hint || "Pick the closest.")}</p>
+      <div class="opts" id="q1opts">${q.opts.map((o,k) => `<button class="opt" data-v="${k}" aria-pressed="false"><span class="k">${pad(k+1)}</span><span>${esc(o[0])}</span><span class="go" aria-hidden="true">\u2192</span></button>`).join("")}</div>
+    </section>
+    <p class="fine">${esc(A.privacy)}</p>
+  </div></main>${foot()}</div>`;
+  settle();
+  T.step("land");
+  const opts = document.getElementById("q1opts");
+  let tapped = false;
+  opts.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    if (tapped) return; tapped = true;
+    T.step("start"); T.step("land_q1", { k: String(Number(b.dataset.v) + 1) });
+    state = { step:0, answers:{ 0: Number(b.dataset.v) }, submitted:false }; save();
+    T.step("q", { n: 1 });
+    opts.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    setTimeout(() => { state.step = 1; save(); render(); }, 220);
+  });
+  /* the nudge: the answers grow, shrink and shake. Up to three times (about 3, 10 and 18 seconds) until someone taps,
+     only while the answers are on screen, never for people who turned on reduced motion. */
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window){
+    let visible = false, runs = 0, timer = null;
+    const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: .25 }); io.observe(opts);
+    const gaps = [3000, 7000, 8000];
+    const nudge = () => {
+      if (tapped || runs >= gaps.length) return;
+      if (!visible) { timer = setTimeout(nudge, 1200); return; }
+      runs++; opts.classList.remove("nudge"); void opts.offsetWidth; opts.classList.add("nudge"); T.step("nudge");
+      setTimeout(() => opts.classList.remove("nudge"), 1500);
+      if (runs < gaps.length) timer = setTimeout(nudge, gaps[runs]);
+    };
+    timer = setTimeout(nudge, gaps[0]);
+    addEventListener("pagehide", () => clearTimeout(timer), { once:true });
+  }
 }
 function firstUnanswered(){ for (let i=0;i<N;i++) if (state.answers[i] === undefined) return i; return N; }
 
@@ -531,6 +622,32 @@ function readableAnswers(){
   return Q.map((q,i) => ({ n:i+1, part:q.part, question:q.q, answer: state.answers[i] === undefined ? null : q.type === "scenario" ? q.opts[state.answers[i]][0] : state.answers[i] }));
 }
 
+/* ---------- qualification (V2): two one-tap questions after the last question, before the details screen ---------- */
+const qualItems = () => ((A.qualify || {}).items || []);
+function nextQual(){ const qa = state.qual || {}; return qualItems().findIndex(it => qa[it.key] === undefined); }
+function renderQual(k){
+  const QL = qualItems(), it = QL[k];
+  app.innerHTML = `<div class="top"><div class="wrap">
+    <div class="topbar"><button class="back" id="back">\u2190 Back</button><span class="mono">${esc(A.qualify.label)} \u00b7 ${k+1} of ${QL.length}</span></div>
+    </div><div class="track"><i style="width:100%"></i></div></div>
+  <div class="wrap q"><p class="eyebrow">${esc(A.qualify.label)}</p><h2 class="disp">${esc(it.q)}</h2>
+    <p class="hint">${esc(it.hint || "Pick the closest.")}</p>
+    <div class="opts">${it.opts.map((o,j) => `<button class="opt" data-v="${j}" aria-pressed="false"><span class="k">${pad(j+1)}</span><span>${esc(o[0])}</span></button>`).join("")}</div></div>`;
+  document.getElementById("back").onclick = () => { if (k === 0) state.step = N-1; else delete state.qual[QL[k-1].key]; save(); render(); };
+  app.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    const o = it.opts[Number(b.dataset.v)];
+    state.qual = state.qual || {}; state.qual[it.key] = o[1]; save();
+    T.step("qual_" + it.key, { [it.key]: o[1] });
+    b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x===b));
+    setTimeout(() => render(), 220);
+  });
+}
+function qualPayload(){
+  const qa = state.qual || {}, out = {};
+  qualItems().forEach(it => { if (qa[it.key] === undefined) return; out[it.key] = qa[it.key]; const o = it.opts.find(x => x[1] === qa[it.key]); if (o) out[it.key + "_label"] = o[0]; });
+  return out;
+}
+
 /* ---------- capture ---------- */
 function renderGate(){
   T.step("gate_view");
@@ -544,7 +661,7 @@ function renderGate(){
       ${G.fields.map(f => `<div class="field" data-key="${f.key}">
         <label for="f-${f.key}"><span>${esc(f.label)}</span>${f.required ? "" : "<small>Optional</small>"}</label>
         ${f.type === "choice"
-          ? `<div class="choice" id="f-${f.key}" role="group">${f.options.map(([v,l]) => `<button type="button" data-v="${v}" aria-pressed="${L[f.key]===v}">${esc(l)}</button>`).join("")}</div>`
+          ? `<div class="choice" id="f-${f.key}" role="group">${f.options.map(([v,l],k) => `<button type="button" data-v="${v}" aria-pressed="${L[f.key] ? L[f.key]===v : k===0}">${esc(l)}</button>`).join("")}</div>`
           : `<div class="in">${f.prefix ? `<span>${esc(f.prefix)}</span>` : ""}<input id="f-${f.key}" name="${f.key}" type="${f.type}" inputmode="${f.type==="tel"?"tel":f.type==="email"?"email":"text"}" autocomplete="${f.autocomplete||"on"}" value="${esc(L[f.key]||"")}"></div>`}
         ${f.hint ? `<p class="hint">${esc(f.hint)}</p>` : ""}
         <p class="err">${f.type==="email" ? "That email doesn’t look right." : f.type==="tel" ? "Add your number with the country code." : f.type==="choice" ? "Pick one." : "This one is needed."}</p>
@@ -554,7 +671,7 @@ function renderGate(){
     </form>
     <p class="note">${esc(G.note)}</p>
   </div>`;
-  document.getElementById("back").onclick = () => { state.step = N-1; save(); render(); };
+  document.getElementById("back").onclick = () => { const QL = qualItems(); if (QL.length) { state.qual = state.qual || {}; delete state.qual[QL[QL.length-1].key]; } else state.step = N-1; save(); render(); };
   app.querySelectorAll(".choice button").forEach(b => b.onclick = () => b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x===b)));
   document.getElementById("gate").onsubmit = async e => {
     e.preventDefault();
@@ -570,6 +687,7 @@ function renderGate(){
     });
     if (!ok){ const first = app.querySelector(".field.bad"); if (first) first.scrollIntoView({ block:"center", behavior:"smooth" }); return; }
     saveLead(data);
+    freshResult = true;
     T.step("gate_submit", null, true);
     const btn = document.getElementById("go"); btn.disabled = true; btn.textContent = "One moment";
     await submit(data);
@@ -588,6 +706,7 @@ async function submit(data){
     answers: readableAnswers(),
     actions: actionsFor(s).map(a => `${a[0]}: ${a[1]}`),
     causes: (s.result.causes || []).map(c => `${c.k} · ${c.name}`),
+    qual: qualPayload(),
     meta: { ref: document.referrer || "", ua: navigator.userAgent, page: location.href, utm: location.search.replace(/^\?/,"") }
   };
   try {
@@ -694,6 +813,7 @@ function renderResults(){
         <div><b>Status</b><span class="st ${ecls}">${esc(elab)}</span><b style="margin-top:12px">Primary drift</b><span class="st">${esc(D ? D.label : block.driftLabel)}</span></div>
       </div>
       ${scale([{ v:s.energy, from: s.energy < 50 ? 92 : 8 }], { aria:`Energy ${s.energy} out of 100. Optimal band starts at ${A.band.optimal}.` })}
+      ${O && O.topCta ? `<div class="topcta"><a class="btn block" id="topbook" href="#book">${esc(O.topCta.button)} \u2192</a><p>${esc(O.topCta.note)}</p></div>` : ""}
     </section>
 
     ${resultVid ? `<section class="sec"><p class="eyebrow">FIG. 02 · ${esc(V.resultTitle || "")}</p>${player(resultVid, V.resultTitle || "Video")}</section>` : ""}
@@ -783,7 +903,9 @@ function renderResults(){
   }
   settle();
   loadCal(L, s);
-  T.step("results_view", { r: block.id, st: s.stage, en: s.energy }, true);
+  T.step(freshResult ? "results_view" : "results_return", { r: block.id, st: s.stage, en: s.energy }, true);
+  if (!freshResult){ let seenRet = false; try { seenRet = !!sessionStorage.getItem("cx-returned"); sessionStorage.setItem("cx-returned", "1"); } catch(e){} if (!seenRet) markLead("returned"); }
+  freshResult = false;
   app.querySelectorAll(".cz summary").forEach(sm => sm.addEventListener("click", () => { const d = sm.parentElement; if (!d.open) T.step("cause_open", { k: d.id.split("-").pop() }); }));
   T.whenSeen(document.getElementById("tree"), "tree_view");
   T.whenSeen(document.getElementById("recap"), "recap_view");
@@ -801,6 +923,9 @@ function renderResults(){
     watchDepth(f.id, vid, which);
   }));
   T.whenSeen(document.getElementById("fit"), "fit_view");
+  /* V2: the call is on the first screen of the results too (Tesla: the one action is always in reach) */
+  const tb = document.getElementById("topbook");
+  if (tb) tb.addEventListener("click", e => { e.preventDefault(); T.step("top_book_click", null, true); markLead("top_book_click"); (document.getElementById("cal") || document.getElementById("book")).scrollIntoView({ behavior: "smooth", block: "start" }); });
   const fb = document.getElementById("fitbtn"); if (fb) fb.addEventListener("click", e => { e.preventDefault(); T.step("fit_click"); markLead("fit_click"); (document.getElementById("cal") || document.getElementById("bookbtn")).scrollIntoView({ behavior: "smooth", block: "start" }); });
   /* Furthest section reached, saved on the lead. Order must match SECTIONS in admin/index.html. */
   (function(){

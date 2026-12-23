@@ -2,7 +2,7 @@
 // tapped the fit button, clicked book, booked. Called by the results page with the lead id that submit returned.
 // Ported from the Kayla build (Nov 2026). Env: COACH_SLUG. Only these events, only for a lead that already exists.
 const { getStore, connectLambda } = require("@netlify/blobs");
-const EVENTS = new Set(["video_play", "watch", "watchtime", "seen", "fit_click", "book_click", "booked"]);
+const EVENTS = new Set(["video_play", "watch", "watchtime", "seen", "fit_click", "book_click", "booked", "top_book_click", "returned"]);
 const VIDS = new Set(["result", "closing"]);
 const res = (c, b) => ({ statusCode: c, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" }, body: JSON.stringify(b) });
 
@@ -33,6 +33,10 @@ exports.handler = async (event) => {
       const s = n(p.s), to = n(p.to), len = n(p.len);
       if (s > (w.s || 0) || to > (w.to || 0)) { w.s = Math.max(s, w.s || 0); w.to = Math.max(to, w.to || 0); w.len = len || w.len || 0; w.play = w.play || now; await store.setJSON(id, row); }
       return res(200, { ok: true });
+    }
+    if (ev === "returned") {   // reopened their saved reading on a later visit: a buying signal for follow-up
+      row.returns = { n: ((row.returns || {}).n || 0) + 1, last: now };
+      await store.setJSON(id, row); return res(200, { ok: true });
     }
     if (ev === "seen") {   // furthest section, 1 to 12 (see SECTIONS in admin/index.html)
       const i = Math.max(0, Math.min(30, parseInt(p.i, 10) || 0));

@@ -24,6 +24,7 @@
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
   const pct = (a, b) => b ? Math.round(a / b * 100) + "%" : "–";
   const CSS = `
+@media (max-width:560px){.xf table{display:block; overflow-x:auto; -webkit-overflow-scrolling:touch}}
 .xf{--xf-ink:var(--ink,#171D1A);--xf-panel:var(--panel,#fff);--xf-line:var(--hairline,#D3DAD6);--xf-muted:var(--steel,#5D6862);--xf-accent:var(--verdant,#1E6B4E);--xf-bg:var(--porcelain,#F3F4F2);--xf-display:var(--display,inherit);--xf-mono:var(--mono,ui-monospace,Menlo,monospace)}
 .xf .xf-ctl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.xf .xf-ctl > *{flex:1 1 140px}.xf .xf-csv{border:1px solid var(--rule,#E7DECF);background:transparent;border-radius:10px;padding:8px 12px;font:inherit;cursor:pointer;color:inherit}
 .xf select{width:100%;background:var(--xf-panel);border:1px solid var(--xf-line);padding:10px 12px;min-height:44px;font:inherit;color:inherit}
@@ -87,7 +88,7 @@
 
     function draw(F) {
       const [d0, d1] = span();
-      const all = (F.sessions || []).filter(x => !x.d || (x.d >= d0 && x.d <= d1));
+      const all = (F.sessions || []).filter(x => !x.d || (x.d >= d0 && x.d <= d1)).filter(cfg.filter || (() => true));   // cfg.filter: leave visits out (e.g. return visits)
       const srcs = [...new Set(all.map(x => x.src || "direct"))].sort();
       const S = all.filter(x => (!view.src || (x.src || "direct") === view.src) && (!view.dev || x.dev === view.dev));
       const R = S.map(reach);

@@ -23,7 +23,12 @@ exports.handler = async (event) => {
   };
   if (p.action === "followed") return one(async (store, id, row) => {   // Etienne has messaged this lead (on) or undoes it (off)
     const VIA = ["text", "email", "whatsapp", "instagram", "call"];
-    if (p.on) { row.followed_at = row.followed_at || new Date().toISOString(); if (Array.isArray(p.via)) row.followed_via = p.via.filter(v => VIA.includes(v)); }
+    if (p.on) {
+      row.followed_at = row.followed_at || new Date().toISOString();
+      if (Array.isArray(p.via)) row.followed_via = p.via.filter(v => VIA.includes(v));
+      if (p.addVia && VIA.includes(p.addVia)) row.followed_via = [...new Set([...(row.followed_via || []), p.addVia])];
+      const n = parseInt(p.step, 10); if (n >= 1 && n <= 6) { row.sent = row.sent || {}; row.sent[n] = row.sent[n] || new Date().toISOString(); }   // V2: which follow-up text went out
+    }
     else { delete row.followed_at; delete row.followed_via; }
     await store.setJSON(id, row); return json(200, { lead: row });
   });
@@ -31,6 +36,11 @@ exports.handler = async (event) => {
     row.events = row.events || {};
     if (p.on) { if (!row.events.booked) { row.events.booked = new Date().toISOString(); row.booked_by_hand = true; } }
     else { delete row.events.booked; delete row.booked_by_hand; }
+    await store.setJSON(id, row); return json(200, { lead: row });
+  });
+  if (p.action === "client") return one(async (store, id, row) => {   // V2: became a client, with what they paid
+    if (p.on) { const amt = Math.max(0, Math.min(1e7, Math.round(Number(p.amount) || 0))); row.client = { at: (row.client || {}).at || new Date().toISOString(), amount: amt }; }
+    else delete row.client;
     await store.setJSON(id, row); return json(200, { lead: row });
   });
   if (p.action === "delete") return one(async (store, id) => { await store.delete(id); return json(200, { deleted: id }); });

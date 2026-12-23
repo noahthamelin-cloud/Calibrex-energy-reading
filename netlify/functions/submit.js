@@ -44,7 +44,9 @@ exports.handler = async (event) => {
     answers: Array.isArray(p.answers) ? p.answers.slice(0, 60) : [],
     actions: Array.isArray(p.actions) ? p.actions.slice(0, 5) : [],
     causes: Array.isArray(p.causes) ? p.causes.slice(0, 30).map(c => String(c).slice(0, 120)) : [],
-    meta: p.meta || {}
+    meta: p.meta || {},
+    /* V2 qualification: when they want to start and what they're ready to put in (tags + the words they picked) */
+    qual: p.qual && typeof p.qual === "object" ? Object.fromEntries(Object.entries(p.qual).slice(0, 6).map(([k, v]) => [String(k).slice(0, 20), String(v).slice(0, 160)])) : null
   };
 
   try {

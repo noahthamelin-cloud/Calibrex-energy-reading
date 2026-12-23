@@ -82,8 +82,7 @@ window.ICA = {
       { key: "name",      label: "First name",      type: "text",  required: true,  autocomplete: "given-name" },
       { key: "email",     label: "Email",           type: "email", required: true,  autocomplete: "email" },
       { key: "phone",     label: "Mobile number",   type: "tel",   required: true,  autocomplete: "tel", hint: "Include your country code, for example +1 or +44." },
-      { key: "channel",   label: "Best way to reach you", type: "choice", required: true, options: [["text","Text"],["whatsapp","WhatsApp"]] },
-      { key: "instagram", label: "Instagram",       type: "text",  required: false, autocomplete: "off", prefix: "@" }
+      { key: "channel",   label: "Best way to reach you", type: "choice", required: true, options: [["text","Text"],["whatsapp","WhatsApp"]] }
     ],
     consent: "By continuing you agree that I can contact you about your reading.",
     button: "Show my reading",
@@ -98,6 +97,17 @@ window.ICA = {
     lede: "Fifteen questions. A reading of your energy and the five drivers behind it, measured against the optimal band.",
     meta: ["15 questions", "3 minutes", "Private"],
     privacy: "Self-reported, not a diagnosis. Your answers come to me only.",
+    /* V2 qualification (Dec 2026): two one-tap questions after question 15, before the details screen.
+       Not scored. Saved on the lead; "hot" = the first two answers of both. Specific options, not a yes/no on investing. */
+    qualify: {
+      label: "Before your reading",
+      items: [
+        { key: "when", q: "If you had a clear plan to fix this, when would you want to start?", hint: "Pick the closest.",
+          opts: [["Now. This is a priority for me.", "now"], ["In the next one to three months.", "soon"], ["Later this year.", "later"], ["I'm just curious for now.", "curious"]] },
+        { key: "invest", q: "What are you ready to put into fixing your energy?", hint: "Be honest. It helps me prepare for our conversation.",
+          opts: [["Whatever it takes: time, effort and money, with the right help.", "all"], ["I'll invest real money if the plan makes sense.", "money"], ["Time and effort, but I'd rather do it myself.", "diy"], ["I'm not looking to spend on this right now.", "none"]] }
+      ]
+    },
 
     /* Band edges on the 0 to 100 scale. In range at 75 and up. */
     band: { optimal: 75, drifting: 50 },
@@ -3905,6 +3915,8 @@ window.ICA = {
       ["What happens if it doesn't work?", "If you don't notice any noticeable change in your energy baseline after the first 30 days, the protocol is rebuilt and a month is added at no extra cost."]
     ],
     sticky: "Book my 15-minute call",
+    /* V2: the book button directly under the score on the results page */
+    topCta: { button: "Book my 15-minute call", note: "Fifteen minutes. We go through this reading together." },
 
     /* Personal fit: shown in the call block after the closing video, before the program list.
        {name} is the person's first name; with no name the heading starts at "Your reading".
@@ -3983,6 +3995,14 @@ window.ICA = {
   admin: {
     /* Each result's own question follows this line (see "opener" on every result). */
     openerStart: "Hey {name}, Etienne here from CalibreX. Saw your energy reading come through.",
-    emailSubject: "Your CalibreX energy reading"
+    emailSubject: "Your CalibreX energy reading",
+    /* V2 follow-up texts, shown in order on each lead in the admin. {name} first name, {result} their result name,
+       {link} the booking link. Text 1 is the approved opener (openerStart + the result's own opener). */
+    scripts: [
+      { when: "Send this first", text: "{opener}" },
+      { when: "When they reply", text: "Makes sense, {name}. From your answers, the pattern that stands out is {result}. I'd like to go through your reading with you and tell you what I'd check first. Do you have fifteen minutes this week?" },
+      { when: "When they say yes", text: "Here's my calendar, pick any time that suits you: {link}. I'll have your reading open when we talk." },
+      { when: "No reply after 2 days", text: "Hey {name}, circling back on your energy reading. Still happy to go through it with you, fifteen minutes. Want me to send my calendar?" }
+    ]
   }
 };
